@@ -11,7 +11,9 @@
   config
     questions         fields in the guided planner's shape (see assets/js/guided-planner.js):
                       { id, type: 'choice' | 'multi', label, hint, options, showIf, optional, error }
-    options           [{ id, title, summary, bestFor, href, guide }] the things that can be suggested.
+    options           [{ id, title, summary, bestFor, href, guide, note }] the things that can be suggested.
+                      note (optional) is { before, link: { title, href }, after }: one extra line on the
+                      suggestion card, with a link.
                       guide (optional) is { title, href } for the option's visual guide. When it is there, the
                       suggestion card adds "Want the picture first? See the visual guide" and "Other options"
                       adds "Visual guide: (title)". Both open in a new tab.
@@ -89,6 +91,13 @@ const SituationPicker = (() => {
       if (reason) {
         const p = el('p', 'picker-why');
         p.append(el('strong', null, 'Why it fits: '), reason);
+        box.append(p);
+      }
+      if (option.note) {
+        const link = el('a', null, option.note.link.title);
+        link.href = option.note.link.href;
+        const p = el('p', 'picker-note');
+        p.append(option.note.before, link, option.note.after);
         box.append(p);
       }
       if (option.guide) {

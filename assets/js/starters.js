@@ -68,6 +68,11 @@ window.PivotStarters = (() => {
       title: 'Time Method Picker', href: 'tools/time-method-picker/index.html',
       summary: 'Find one time method to try for a week. Answer a question or two about what’s going on with your time, get a method and why it fits, and print a simple week plan.'
     },
+    onboarding: {
+      title: 'Onboarding Plan Builder', href: 'tools/onboarding-plan-builder/index.html',
+      // An extra line under "Why it fits" on the suggestion card.
+      note: { before: 'New to the team yourself? The ', link: { title: '90-Day Leader Plan', href: 'tools/90-day-leader-plan/index.html' }, after: ' is made for that.' }
+    },
     readiness: {
       title: 'Readiness Matrix Builder', href: 'tools/readiness-matrix-builder/index.html',
       summary: 'Map what ready looks like in one role. Describe four stages, what you’d see at each one and how you’d know, then print a matrix to use in development conversations.'
@@ -75,12 +80,13 @@ window.PivotStarters = (() => {
   };
 
   // A tool as a card option. bestFor is the line shown under "Other options".
-  const tool = (id, bestFor) => ({ id, title: TOOLS[id].title, summary: TOOLS[id].summary, href: TOOLS[id].href, guide: TOOLS[id].guide, bestFor });
+  const tool = (id, bestFor) => ({ id, title: TOOLS[id].title, summary: TOOLS[id].summary, href: TOOLS[id].href, guide: TOOLS[id].guide, note: TOOLS[id].note, bestFor });
   const pick = (id, reason) => ({ id, reason });
 
   const WHY = {
     matrix: 'Get everything in one place first. The Eisenhower Matrix helps you sort each task by urgency and importance, then decide what to do now, schedule, delegate, or reconsider.',
     handoff: 'You already know what to hand off. The Delegation Planner helps you agree on what done looks like, who decides what, and when you’ll check in.',
+    onboarding: 'Someone new can do their best work sooner when their first weeks are planned. The Onboarding Plan Builder helps you plan who they’ll meet, their first week, real work at 30, 60 and 90 days, and how decisions get made, then print a plan to go over with them. Set aside about 20 to 30 minutes.',
     method: 'Most time methods are good at one thing. The Time Method Picker asks a question or two about what’s going on, then suggests one method to try for a week, with a simple plan.',
     busy: 'When the work keeps coming back to you, it helps to see where it runs through you and where it doesn’t. The Managing or Leading Check asks ten quick questions about your last two weeks and suggests one small thing to try.'
   };
@@ -114,8 +120,9 @@ window.PivotStarters = (() => {
 
     team: {
       questions: [
-        { id: 'scope', type: 'choice', label: 'Is this about one person or the whole team?', options: [
+        { id: 'scope', type: 'choice', label: 'Who is this about?', options: [
           { value: 'person', label: 'One person.' },
+          { value: 'joining', label: 'Someone new who’s joining the team.' },
           { value: 'team', label: 'The whole team.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
@@ -148,10 +155,12 @@ window.PivotStarters = (() => {
         tool('coaching', 'When you want to help someone think something through.'),
         tool('roleClarity', 'When people aren’t sure who owns what.'),
         tool('ninetyDay', 'When you’re new to a team, or the team is going through a change.'),
+        tool('onboarding', 'When someone new is joining the team.'),
         tool('johari', 'When you want to see how others see you.'),
         tool('readiness', 'When you want to map what ready looks like in a role.')
       ],
       suggest(a) {
+        if (a.scope === 'joining') return pick('onboarding', WHY.onboarding);
         if (a.scope === 'team') {
           if (a.owners === 'owns') return pick('roleClarity', 'The Role Clarity Builder helps you make one role clear: what it runs, what it shares, what belongs to someone else, and who decides what. Then you go through the sheet together.');
           if (a.owners === 'new') return pick('ninetyDay', 'When you’re new, or things are changing, the first month is best spent listening. The 90-Day Leader Plan helps you decide who to meet and what to ask, plan how to work with your manager, and set check-ins at day 30, 60 and 90. You leave with a plan you can print.');

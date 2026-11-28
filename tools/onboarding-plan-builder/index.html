@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Plan the first three months for someone new joining your team: who they’ll meet, their first week, real work at 30, 60 and 90 days, and how decisions get made."><title>Onboarding Plan Builder | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Onboarding Plan Builder | Pivot Labs"><meta property="og:description" content="Plan the first three months for someone new joining your team: who they’ll meet, their first week, real work at 30, 60 and 90 days, and how decisions get made."><meta property="og:url" content="https://pivotlabsleadership.com/tools/onboarding-plan-builder/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/pivot-labs-share-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pivot Labs: Navigating Everyday Leadership"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, and the guided planner layout come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1320px}
+main{max-width:1320px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px;max-width:900px}
+.intro p{margin:0;max-width:640px;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+
+/* Repeating lists: one card per row */
+.row-question{margin:0 0 8px;font-size:19px;font-weight:700}
+.row-list{display:grid;gap:16px;margin-top:16px}
+.row-card{border:1px solid var(--card-line);border-radius:var(--radius);padding:16px}
+.row-card>fieldset{margin:0}
+.row-legend{font-size:17px;margin-bottom:4px}
+.row-remove,.row-add{margin-top:16px}
+p.row-add{margin-top:16px}
+.planner-field .when-set{margin:20px 0 0}
+.when-set legend{font-size:16px;margin-bottom:8px}
+
+/* 30, 60 and 90 days */
+.stretch~.stretch{padding-top:24px;border-top:1px solid var(--line)}
+.stretch-title{margin:0 0 8px;font-size:24px}
+
+/* Decisions: one card per decision. Four choices side by side when there is room. */
+.decision-list{display:grid;gap:16px;margin-top:16px}
+.decision-card{border:1px solid var(--card-line);border-radius:var(--radius);padding:16px}
+.decision-card>fieldset{margin:0}
+.decision-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:17px;margin-bottom:12px}
+.four-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.four-options label{padding:10px 12px;font-size:15px}
+.guide-options label.is-off{opacity:.55;cursor:default}
+.guide-options label.is-off:hover{background:var(--ivory)}
+
+/* The plan */
+.plan-opening{margin-top:16px}
+.plan-part{margin-top:4px}
+.plan-after{font-style:italic}
+.plan-what,.plan-how{display:block}
+.brief-groups h4{margin-top:12px}
+.manager-page{border-style:dashed;border-color:var(--navy)}
+.manager-title{font-size:24px;margin:0}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  /* Long parts may break between items, but a heading stays with what follows it */
+  .planner-page .brief-section{break-inside:auto;margin-top:10pt;padding-top:6pt}
+  .planner-page .brief-section-head,.planner-page .brief h4{break-after:avoid}
+  .planner-page .brief h4{margin-top:6pt}
+  .planner-page .brief p{margin-top:4pt}
+  .planner-page .brief li{break-inside:avoid}
+  .planner-page .brief li+li{margin-top:2pt}
+  .plan-part,.plan-line{break-inside:avoid}
+  .planner-page .brief-end{break-inside:avoid}
+  .planner-page .brief-end>.brief-section{break-inside:avoid}
+  .planner-page .brief-foot{margin-top:12pt}
+  /* The three decision groups sit side by side on paper */
+  .brief-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16pt;break-inside:avoid}
+  /* The manager's page starts on its own sheet, so it can be kept back */
+  .planner-page .brief.manager-page{break-before:page}
+  .manager-title{font-size:16pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+  .four-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+}
+@media screen and (max-width:480px){
+  .four-options{grid-template-columns:minmax(0,1fr)}
+  .row-card,.decision-card{padding:12px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript></head><body class="planner-page">
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main>
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Onboarding Plan Builder</p>
+      <h1>Someone new is joining your team. What will they need to be successful?</h1>
+      <p>Plan who they’ll meet, how their first week goes, the work they’ll take on over their first three months, and how decisions get made here. It takes about 20 to 30 minutes, and you leave with a plan you can print and go over with them.</p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart">Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Nothing is saved,</strong> so keep this tab open until you’ve printed your plan or saved it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>The Onboarding Plan Builder helps the person bringing someone onto a team plan their first three months: who they’ll meet, a first week that’s ready for them, real work for each stretch, how decisions get made, and regular check-ins. The idea of planning this from the hiring manager’s side, with people to meet, real work at 30, 60 and 90 days, written-down decision rules, a protected first week, time close to the work, and regular reflection, comes from Amy Gibson’s infographic “How to Onboard a Senior Hire.” The idea that onboarding goes beyond paperwork, to make the job clear, explain how things work, and connect new people with others, comes from Talya N. Bauer’s research for the SHRM Foundation. The three decision levels are the same as the Delegation Planner’s, a simpler version of the levels of initiative that William Oncken, Jr. and Donald L. Wass describe. The structure and wording are our own.</p>
+    <p>Paperwork, benefits and policy training aren’t part of this plan. Your HR team usually covers those.</p>
+    <p class="small sources"><strong>Sources:</strong> Bauer, T. N. (2010). <cite>Onboarding new employees: Maximizing success.</cite> SHRM Foundation’s Effective Practice Guidelines Series. Gibson, A. How to Onboard a Senior Hire (infographic, LinkedIn). Oncken, W., Jr., &amp; Wass, D. L. (1974). Management time: Who’s got the monkey? <cite>Harvard Business Review.</cite></p>
+  </section>
+</main><footer class="tool-footer"><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../role-clarity-builder/index.html">Role Clarity Builder</a><span class="why">Make the role clear before they start.</span></li><li><a href="../90-day-leader-plan/index.html">90-Day Leader Plan</a><span class="why">Share it with a new leader, so they can plan their side.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your plan. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script>
+'use strict';
+OnboardingPlanBuilder.followKind(GuidedPlanner.create(OnboardingPlanBuilder));
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
