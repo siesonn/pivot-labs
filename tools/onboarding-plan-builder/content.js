@@ -34,11 +34,12 @@ const OnboardingPlanBuilder = (() => {
   const roleHint = a => (a.kind ? 'Example: ' + by(a, 'Director of operations', 'Customer support specialist') : ' ');
 
   // Step 2: when to meet each person
+  // by: the date to meet them by, shown in the plan when there's a start date.
   const whens = [
-    { value: 'week', label: 'In the first week', plan: 'In your first week' },
-    { value: 'two', label: 'In the first two weeks', plan: 'In your first two weeks' },
-    { value: 'month', label: 'In the first month', plan: 'In your first month' },
-    { value: 'later', label: 'Later on', plan: 'Later on' }
+    { value: 'week', label: 'In the first week', plan: 'In your first week', by: a => weekEnd(a) },
+    { value: 'two', label: 'In the first two weeks', plan: 'In your first two weeks', by: a => dateText(a.start, daysToFriday(a.start) + 7) },
+    { value: 'month', label: 'In the first month', plan: 'In your first month', by: a => dayDate(a, 30) },
+    { value: 'later', label: 'In the first three months', plan: 'In your first three months', by: a => dayDate(a, 90) }
   ];
 
   // Step 3: before day one
@@ -543,7 +544,8 @@ const OnboardingPlanBuilder = (() => {
         if (text(p.why)) li.append(document.createTextNode(': ' + text(p.why)));
         ul.append(li);
       });
-      box.append(el('h4', null, w.plan), ul);
+      const date = w.by(a);
+      box.append(el('h4', null, w.plan + inParens(date ? 'by ' + date : '')), ul);
       s.append(box);
     });
     if (text(a.goTo)) s.append(labeled('Your go-to person for everyday questions', text(a.goTo)));
