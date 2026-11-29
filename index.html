@@ -124,6 +124,12 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
   .video-dialog h2{font-size:19px}
 }
 @media print{.video-dialog{display:none!important}}
+/* Transcript of the intro video, under the video row. Closed by default; the narration plus what the screen shows. */
+.transcript{max-width:720px;margin:12px auto 0}
+.transcript summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--teal);cursor:pointer}
+.transcript summary:hover{text-decoration:underline}
+.transcript-body{padding:4px 0 0}.transcript-body p{margin:0 0 10px;font-size:16px}
+.transcript-screen{padding-top:10px;border-top:1px solid var(--line)}
 
 /* Navy hero band (since November 22, 2026), matching the page header band on All tools and Visual guides.
    The hero stays inside <main>; the band runs edge to edge as one painted layer (border-image with an outset).
@@ -156,7 +162,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
   <section class="hero" aria-labelledby="page-title">
     <div>
       <h1 id="page-title">Leadership tools and frameworks, in one place.</h1>
-      <p class="lead">Start with what’s going on, and we’ll point you to one that fits.</p>
+      <p class="lead">For anyone who leads, with or without a team. Start with what’s going on, and we’ll point you to one that fits.</p>
       <p class="hero-go"><a class="btn hero-btn" href="start/index.html">I’m ready to get started<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       <p class="skip">Already know what you need? Go straight to <a href="tools/index.html">All Tools</a> or <a href="guides/index.html">Visual Guides</a>.</p>
       <p class="small">No account, no login, no spam. Each tool runs in your browser.</p>
@@ -199,6 +205,17 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
     </ol>
     <div class="intro-video">
       <a class="intro-watch" id="intro-watch" href="assets/video/pivot-labs-intro.mp4" aria-haspopup="dialog"><span class="intro-thumb"><img src="assets/video/pivot-labs-intro-thumb.webp" width="480" height="270" alt="" loading="lazy"><span class="intro-play" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="23" fill="var(--ivory)"/><path d="M19 15.5v17l14-8.5z" fill="var(--navy)"/></svg></span></span><span class="intro-watch-txt"><strong>Watch how it works (51 seconds)</strong><span>One tile, one question and one tool, filled in with made-up answers. Captions included.</span></span></a>
+      <details class="transcript">
+        <summary>Read the transcript</summary>
+        <div class="transcript-body">
+          <p>You’ve probably come across a leadership framework or two. Remembering how it works when you actually need it? That’s the hard part.</p>
+          <p>Pivot Labs starts with what’s going on for you, like having too much on your plate. Answer a question or two, and it points you to a tool that fits, with the reason why.</p>
+          <p>Fill it in with your own work, one plain question at a time. Then you leave with a plan. Print it, save a picture of it, or take it into your next conversation.</p>
+          <p>There’s more to explore, and the list keeps growing. No account, no login, and it all runs in your browser.</p>
+          <p>Pivot Labs. Navigating everyday leadership. Find it at pivotlabsleadership.com.</p>
+          <p class="transcript-screen"><strong>What the video shows:</strong> one path through the site. It picks “I have too much on my plate,” answers one question, and opens the Managing or Leading Check with the reason it fits. The check is filled in with made-up answers and ends with a snapshot and a picture you can save, then the video scrolls through All Tools and closes on the Pivot Labs seal.</p>
+        </div>
+      </details>
     </div>
     <div class="intro-foot">
       <a class="btn primary intro-btn" href="start/index.html">I’m ready to get started</a>

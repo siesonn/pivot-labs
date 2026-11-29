@@ -46,6 +46,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--navy);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px var(--ivory)}
+/* On Navy bands the Navy outline disappears, so the ring flips: Ivory outline with a thin Navy gap. */
+.hero :focus-visible,.page-hero :focus-visible{outline-color:var(--ivory);outline-offset:3px;box-shadow:0 0 0 2px var(--navy)}
 .nowrap{white-space:nowrap} /* keeps a hyphenated word like re-engage on one line */
 
 /* Headings and labels. Pages set their own margins and smaller-screen sizes. */
