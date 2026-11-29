@@ -92,7 +92,7 @@ window.PivotStarters = (() => {
     handoff: 'You already know what to hand off. The Delegation Planner helps you agree on what done looks like, who decides what, and when you’ll check in.',
     onboarding: 'Someone new can do their best work sooner when their first weeks are planned. The Onboarding Plan Builder helps you plan who they’ll meet, their first week, real work at 30, 60 and 90 days, and how decisions get made, then print a plan to go over with them. Set aside about 20 to 30 minutes.',
     method: 'Most time methods are good at one thing. The Time Method Picker asks a question or two about what’s going on, then suggests one method to try for a week, with a simple plan.',
-    busy: 'When the work keeps coming back to you, it helps to see where it runs through you and where it doesn’t. The Managing or Leading Check asks ten quick questions about your last two weeks and suggests one small thing to try.'
+    busy: 'When the work keeps coming back to you, it helps to see where it runs through you and where it doesn’t. The Managing or Leading Check has ten quick statements about your last two weeks and suggests one small thing to try.'
   };
 
   const STARTERS = {
@@ -169,7 +169,7 @@ window.PivotStarters = (() => {
         if (a.scope === 'joining') return pick('onboarding', WHY.onboarding);
         if (a.scope === 'team') {
           if (a.owners === 'owns') return pick('roleClarity', 'The Role Clarity Builder helps you make one role clear: what it runs, what it shares, what belongs to someone else, and who decides what. Then you go through the sheet together.');
-          if (a.owners === 'new') return pick('ninetyDay', 'When you’re new, or things are changing, the first month is best spent listening. The 90-Day Leader Plan helps you decide who to meet and what to ask, plan how to work with your manager, and set check-ins at day 30, 60 and 90. You leave with a plan you can print.');
+          if (a.owners === 'new') return pick('ninetyDay', 'When you’re new, or things are changing, it pays to learn before you act. The 90-Day Leader Plan helps you decide who to meet and what to ask, plan how to work with your manager, and set check-ins at day 30, 60 and 90. You leave with a plan you can print.');
           if (a.owners === 'seeEachOther') return pick('johari', 'Seeing how others see you, and sharing how you see yourself, builds trust. Every word on the list is a strength, so it works well as a team activity, with each person making their own window.');
           if (a.owners === 'readiness') return pick('readiness', 'The Readiness Matrix Builder helps you describe four stages in one role, what you’d see at each and how you’d know, then print a matrix for coaching and development conversations. Set aside about an hour.');
           if (a.owners === 'culture') return pick('teamCulture', 'When something feels off but you can’t name it, a quick read helps. The Team Culture Check asks about the last four weeks and shows whether people feel safe to speak up and clear on what good work looks like. It’s your view, so it ends with questions to ask your team. Set aside about 10 minutes.');
