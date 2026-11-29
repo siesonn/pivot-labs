@@ -4,9 +4,9 @@
   checklist, and the role clarity sheet.
   The step engine is shared: assets/js/guided-planner.js.
 
-  Inspired by Cicely Simpson's "Role Clarity Document." The ideas (separate what a role runs,
-  what it shares, and what belongs to someone else; name the people it depends on; separate
-  what it decides alone from what it checks first; go through it together) are used here.
+  Separating what a role runs, what it shares, and what belongs to someone else is a plain-language
+  take on responsibility charts such as RACI. Naming the people it depends on, separating what it
+  decides alone from what it checks first, and going through it together are common practice.
   The structure and wording are our own. Everything describes the role, never the person.
   Suggested decision levels are the same for everyone.
 */
@@ -591,7 +591,7 @@ const RoleClarityBuilder = (() => {
     const foot = el('footer', 'brief-foot');
     foot.append(el('p', null, 'This sheet is a starting point for a conversation about one role, not a description of a person. Change what doesn’t fit.'));
     foot.append(el('p', null, 'Made with the Pivot Labs Role Clarity Builder · ' + new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) +
-      ' · Inspired by Cicely Simpson’s Role Clarity Document. Decision levels adapted from Oncken and Wass (1974).'));
+      ' · Runs, shares and someone else’s: a plain-language take on responsibility charts such as RACI. Decision levels adapted from Oncken and Wass (1974).'));
     brief.append(foot);
     container.append(brief);
   }

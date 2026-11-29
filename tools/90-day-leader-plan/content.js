@@ -5,8 +5,8 @@
 
   Three 30-day parts (listen and learn, make sense of it together, act and check in) are common
   practice. Ideas drawn from Michael D. Watkins (learn before you act, agree on success with your
-  manager, match your approach to the situation) and Michaela Schuler's "How to Rebuild Team
-  Culture in the First 90 Days" infographic (say what stops, close the loop, steady one-on-ones).
+  manager, match your approach to the situation). Saying what stops, closing the loop, and steady
+  one-on-ones are common practice.
   The structure and wording are our own. "The First 90 Days" is a registered mark (Genesis
   Advisers), so it appears only as Watkins' book title in About this tool, never as a name or heading.
 
@@ -389,7 +389,7 @@ const NinetyDayPlan = (() => {
     const foot = el('footer', 'brief-foot');
     foot.append(el('p', null, 'This plan is a starting point. Expect it to change once you’ve listened. Change what doesn’t fit.'));
     foot.append(el('p', null, 'Made with the Pivot Labs 90-Day Leader Plan · ' + new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) +
-      ' · Ideas drawn from Michael D. Watkins (2003, 2013) and Michaela Schuler.'));
+      ' · Ideas drawn from Michael D. Watkins (2003, 2013).'));
     end.append(foot);
     brief.append(end);
     container.append(brief);

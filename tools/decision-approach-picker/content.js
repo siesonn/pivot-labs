@@ -980,7 +980,7 @@ const DecisionPicker = (() => {
     foot.append(el('p', null, 'This record shows what was decided and why, so the reasoning travels with the decision. Update it if new information changes the decision.' +
       (people ? ' Keep it private, and follow your organization’s rules for hiring and promotion records.' : '')));
     foot.append(el('p', null, 'Made with the Pivot Labs Decision Approach Picker · ' + today +
-      (credit[a.method] ? ' · ' + credit[a.method] : '') + ' Making it hold is adapted from Cicely Simpson’s “The Alignment Gap.”'));
+      (credit[a.method] ? ' · ' + credit[a.method] : '')));
     end.append(foot);
     doc.append(end);
     container.append(doc);

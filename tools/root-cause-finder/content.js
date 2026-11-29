@@ -391,8 +391,7 @@ const RootCauseFinder = (() => {
 
   const credit = {
     whys: 'The 5 Whys was developed by Sakichi Toyoda and made widely known by Taiichi Ohno at Toyota.',
-    fishbone: 'The fishbone diagram was developed by Kaoru Ishikawa. Its four areas are adapted from Christian Rebernik’s Root Cause Analysis infographic.',
-    quick: 'Deciding when a full analysis isn’t needed is adapted from Christian Rebernik’s Root Cause Analysis infographic.'
+    fishbone: 'The fishbone diagram was developed by Kaoru Ishikawa. Its four areas are a plain-language version of the cause categories commonly used with it.'
   };
 
   function renderResult(container, a, api) {

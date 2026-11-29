@@ -3,9 +3,9 @@
   Executive Ask Builder content: the steps, concern prompts, checklist, and the ask brief.
   The step engine is shared: assets/js/guided-planner.js.
 
-  Adapted from Cicely Simpson's "How to Present to Senior Leadership as a Leader."
-  The time split and the stall line draw on Alvin Huang's "How To Walk Out Of Any Senior
-  Meeting With A Decision" (added November 23, 2026). The structure and wording here are our own. The brief is for the leader. Concerns are
+  Leading with the ask draws on bottom line up front (BLUF), from U.S. Army writing guidance
+  (AR 25-50). The time split draws on Alvin Huang's "How To Walk Out Of Any Senior Meeting With
+  A Decision" (added November 23, 2026). The structure and wording here are our own. The brief is for the leader. Concerns are
   described by type (cost, timing, capacity, risk), never by guesses about a person.
 */
 const ExecutiveAskBuilder = (() => {
@@ -210,7 +210,7 @@ const ExecutiveAskBuilder = (() => {
     const foot = el('footer', 'brief-foot');
     foot.append(el('p', null, 'This brief is a starting point. Change what doesn’t fit the people and the moment.'));
     foot.append(el('p', null, 'Made with the Pivot Labs Executive Ask Builder · ' + new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) +
-      ' · Adapted from Cicely Simpson’s “How to Present to Senior Leadership as a Leader,” with the time split and stall line drawing on Alvin Huang’s “How To Walk Out Of Any Senior Meeting With A Decision.”'));
+      ' · Leading with the ask draws on bottom line up front (BLUF) from U.S. Army writing guidance. The time split draws on Alvin Huang’s “How To Walk Out Of Any Senior Meeting With A Decision.”'));
     brief.append(foot);
     container.append(brief);
   }

@@ -6,8 +6,8 @@
   Written for the person bringing someone in. The plan is written to the new person, with one
   last page for the manager only ("For you, before they start"), which prints on its own page.
 
-  Inspired by Amy Gibson's "How to Onboard a Senior Hire," with ideas from Talya N. Bauer
-  (SHRM Foundation, 2010) and Oncken and Wass (1974). Credits appear in About this tool only.
+  Common onboarding practice, with ideas from Talya N. Bauer (SHRM Foundation, 2010) and
+  Oncken and Wass (1974). Credits appear in About this tool only.
   The structure and wording are our own.
 
   Rules:

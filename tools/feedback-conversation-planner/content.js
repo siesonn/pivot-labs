@@ -221,7 +221,7 @@ const FeedbackPlanner = (() => {
       (f.agreed ? ' Within a day, send a short note that sums up ' + f.agreed + '.' : '') + ' Your plan includes a starter note.';
   }
 
-  // Before you talk: a self-check adapted from infographics by Amy Gibson and Cicely Simpson.
+  // Before you talk: a self-check built on common feedback practice.
   const checks = {
     checksChange: [
       { value: 'specific', label: 'My example is specific, and I saw or heard it myself.', reminder: 'Find one specific example you saw or heard yourself.' },

@@ -267,7 +267,7 @@ const CoachingPlanner = (() => {
   const followNote = a => (a.approach === 'share' ? 'Suggested: ' + shareCheckIn.charAt(0).toLowerCase() + shareCheckIn.slice(1)
     : checkIn[a.approach] ? 'Suggested: check in ' + checkIn[a.approach] + '.' : '');
 
-  // Before you talk: traps adapted from Amy Gibson's "How to Coach Your Team," plus a fairness check.
+  // Before you talk: common coaching traps, plus a fairness check.
   const coachChecks = [
     { value: 'ready', label: 'I’m ready to let them find the answer, even if I have one in mind.', reminder: 'Decide to hold your own answer until they’ve shared theirs.' },
     { value: 'open', label: 'My questions are open, not suggestions phrased as questions.', reminder: 'Reread your questions. Rewrite any that start with “Don’t you think” or “Have you tried.”' },
@@ -342,8 +342,8 @@ const CoachingPlanner = (() => {
     weigh: 'The four parts draw on the GROW™ model; weighing gains and costs draws on Irving Janis and Leon Mann’s decisional balance sheet.',
     action: 'The four parts draw on the GROW™ model and Peter Hawkins’s CLEAR model.',
     reconnect: 'Draws on Max Landsberg’s Skill/Will Matrix.',
-    share: 'Adapted from Amy Gibson’s coaching, mentoring, and managing infographic.',
-    direct: 'Adapted from Amy Gibson’s coaching, mentoring, and managing infographic.'
+    share: 'Choosing to share draws on Myles Downey’s spectrum of directive and non-directive coaching.',
+    direct: 'Choosing to direct draws on Myles Downey’s spectrum of directive and non-directive coaching.'
   };
 
   function middle(plan, a, api) {
