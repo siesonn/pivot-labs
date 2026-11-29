@@ -76,6 +76,10 @@ window.PivotStarters = (() => {
     readiness: {
       title: 'Readiness Matrix Builder', href: 'tools/readiness-matrix-builder/index.html',
       summary: 'Map what ready looks like in one role. Describe four stages, what you’d see at each one and how you’d know, then print a matrix to use in development conversations.'
+    },
+    teamCulture: {
+      title: 'Team Culture Check', href: 'tools/team-culture-check/index.html',
+      summary: 'Answer 12 short statements about the last four weeks. See whether people feel safe to speak up and know what good work looks like, then get questions to ask your team.'
     }
   };
 
@@ -131,6 +135,7 @@ window.PivotStarters = (() => {
           { value: 'new', label: 'I’m new to this team, or the team is going through a change.' },
           { value: 'seeEachOther', label: 'We want to understand how we see each other.' },
           { value: 'readiness', label: 'I want to set clear expectations for how people grow in a role.' },
+          { value: 'culture', label: 'I want a better sense of how the team is really doing.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
         { id: 'team', type: 'choice', label: 'What’s going on?', showIf: a => a.scope === 'person' || a.scope === 'unsure', options: [
@@ -157,7 +162,8 @@ window.PivotStarters = (() => {
         tool('ninetyDay', 'When you’re new to a team, or the team is going through a change.'),
         tool('onboarding', 'When someone new is joining the team.'),
         tool('johari', 'When you want to see how others see you.'),
-        tool('readiness', 'When you want to map what ready looks like in a role.')
+        tool('readiness', 'When you want to map what ready looks like in a role.'),
+        tool('teamCulture', 'When you want a read on how the team is doing.')
       ],
       suggest(a) {
         if (a.scope === 'joining') return pick('onboarding', WHY.onboarding);
@@ -166,6 +172,7 @@ window.PivotStarters = (() => {
           if (a.owners === 'new') return pick('ninetyDay', 'When you’re new, or things are changing, the first month is best spent listening. The 90-Day Leader Plan helps you decide who to meet and what to ask, plan how to work with your manager, and set check-ins at day 30, 60 and 90. You leave with a plan you can print.');
           if (a.owners === 'seeEachOther') return pick('johari', 'Seeing how others see you, and sharing how you see yourself, builds trust. Every word on the list is a strength, so it works well as a team activity, with each person making their own window.');
           if (a.owners === 'readiness') return pick('readiness', 'The Readiness Matrix Builder helps you describe four stages in one role, what you’d see at each and how you’d know, then print a matrix for coaching and development conversations. Set aside about an hour.');
+          if (a.owners === 'culture') return pick('teamCulture', 'When something feels off but you can’t name it, a quick read helps. The Team Culture Check asks about the last four weeks and shows whether people feel safe to speak up and clear on what good work looks like. It’s your view, so it ends with questions to ask your team. Set aside about 10 minutes.');
           if (a.owners === 'unsure') return pick('roleClarity', 'Start with one role. The Role Clarity Builder lists what the role runs, what it shares, and what belongs to someone else, and marks anything that isn’t settled yet.');
           return null;
         }

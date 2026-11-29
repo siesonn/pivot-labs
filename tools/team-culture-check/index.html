@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Get a quick read on how your team is doing with the Pivot Labs Team Culture Check. Twelve short statements about the last four weeks, a snapshot of your team, and questions to ask them."><title>Team Culture Check | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Team Culture Check | Pivot Labs"><meta property="og:description" content="Get a quick read on how your team is doing with the Pivot Labs Team Culture Check. Twelve short statements about the last four weeks, a snapshot of your team, and questions to ask them."><meta property="og:url" content="https://pivotlabsleadership.com/tools/team-culture-check/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/pivot-labs-share-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pivot Labs: Navigating Everyday Leadership"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, and the guided planner layout come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1320px}
+main{max-width:1320px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:640px;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+
+/* Statements: the four answers sit in a row on wider screens, two by two on phones */
+.planner-field fieldset:has(input[value="unsure"]) .guide-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.planner-field+.planner-field{margin-top:28px}
+.planner-field:has(.area-label)+.planner-field{margin-top:12px}
+.planner-field:has(.area-label):not(:first-child){margin-top:40px}
+.area-label{margin:0;font-size:22px;color:var(--navy)}
+
+/* The snapshot */
+.brief-text{margin:8px 0 0}
+.brief-table{width:100%;margin-top:8px;border-collapse:collapse;font-size:16px}
+.brief-table th,.brief-table td{padding:8px 10px;border:1px solid var(--card-line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.brief-table th{background:var(--selected-tint);font-weight:700}
+.brief-table th:nth-child(1){width:60%}
+.brief-table tr{break-inside:avoid}
+.snap-now{font-weight:700}
+.snap-sit h4{margin-top:16px}
+
+/* The 2 by 2: one cell per corner, the team's corner tinted, a dot at the exact scores. Drawn in HTML so every word is live text. */
+.sit-pic{max-width:560px;margin:12px 0 16px;padding:16px 20px;background:#fff;border:1px solid var(--card-line);border-radius:var(--radius)}
+.brief .sit-title{margin:0 0 12px;font-family:var(--display);font-size:18px;font-weight:700;color:var(--navy)}
+.sit-frame{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px}
+.sit-axis{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:15px;font-weight:700;color:var(--navy)}
+.sit-x{grid-column:2;text-align:center;font-size:15px;font-weight:700;color:var(--navy)}
+.sit-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:300px;border:1px solid var(--card-line);border-radius:8px;overflow:hidden;background:var(--ivory)}
+.sit-cell{display:flex;justify-content:center;padding:8px;text-align:center;font-size:15px;line-height:1.25;color:var(--espresso)}
+.sit-cell:nth-child(-n+2){align-items:flex-start;border-bottom:1px solid var(--card-line)}
+.sit-cell:nth-child(n+3){align-items:flex-end}
+.sit-cell:nth-child(odd){border-right:1px solid var(--card-line)}
+.sit-cell.is-team{background:var(--teal-tint);font-weight:700;color:var(--navy)}
+.sit-dot{position:absolute;z-index:1;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+.brief .sit-caption{margin:12px 0 0;font-size:14px}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .brief-table{font-size:10pt}
+  .brief-table th,.brief-table td{padding:3pt 5pt;border-color:#a8a8a8}
+  .planner-page .brief-section{margin-top:10pt;padding-top:6pt}
+  .planner-page .brief-section h3{font-size:13pt}
+  .planner-page .brief-section-head{break-after:avoid}
+  .planner-page .brief h4{break-after:avoid}
+  .sit-pic{max-width:4.6in;margin:4pt 0 6pt;padding:6pt 10pt;break-inside:avoid;border-color:#a8a8a8}
+  .planner-page .brief .sit-title{font-size:11pt;margin-bottom:4pt}
+  .sit-grid{height:2.3in;border-color:#a8a8a8}
+  .sit-cell{font-size:9.5pt;padding:4pt}
+  .sit-cell:nth-child(-n+2){border-bottom-color:#a8a8a8}
+  .sit-cell:nth-child(odd){border-right-color:#a8a8a8}
+  .sit-cell.is-team,.sit-dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sit-axis,.sit-x{font-size:9.5pt}
+  .sit-dot{width:13pt;height:13pt;margin:-6.5pt 0 0 -6.5pt;border-width:2pt}
+  .planner-page .brief .sit-caption{font-size:9pt;margin-top:3pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+  .planner-field fieldset:has(input[value="unsure"]) .guide-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Narrow phones: a little less padding so "Most weeks" stays on one line */
+@media(max-width:420px){
+  .planner-field fieldset:has(input[value="unsure"]) .guide-options label{padding:12px;gap:8px}
+}
+/* On narrow screens the 2 by 2 gets a little less padding, and the area table becomes labeled lines. Screen only. */
+@media screen and (max-width:740px){
+  .sit-pic{padding:12px}
+  .brief-table,.brief-table tbody,.brief-table tr,.brief-table td{display:block;width:100%}
+  .brief-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .brief-table tr{margin-top:12px;border:1px solid var(--card-line);border-radius:var(--radius)}
+  .brief-table td{border:0;border-bottom:1px solid var(--line);padding:8px 12px}
+  .brief-table td:last-child{border-bottom:0}
+  .brief-table td::before{content:attr(data-label);display:block;font-size:14px;font-weight:700}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript></head><body class="planner-page">
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main>
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Team Culture Check</p>
+      <h1>How is your team really doing?</h1>
+      <p>You can usually tell when something’s off on a team, even when you can’t name it. This check helps you put words to it. Answer 12 short statements about the last few weeks, and you’ll get a snapshot of two things: whether people feel safe to speak up, and whether they’re clear on what good work looks like. It’s your view, not a full culture assessment, so it ends with questions to ask your team. About 10 minutes. Nothing is saved.</p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart">Start over</button></div>
+  </section>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Next</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>This is a quick read on how your team feels right now, from your point of view. It isn’t a full culture assessment, a team survey or a score, and it doesn’t rate anyone. The best next step is to ask your team, using the questions in your snapshot.</p>
+    <p>The two lines in the picture come from Amy C. Edmondson’s research on psychological safety: the shared belief that it’s safe to speak up, ask questions and admit mistakes on a team. Her work shows that teams do their best when people feel safe to speak up and also know what good work looks like. The 2 by 2 is adapted from “Psychological Safety and Learning Behavior in Work Teams” (<cite>Administrative Science Quarterly,</cite> 1999) and <cite>The Fearless Organization</cite> (Wiley, 2018).</p>
+    <p>“Trust in you” draws on Frances Frei and Anne Morriss’s idea that people trust a leader when they see the real you, believe your reasoning, and feel you care. From “Begin with Trust” (<cite>Harvard Business Review,</cite> May–June 2020).</p>
+    <p>The idea that people need the basics, like knowing the goal and their part in it, before they can do their best draws on Abraham Maslow’s “A Theory of Human Motivation” (<cite>Psychological Review,</cite> 1943).</p>
+    <p>The statements and wording are our own. Nothing you enter is saved or sent anywhere.</p>
+  </section>
+</main><footer class="tool-footer"><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../johari-window/index.html">Johari Window</a><span class="why">Get the team talking about how they see each other.</span></li><li><a href="../role-clarity-builder/index.html">Role Clarity Builder</a><span class="why">Sort out who owns what, one role at a time.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your snapshot. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script>
+'use strict';
+GuidedPlanner.create(TeamCultureCheck);
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
