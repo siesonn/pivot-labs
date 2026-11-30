@@ -136,6 +136,7 @@ window.PivotStarters = (() => {
           { value: 'seeEachOther', label: 'We want to understand how we see each other.' },
           { value: 'readiness', label: 'I want to set clear expectations for how people grow in a role.' },
           { value: 'culture', label: 'I want a better sense of how the team is really doing.' },
+          { value: 'energy', label: 'People seem checked out or low on energy.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
         { id: 'team', type: 'choice', label: 'What’s going on?', showIf: a => a.scope === 'person' || a.scope === 'unsure', options: [
@@ -144,6 +145,7 @@ window.PivotStarters = (() => {
           { value: 'support', label: 'I’m not sure how much support someone needs on a task.' },
           { value: 'hesitant', label: 'Someone seems hesitant about their work lately.' },
           { value: 'grow', label: 'I want to help someone grow.' },
+          { value: 'energy', label: 'People seem checked out or low on energy.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
         { id: 'growTask', type: 'choice', label: 'Where are you starting from?', showIf: a => (a.scope === 'person' || a.scope === 'unsure') && a.team === 'grow', options: [
@@ -173,6 +175,7 @@ window.PivotStarters = (() => {
           if (a.owners === 'seeEachOther') return pick('johari', 'Seeing how others see you, and sharing how you see yourself, builds trust. Every word on the list is a strength, so it works well as a team activity, with each person making their own window.');
           if (a.owners === 'readiness') return pick('readiness', 'The Readiness Matrix Builder helps you describe four stages in one role, what you’d see at each and how you’d know, then print a matrix for coaching and development conversations. Set aside about an hour.');
           if (a.owners === 'culture') return pick('teamCulture', 'When something feels off but you can’t name it, a quick read helps. The Team Culture Check asks about the last four weeks and shows whether people feel safe to speak up and clear on what good work looks like. It’s your view, so it ends with questions to ask your team. Set aside about 10 minutes.');
+          if (a.owners === 'energy') return pick('teamCulture', 'Low energy across a team often comes back to whether people feel safe to speak up and clear on what good work looks like. The Team Culture Check asks about the last four weeks, shows where the team sits, and ends with questions to ask your team. Set aside about 10 minutes.');
           if (a.owners === 'unsure') return pick('roleClarity', 'Start with one role. The Role Clarity Builder lists what the role runs, what it shares, and what belongs to someone else, and marks anything that isn’t settled yet.');
           return null;
         }
@@ -187,6 +190,7 @@ window.PivotStarters = (() => {
             if (a.growTask === 'notTalked') return pick('coaching', 'Start with a conversation about where they want to go. The Coaching Approach Picker suggests an approach and helps you plan the questions you’ll ask.');
             if (a.growTask === 'unsure') return pick('coaching', 'The Coaching Approach Picker asks a few questions about the situation, then suggests whether to coach, share your experience, or give direction.');
             return null;
+          case 'energy': return pick('development', 'Pick one task to start. The Team Development Map looks at their skill and willingness for that task, asks what might be behind the low energy, such as workload, confidence, clarity, or interest, and suggests a next step.');
           case 'unsure': return pick('development', 'Start with one person and one task. The Team Development Map suggests a next step and links to the planner that helps you carry it out.');
           default: return null;
         }
