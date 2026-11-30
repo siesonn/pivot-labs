@@ -337,10 +337,10 @@ const CoachingPlanner = (() => {
   }
 
   const credit = {
-    goal: 'The four parts draw on the GROW™ model, Sir John Whitmore and colleagues.',
-    working: 'The four parts draw on the GROW™ model; the questions draw on the solution-focused approach of Steve de Shazer and Insoo Kim Berg.',
-    weigh: 'The four parts draw on the GROW™ model; weighing gains and costs draws on Irving Janis and Leon Mann’s decisional balance sheet.',
-    action: 'The four parts draw on the GROW™ model and Peter Hawkins’s CLEAR model.',
+    goal: 'The four parts draw on the GROW model, Sir John Whitmore and colleagues.',
+    working: 'The four parts draw on the GROW model; the questions draw on the solution-focused approach of Steve de Shazer and Insoo Kim Berg.',
+    weigh: 'The four parts draw on the GROW model; weighing gains and costs draws on Irving Janis and Leon Mann’s decisional balance sheet.',
+    action: 'The four parts draw on the GROW model and Peter Hawkins’s CLEAR model.',
     reconnect: 'Draws on Max Landsberg’s Skill/Will Matrix.',
     share: 'Choosing to share draws on Myles Downey’s spectrum of directive and non-directive coaching.',
     direct: 'Choosing to direct draws on Myles Downey’s spectrum of directive and non-directive coaching.'

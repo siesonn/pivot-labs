@@ -842,7 +842,7 @@ const DecisionPicker = (() => {
 
   const credit = {
     known: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden.',
-    compare: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden. The scoring table adapts Stuart Pugh’s concept selection method.',
+    compare: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden. The scoring table lays options against the same criteria, drawing on Stuart Pugh’s concept selection method, and weights them using Charles Kepner and Benjamin Tregoe’s musts and wants.',
     try: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden.',
     steady: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden.'
   };
