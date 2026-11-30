@@ -312,7 +312,7 @@ const TeamCultureCheck = (() => {
     const when = longDate(a.again);
     if (when) {
       const lookAgain = el('section', 'brief-section snap-again');
-      lookAgain.append(el('p', null, 'Look again on ' + when + '. Run this check again and see what’s moved.'));
+      lookAgain.append(el('p', null, 'Check again on ' + when + '. Run this check again and see what’s moved.'));
       brief.append(lookAgain);
     }
     container.append(brief);
@@ -350,7 +350,7 @@ const TeamCultureCheck = (() => {
       title: 'Pick a date to check again',
       intro: 'How a team feels doesn’t change overnight. Pick a date to run this check again, after you’ve tried something and talked with your team.',
       fields: [
-        { id: 'again', type: 'date', optional: true, label: 'Look again on',
+        { id: 'again', type: 'date', optional: true, label: 'Check again on',
           hint: 'Four to six weeks gives a change time to show. Change the date if you’d like.', default: () => inFourWeeks() }
       ]
     }

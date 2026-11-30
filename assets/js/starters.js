@@ -8,6 +8,8 @@
 
   To add a tool to a situation: add it to TOOLS, add it to the situation's options, add an answer that
   leads to it, and send that answer to it in suggest(). Keep a question to five answers plus "I'm not sure."
+  (One exception, November 30, 2026: the team situation's two "What's going on?" questions have six, for the
+  low-energy answer. Don't add a seventh; split the question instead.)
   When a situation needs more, add a question in front that splits it (showIf on the later questions).
   The same answers must always give the same suggestion.
 */
@@ -145,7 +147,7 @@ window.PivotStarters = (() => {
           { value: 'support', label: 'I’m not sure how much support someone needs on a task.' },
           { value: 'hesitant', label: 'Someone seems hesitant about their work lately.' },
           { value: 'grow', label: 'I want to help someone grow.' },
-          { value: 'energy', label: 'People seem checked out or low on energy.' },
+          { value: 'energy', label: 'Someone seems checked out or low on energy.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
         { id: 'growTask', type: 'choice', label: 'Where are you starting from?', showIf: a => (a.scope === 'person' || a.scope === 'unsure') && a.team === 'grow', options: [
@@ -190,7 +192,7 @@ window.PivotStarters = (() => {
             if (a.growTask === 'notTalked') return pick('coaching', 'Start with a conversation about where they want to go. The Coaching Approach Picker suggests an approach and helps you plan the questions you’ll ask.');
             if (a.growTask === 'unsure') return pick('coaching', 'The Coaching Approach Picker asks a few questions about the situation, then suggests whether to coach, share your experience, or give direction.');
             return null;
-          case 'energy': return pick('development', 'Pick one task to start. The Team Development Map looks at their skill and willingness for that task, asks what might be behind the low energy, such as workload, confidence, clarity, or interest, and suggests a next step.');
+          case 'energy': return pick('development', 'The Team Development Map looks at one person’s skill and willingness for a specific task. It asks what might be behind the low energy, such as workload, confidence, clarity, or interest, and suggests a next step. You’ll pick one task to start.');
           case 'unsure': return pick('development', 'Start with one person and one task. The Team Development Map suggests a next step and links to the planner that helps you carry it out.');
           default: return null;
         }
