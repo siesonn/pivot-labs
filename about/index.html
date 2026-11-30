@@ -16,16 +16,45 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
 .about-section ul{padding-left:22px}
 .about-section li{margin-bottom:6px}
 .lede{margin:24px 0 0;max-width:680px;font-size:18px}
-.about-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.about-side{margin-top:40px;padding:24px;background:var(--teal-tint);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:8px}
-.about-side h2{margin:0 0 12px;font-size:22px;text-align:center}
-.about-side .btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 10px;text-align:center}
-.about-side p{margin:12px 0 0;font-size:15px;text-align:center;overflow-wrap:anywhere}
-@media screen and (min-width:900px){
-  .about-layout{grid-template-columns:minmax(0,1fr) 320px;gap:0 64px;align-items:start}
-  .about-side{position:sticky;top:24px;margin-top:0}
+.about-layout{display:block}
+.about-section a[href^="mailto:"]{overflow-wrap:anywhere}
+
+/* Example results under "What this is" (since November 30, 2026). Real tool results, each linking to its tool. */
+.result-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 20px!important;padding:0!important;list-style:none}
+.result-shots li{margin:0}
+.result-shots a{display:block;height:100%;color:var(--navy);text-decoration:none;background:var(--ivory);border:1px solid var(--card-line);border-radius:var(--radius);overflow:hidden}
+.result-shots a:hover{background:var(--hover-tint)}
+.result-shots a:hover strong{text-decoration:underline}
+.result-shots img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.result-shots span{display:block;padding:10px 14px 12px;font-size:15px;line-height:1.35}
+.result-shots strong{display:block;font-size:16px}
+
+/* Privacy as three short rows with line icons, then the feedback form note. */
+.privacy-rows{margin:12px 0 0!important;padding:0!important;list-style:none}
+.privacy-rows li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.privacy-rows li:first-child{padding-top:4px}
+.privacy-rows svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--teal-tint);color:var(--navy)}
+.privacy-rows p{margin:0;padding-top:2px}
+.privacy-rows strong{display:block;font-size:18px;color:var(--navy)}
+.about-section .privacy-note{margin:14px 0 0;font-size:15px}
+
+/* Closing block: one feedback line, then the three buttons. Replaces the old sidebar and "Get in touch". */
+.about-close{margin-top:40px;max-width:680px;padding:24px;background:var(--teal-tint);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:8px}
+.about-close h2{margin:0 0 8px;font-size:22px}
+.about-close p{margin:0 0 16px}
+.about-close-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media screen and (max-width:480px){
+  .result-shots{grid-template-columns:minmax(0,1fr)}
+  .about-close-actions .btn{flex:1 1 100%}
 }
-@media print{.about-side{display:none}}
+@media print{.about-close{display:none}.result-shots a{break-inside:avoid}}
+
+/* Desktop (since November 30, 2026): the 680px reading column sits centered, and the hero matches it,
+   so the title's left edge and the seal's right edge line up with the text below. 776px = 680px + 48px padding each side. */
+@media screen and (min-width:741px){
+  .about-layout>div{max-width:680px;margin-inline:auto}
+  .page-hero-seal .page-hero-inner{max-width:776px}
+}
 @media screen and (max-width:719px){
   main{padding:32px 16px 40px}
   .topbar,.site-footer>div{padding-inline:16px}
@@ -56,13 +85,17 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
   <section class="about-section" aria-labelledby="what-title">
     <h2 id="what-title">What this is</h2>
     <p>Almost everyone who leads ends up figuring it out as they go. The hard conversation, the full plate, the problem that keeps coming back: if that’s you, you’re in good company. Pivot Labs is a set of free tools and visual guides for those moments. Each tool walks you through a real situation and ends with something you can use: a short plan, a brief, or a picture you can share. It’s for formal leaders, for people who lead from their seat, and for anyone who wants a little more guidance in their day-to-day leadership.</p>
+    <ul class="result-shots" aria-label="Examples of finished tool results">
+      <li><a href="../tools/team-culture-check/index.html"><img src="../assets/img/about-result-team-culture-check.webp" width="720" height="540" loading="lazy" decoding="async" alt="A Team Culture Check snapshot: a two by two picture with the team placed in “Open, not yet clear.”"><span><strong>Team Culture Check</strong> Where your team sits right now</span></a></li>
+      <li><a href="../tools/eisenhower-matrix/index.html"><img src="../assets/img/about-result-eisenhower-matrix.webp" width="720" height="540" loading="lazy" decoding="async" alt="A finished Eisenhower Matrix: seven tasks sorted into Do now, Schedule, Delegate or discuss, and Reconsider."><span><strong>Eisenhower Matrix</strong> A finished priority map</span></a></li>
+    </ul>
     <p>Sometimes a leader needs to pivot. That’s where the name comes from. These tools help you work out what to change and what to do next.</p>
-    <p><a href="../tools/index.html">Browse the tools</a> · <a href="../guides/index.html">Browse the visual guides</a></p>
   </section>
 
   <section class="about-section" aria-labelledby="made-title">
-    <h2 id="made-title">How the tools and guides are made</h2>
-    <p>Almost every tool and guide starts from a well-known leadership method, because the best ideas are usually the ones plenty of leaders have already tested. AI helps with research and first drafts. A person reads and approves everything before it goes live.</p>
+    <h2 id="made-title">How it’s made</h2>
+    <p>Most tools and guides start from a well-known leadership method. AI helps with research and first drafts. A person reads and approves everything before it goes live.</p>
+    <p>When we know who created an idea, we name them on the tool or guide, with sources. The drawings and wording are our own. When a tool borrows part of its structure from someone’s work, the tool says so. If you created a method we’ve used and want the credit changed, email <a href="mailto:hello@pivotlabsleadership.com">hello@pivotlabsleadership.com</a>.</p>
   </section>
 
   <section class="about-section" aria-labelledby="behind-title">
@@ -70,33 +103,26 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
     <p>Pivot Labs was built by Siesonn Fontaine, who has worked in higher education since 2013 and has designed learning experiences and led training and quality work since 2015. Siesonn holds an MS in Industrial and Organizational Psychology and is CAPM certified. Siesonn built Pivot Labs because leaders juggle a lot, and the frameworks that could help are easy to forget, hard to find, or don’t come up until there’s a problem to solve.</p>
   </section>
 
-  <section class="about-section" aria-labelledby="credit-title">
-    <h2 id="credit-title">Who we learned from</h2>
-    <p>Most leadership ideas started with someone: a researcher, a practitioner, a teacher. When we know who, we name them on the tool or guide, with sources. The drawings and wording are our own. When a tool borrows part of its structure from someone’s work, the tool says so. If you created a method we’ve used and want the credit changed, write to us.</p>
-  </section>
-
   <section class="about-section" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Your privacy</h2>
-    <ul>
-      <li>What you type into a tool stays on your screen. Nothing is saved or sent anywhere unless you choose to print, save, or share it, and it’s gone when you close or refresh the page.</li>
-      <li>We count visits with Cloudflare Web Analytics, a privacy-friendly service. It doesn’t use cookies or follow you across other sites.</li>
-      <li>No accounts, no sign-ups.</li>
-      <li>The optional feedback form is run by Google Forms. Whatever you type into it goes to Google and to us, so please leave out anything private. Only add your email if you’d like a reply. If you leave a review there, it appears on this site only if you say yes.</li>
+    <ul class="privacy-rows">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><p><strong>Stays on your screen</strong> Nothing you type into a tool is saved or sent anywhere unless you print, save, or share it. It’s gone when you close or refresh the page.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg><p><strong>No cookies or tracking</strong> We count visits with Cloudflare Web Analytics. It doesn’t use cookies or follow you across other sites.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 8l5 5M22 8l-5 5"/></svg><p><strong>No accounts</strong> No sign-ups, nothing to log into.</p></li>
     </ul>
+    <p class="privacy-note">The optional feedback form runs on Google Forms, so what you type there goes to Google and to us. Please leave out anything private. Reviews appear here only if you say yes.</p>
   </section>
 
-  <section class="about-section" aria-labelledby="contact-title">
-    <h2 id="contact-title">Get in touch</h2>
-    <p>Tried a tool or guide? Tell us how it went in the <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">feedback form<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
-    <p>Credit changes, corrections, or anything else? Email <a href="mailto:hello@pivotlabsleadership.com">hello@pivotlabsleadership.com</a></p>
+  <section class="about-close" aria-labelledby="close-title">
+    <h2 id="close-title">Keep exploring</h2>
+    <p>Tried a tool or guide, or spotted something we should fix? We’d love to hear about it.</p>
+    <div class="about-close-actions">
+      <a class="btn primary" href="../tools/index.html">Browse the tools</a>
+      <a class="btn" href="../guides/index.html">Browse the visual guides</a>
+      <a class="btn" href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
   </section>
   </div>
-  <aside class="about-side" aria-labelledby="side-title">
-    <h2 id="side-title">Keep exploring</h2>
-    <a class="btn primary" href="../tools/index.html">Browse the tools</a>
-    <a class="btn" href="../guides/index.html">Browse the visual guides</a>
-    <a class="btn" href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-  </aside>
   </div>
 </main>
 <footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span><a href="../">Home</a> · <a href="../guides/index.html">Visual Guides</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
