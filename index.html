@@ -49,6 +49,8 @@ h1{margin:0 0 16px}
 .band .acts{display:flex;flex-wrap:wrap;gap:12px}
 .tag{background:var(--navy);color:var(--ivory)}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero-seal img{margin:0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Tablet portrait and phone landscape (741 to 1000 px): keep the seal beside the text, smaller, so it doesn't drop below and leave an empty navy block (mobile check, November 30, 2026). */
+@media(min-width:741px) and (max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 220px;gap:32px}.hero-seal{padding:0}.hero-seal img{width:220px;height:220px;margin:0 auto}}
 @media(max-width:740px){
   .hero-seal{padding:0;order:-1}.hero-seal img{width:140px;height:140px;margin:0}
   .collage{gap:10px}.collage figure{padding:8px 8px 6px}.collage figcaption{font-size:12px}

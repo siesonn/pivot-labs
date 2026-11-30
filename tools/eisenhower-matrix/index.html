@@ -120,6 +120,23 @@ legend{padding:0;font-weight:600}
 #wizard-task{margin:8px 0;padding:12px 16px;max-height:7.5rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mocha-tint);border-radius:var(--radius);font-weight:600}
 #guide-stage{margin:16px 0 0}
 .dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:24px}
+/* Guide me: the buttons stay pinned to the bottom of the dialog while the questions scroll, so Continue is always in view on short screens (mobile check, November 30, 2026). The negative margins match the dialog's padding. */
+#wizard{scroll-padding-bottom:96px}
+#wizard .dialog-actions{position:sticky;bottom:-32px;z-index:1;margin:24px -32px -32px;padding:12px 32px 32px;background:var(--ivory);border-top:1px solid var(--line)}
+@media(max-width:740px){#wizard .dialog-actions{bottom:-24px;margin:24px -24px -24px;padding:12px 24px 24px}}
+/* Short screens (phones in landscape): tighter spacing so more of each question fits. */
+@media(max-height:600px){
+  #wizard{max-height:calc(100vh - 16px);padding-top:20px}
+  #wizard h2{font-size:21px;margin:2px 0 4px}
+  #wizard-task{margin:6px 0;padding:8px 12px;max-height:4.5rem}
+  #guide-stage{margin-top:8px}
+  #guide-form fieldset{margin:8px 0}
+  #guide-form legend{font-size:18px;margin-bottom:4px}
+  #wizard .hint{margin-bottom:8px}
+  #wizard .guide-options label{padding:8px 14px}
+  #wizard .dialog-actions{bottom:-24px;margin:12px -24px -24px;padding:10px 24px 24px}
+  #wizard{padding-left:24px;padding-right:24px;padding-bottom:24px}
+}
 .result{background:var(--slate-tint);border-left:4px solid var(--navy);border-radius:var(--radius);padding:16px 20px;margin-top:16px}
 .result strong{display:block;font-family:var(--display);font-size:24px;font-weight:600;line-height:1.25;margin-top:4px}
 #recommendation p{margin:8px 0}

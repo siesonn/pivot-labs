@@ -199,8 +199,8 @@ const TeamCultureCheck = (() => {
   }
 
   // The 2 by 2: safe to speak up up the side, clear on what good work looks like along the bottom.
-  // Drawn in HTML so every word is live text. The dot sits at the exact scores (0 to 2 on each line),
-  // kept a little inside the frame so it never sits on the edge. Screen readers hear one sentence;
+  // Drawn in HTML so every word is live text. The dot sits at the scores (0 to 2 on each line),
+  // kept a little inside the frame so it never sits on the edge, and off the dividing lines (below). Screen readers hear one sentence;
   // the drawn picture is hidden from them (the corner text repeats it).
   function sitPicture(a, place) {
     const fig = el('figure', 'sit-pic');
@@ -216,8 +216,14 @@ const TeamCultureCheck = (() => {
     const dot = el('span', 'sit-dot');
     const across = average(lineTally(a, 'clear')) / 2;
     const up = average(lineTally(a, 'safe')) / 2;
-    dot.style.left = (6 + across * 88) + '%';
-    dot.style.top = (100 - (12 + up * 76)) + '%';
+    // Scores at or near the middle would put the dot on a dividing line, so it is moved just far enough
+    // into the team's own (shaded) corner to read at a glance. Scores farther out are drawn as they are.
+    let left = 6 + across * 88;
+    let top = 100 - (12 + up * 76);
+    left = place.clear ? Math.max(left, 59) : Math.min(left, 41);
+    top = place.safe ? Math.min(top, 39) : Math.max(top, 61);
+    dot.style.left = left + '%';
+    dot.style.top = top + '%';
     grid.append(dot);
     frame.append(el('span', 'sit-axis', lines.safe.name), grid, el('span', 'sit-x', lines.clear.name));
     drawn.append(frame, el('p', 'sit-caption', 'A picture of the last four weeks, not a grade.'));
