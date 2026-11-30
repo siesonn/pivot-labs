@@ -104,7 +104,7 @@ window.PivotStarters = (() => {
           { value: 'list', label: 'I have a long list and don’t know where to start.' },
           { value: 'handoff', label: 'I know what I want to hand off. I need to plan how.' },
           { value: 'busy', label: 'I’m busy all the time, and the work keeps coming back to me.' },
-          { value: 'method', label: 'I’m not sure how to run my day or my week.' },
+          { value: 'method', label: 'I want a better way to run my day or my week.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] }
       ],
@@ -224,7 +224,7 @@ window.PivotStarters = (() => {
     wrong: {
       questions: [
         { id: 'wrong', type: 'choice', label: 'What keeps happening?',
-          hint: 'Most repeat problems have something in the setup behind them, even when one person is involved.',
+          hint: 'Most repeat problems come from how the work is set up, even when one person is involved.',
           options: [
             { value: 'process', label: 'A process, handoff, or tool keeps breaking down.' },
             { value: 'fires', label: 'The same urgent problem keeps landing on my desk.' },
