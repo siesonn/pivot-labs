@@ -289,7 +289,7 @@ const ReEngagementPlanner = (() => {
     if (text(a.closer)) part('Close with', para(text(a.closer)));
     brief.append(talk);
 
-    const personal = section('If something personal comes up');
+    const personal = section('If something comes up');
     personal.append(el('p', null, support), el('p', null, leaving));
     brief.append(personal);
 
@@ -335,9 +335,9 @@ const ReEngagementPlanner = (() => {
       lines.setAttribute('aria-hidden', 'true');
       for (let i = 0; i < 3; i++) lines.append(el('div'));
       s.append(el('p', null, 'How are things going?'));
-      if (c.label === 'Check-in 1') {
-        s.append(el('p', null, 'Did I follow through on what I said I’d do?'));
-        if (text(a.before)) s.append(el('p', 'brief-text', text(a.before)));
+      if (c.label === 'Check-in 1' && text(a.before)) {
+        s.append(el('p', null, 'Ask yourself: did you follow through on what you said you’d do?'),
+          el('p', 'brief-text', text(a.before)));
       }
       s.append(lines);
       brief.append(s);
