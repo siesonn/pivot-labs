@@ -302,7 +302,7 @@ const TeamCultureCheck = (() => {
       : 'It’s the area with the most room to grow, in the half of the picture that needs the most work.'));
     where.append(el('h4', null, 'One thing to try this week'), el('p', null, start.tryThis));
     where.append(el('h4', null, 'Questions to ask your team'),
-      el('p', null, 'Ask these in a team meeting or one on one. Then listen more than you talk, and thank people for what they tell you, even when it’s hard to hear.'));
+      el('p', null, 'Ask these in a team meeting or one-on-one. Then listen more than you talk, and thank people for what they tell you, even when it’s hard to hear.'));
     const ul = el('ul');
     start.ask.forEach(q => ul.append(el('li', null, q)));
     where.append(ul);

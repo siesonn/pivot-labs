@@ -166,6 +166,8 @@ cite{font-style:italic}
 .planner-page #status{bottom:16px}
 .planner-page #undo-bar{bottom:64px}
 .planner-page #status:empty+#undo-bar{bottom:16px}
+.planner-page #status.visually-hidden{width:1px;height:1px;margin:-1px;padding:0;border:0;box-shadow:none}
+.planner-page #status.visually-hidden+#undo-bar{bottom:16px}
 
 /* Tag: a small label such as "Suggested" */
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--teal-tint);font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;vertical-align:middle}
