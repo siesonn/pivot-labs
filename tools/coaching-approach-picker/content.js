@@ -369,6 +369,15 @@ const CoachingPlanner = (() => {
       plan.append(q);
       const g = section('What to agree on', 3, api, 'what you’ll agree on');
       g.append(pairs([['What you could change or offer', a.offer], ['What you’ll agree on', a.agree]]));
+      // A longer follow-through plan. On screen only. Opens in a new tab and carries no names or text.
+      const more = el('p', 'small no-print');
+      const planner = el('a', null, 'Re-engagement Planner');
+      planner.href = '../re-engagement-planner/index.html';
+      planner.target = '_blank';
+      planner.rel = 'noopener';
+      planner.append(el('span', 'visually-hidden', ' (opens in a new tab)'));
+      more.append('Want a plan for the next few weeks too? The ', planner, ' helps you set up check-ins after this conversation.');
+      g.append(more);
       plan.append(g);
       return;
     }

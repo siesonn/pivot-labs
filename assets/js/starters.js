@@ -79,6 +79,10 @@ window.PivotStarters = (() => {
       title: 'Readiness Matrix Builder', href: 'tools/readiness-matrix-builder/index.html',
       summary: 'Map what ready looks like in one role. Describe four stages, what you’d see at each one and how you’d know, then print a matrix to use in development conversations.'
     },
+    reengage: {
+      title: 'Re-engagement Planner', href: 'tools/re-engagement-planner/index.html',
+      summary: 'Plan a conversation with someone who seems to have pulled back, then check back over the next few weeks. You leave with a plan and a check-in page.'
+    },
     teamCulture: {
       title: 'Team Culture Check', href: 'tools/team-culture-check/index.html',
       summary: 'Answer 12 short statements about the last four weeks. See whether people feel safe to speak up and know what good work looks like, then get questions to ask your team.'
@@ -150,6 +154,11 @@ window.PivotStarters = (() => {
           { value: 'energy', label: 'Someone seems checked out or low on energy.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
+        { id: 'hesitantScope', type: 'choice', label: 'Is it about one task, or their work in general?', showIf: a => (a.scope === 'person' || a.scope === 'unsure') && a.team === 'hesitant', options: [
+          { value: 'task', label: 'One task or project.' },
+          { value: 'general', label: 'Their work in general, over the last few weeks.' },
+          { value: 'unsure', label: 'I’m not sure.' }
+        ] },
         { id: 'growTask', type: 'choice', label: 'Where are you starting from?', showIf: a => (a.scope === 'person' || a.scope === 'unsure') && a.team === 'grow', options: [
           { value: 'task', label: 'I have a task or project that could stretch them.' },
           { value: 'ideas', label: 'They know what they want to work on, and I have ideas to share.' },
@@ -162,6 +171,7 @@ window.PivotStarters = (() => {
         tool('delegation', 'When you want to hand off a piece of work.'),
         tool('development', 'When you’re deciding how much support someone needs on a task.'),
         tool('coaching', 'When you want to help someone think something through.'),
+        tool('reengage', 'When someone seems to have pulled back from their work.'),
         tool('roleClarity', 'When people aren’t sure who owns what.'),
         tool('ninetyDay', 'When you’re new to a team, or the team is going through a change.'),
         tool('onboarding', 'When someone new is joining the team.'),
@@ -185,14 +195,17 @@ window.PivotStarters = (() => {
           case 'talk': return pick('feedback', 'Whether it’s praise, a concern, or a nudge to grow, the Feedback Conversation Planner suggests an approach and helps you plan what to say, what to ask, and how to follow up.');
           case 'handoff': return pick('delegation', WHY.handoff);
           case 'support': return pick('development', 'The Team Development Map looks at one person and one task. It asks about their skill and willingness for that task and suggests whether to guide, stretch, re-engage, or direct.');
-          case 'hesitant': return pick('development', 'Pick one task to start. The Team Development Map asks what might be behind the hesitation, such as workload, confidence, clarity, or interest, and the answer shapes your next step.');
+          case 'hesitant':
+            if (a.hesitantScope === 'task') return pick('development', 'Start with that task. The Team Development Map asks what might be behind the hesitation, such as workload, confidence, clarity, or interest, and the answer shapes your next step.');
+            if (a.hesitantScope === 'general' || a.hesitantScope === 'unsure') return pick('reengage', 'When someone pulls back, the first step is understanding why. The Re-engagement Planner helps you put words to what you’ve noticed, plan a conversation that opens things up, and check back over the next few weeks. Set aside 10 to 15 minutes.');
+            return null;
           case 'grow':
             if (a.growTask === 'task') return pick('development', 'Real work is a good place to grow. The Team Development Map helps you decide how far to stretch them and how much support to give.');
             if (a.growTask === 'ideas') return pick('feedback', 'The Feedback Conversation Planner helps you agree on one thing to work toward and trade ideas for the next chance to try it.');
             if (a.growTask === 'notTalked') return pick('coaching', 'Start with a conversation about where they want to go. The Coaching Approach Picker suggests an approach and helps you plan the questions you’ll ask.');
             if (a.growTask === 'unsure') return pick('coaching', 'The Coaching Approach Picker asks a few questions about the situation, then suggests whether to coach, share your experience, or give direction.');
             return null;
-          case 'energy': return pick('development', 'The Team Development Map looks at one person’s skill and willingness for a specific task. It asks what might be behind the low energy, such as workload, confidence, clarity, or interest, and suggests a next step. You’ll pick one task to start.');
+          case 'energy': return pick('reengage', 'When someone pulls back, the first step is understanding why. The Re-engagement Planner helps you put words to what you’ve noticed, plan a conversation that opens things up, and check back over the next few weeks. Set aside 10 to 15 minutes.');
           case 'unsure': return pick('development', 'Start with one person and one task. The Team Development Map suggests a next step and links to the planner that helps you carry it out.');
           default: return null;
         }
