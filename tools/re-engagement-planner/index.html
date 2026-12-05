@@ -26,8 +26,9 @@ h1{margin:8px 0 16px}
 
 #status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
 #status{bottom:16px}
+#status.visually-hidden{width:1px;height:1px;margin:-1px;padding:0;border:0;box-shadow:none}
 #undo-bar{bottom:64px}
-#status:empty+#undo-bar{bottom:16px}
+#status+#undo-bar{bottom:16px}
 
 @media print{
   @page{size:letter portrait;margin:.5in}
@@ -42,7 +43,8 @@ h1{margin:8px 0 16px}
   .planner-page .brief p{margin-top:3pt}
   .private-note{padding:5pt 8pt}
   .planner-page .brief.checkin-page{break-before:page;margin:0}
-  .planner-page .brief-lines div{height:22pt}
+  .planner-page .brief-lines div{height:17pt}
+  .planner-page .checkin-page .brief-section{margin-top:7pt;padding-top:5pt}
 }
 
 @media(max-width:1000px){
@@ -73,7 +75,7 @@ h1{margin:8px 0 16px}
       <h1>Has someone pulled back lately?</h1>
       <p>Someone who used to jump in has gone quiet. Maybe the work still gets done, but something’s different, and you’re not sure what. This planner helps you put words to what you’ve noticed, plan a conversation that opens things up instead of putting them on the spot, and check back over the next few weeks. One conversation is a start, not a fix. About 10 to 15 minutes. Nothing is saved.</p>
     </div>
-    <div class="actions"><button class="btn" type="button" id="restart">Start over</button></div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
   </section>
   <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> To keep your plan, print it or save it as a PDF.</div></div>
   <div class="planner-layout">
@@ -94,16 +96,19 @@ h1{margin:8px 0 16px}
   <section class="about" aria-labelledby="about-title">
     <h2 id="about-title">About this tool</h2>
     <p>This planner helps you prepare for a conversation with someone who seems to have pulled back, and check back over the next few weeks. It isn’t a performance review, a survey or a judgment of anyone. Your guesses stay guesses: the conversation is how you find out what’s really going on.</p>
-    <p>Three of the guesses in step 2 come from Richard M. Ryan and Edward L. Deci’s Self-Determination Theory: having a say in how you work, feeling capable and stretched, and feeling connected to the people around you. Their research shows people bring more of themselves to work when those needs are met. From “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being” (<cite>American Psychologist,</cite> 2000) and <cite>Intrinsic Motivation and Self-Determination in Human Behavior</cite> (Plenum, 1985).</p>
+    <p>Three of the guesses in step 2 come from Richard M. Ryan and Edward L. Deci’s Self-Determination Theory: having a say in how you work, feeling capable and stretched, and feeling connected to the people around you. Their research links meeting those needs with people bringing more of themselves to their work. From Ryan and Deci, “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being” (<cite>American Psychologist,</cite> 2000), and Deci and Ryan, <cite>Intrinsic Motivation and Self-Determination in Human Behavior</cite> (Plenum, 1985).</p>
     <p>Asking what keeps someone, before they’ve decided to go, draws on Beverly Kaye and Sharon Jordan-Evans’s stay interviews, from <cite>Hello Stay Interviews, Goodbye Talent Loss</cite> (Berrett-Koehler, 2015).</p>
     <p>Open questions, specific recognition and checking in over time are common practice.</p>
     <p>The questions and wording are our own. Nothing you enter is saved or sent anywhere.</p>
   </section>
 </main><footer class="tool-footer"><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../coaching-approach-picker/index.html">Coaching Approach Picker</a><span class="why">Choose how to coach them and plan the questions you’ll ask.</span></li><li><a href="../feedback-conversation-planner/index.html">Feedback Conversation Planner</a><span class="why">Plan a clearer conversation about the work, if it comes to that.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
-<div id="status" role="status" aria-live="polite"></div>
+<div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
 <div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
 <dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your plan. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
 <script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script>
 'use strict';
-GuidedPlanner.create(ReEngagementPlanner);
+const planner = GuidedPlanner.create(ReEngagementPlanner);
+// The top Start over button shows only once something has been typed, picked or changed.
+const showRestart = () => setTimeout(() => { document.getElementById('restart').hidden = !ReEngagementPlanner.isDirty(planner.answers); });
+['input', 'change', 'click'].forEach(type => document.addEventListener(type, showRestart));
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

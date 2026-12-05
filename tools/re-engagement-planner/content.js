@@ -37,8 +37,8 @@ const ReEngagementPlanner = (() => {
       ask: ['How are things with the rest of the team?', 'Who do you like working with, or wish you worked with more?'],
       offers: ['Team them up with someone on a piece of work.', 'Give them a regular spot to share their work with the team.'] },
     { value: 'me', label: 'Something about how we work together, or how I lead.',
-      ask: ['Is there something I could do differently that would help?', 'How do our one on ones feel to you, and what would make them more useful?'],
-      offers: ['Change how your one on ones run, based on what they tell you.', 'Share the why behind your decisions sooner.'] },
+      ask: ['Is there something I could do differently that would help?', 'How do our one-on-ones feel to you, and what would make them more useful?'],
+      offers: ['Change how your one-on-ones run, based on what they tell you.', 'Share the why behind your decisions sooner.'] },
     { value: 'clarity', label: 'Priorities, or what good work looks like, aren’t clear.',
       ask: ['What do you think matters most in your work right now?', 'Is there anything you’re working on where you’re not sure what “done” looks like?'],
       offers: ['Agree on their top two or three priorities together.', 'Write down what a good result looks like for one piece of work.'] },
@@ -51,7 +51,7 @@ const ReEngagementPlanner = (() => {
   ];
   const picked = a => guesses.filter(g => g.value !== 'unknown' && a.guess.includes(g.value));
 
-  const generalOffers = ['A new challenge, if they’d like one.', 'A change in the mix of their work.', 'More say in how they do one piece of it.'];
+  const generalOffers = ['Something new to work on, if they’d like it.', 'A change in the mix of their work.', 'More say in how they do one piece of it.'];
   const offerList = a => picked(a).flatMap(g => g.offers).concat(generalOffers);
   // Only offers still on the list count, so changing a guess drops its offers from the plan.
   const chosenOffers = a => offerList(a).filter(o => a.offers.includes(o));
@@ -66,6 +66,7 @@ const ReEngagementPlanner = (() => {
     'Is anything getting in the way that I could help with?'
   ];
   const support = 'If they mention something personal or health-related, listen, and point them to support such as an employee assistance program or HR. You don’t need to solve it.';
+  const leaving = 'If they say they’re thinking about leaving, thank them for being honest, ask what would make staying worth it, and don’t promise anything on the spot.';
   const questionList = a => a.questions.map(q => text(q.text)).filter(Boolean);
 
   // Dates, as date field values (YYYY-MM-DD)
@@ -88,6 +89,8 @@ const ReEngagementPlanner = (() => {
   const checks = [{ id: 'c1', days: 7 }, { id: 'c2', days: 21 }, { id: 'c3', days: 42 }];
   const checkDates = a => checks.map((c, i) => ({ label: 'Check-in ' + (i + 1), date: longDate(a[c.id]) })).filter(c => c.date);
 
+  const firstLine = a => (longDate(a.first) ? 'First conversation: ' + longDate(a.first) : '');
+
   // Step fields
   function checkbox(value, label, checked) {
     const lab = el('label');
@@ -101,7 +104,7 @@ const ReEngagementPlanner = (() => {
 
   function renderGuess(wrap, api) {
     const set = el('fieldset');
-    set.append(el('legend', null, 'What might be behind it? (optional)'));
+    set.append(el('legend', null, 'Your guesses (optional)'));
     const box = el('div', 'guide-options');
     guesses.forEach(g => box.append(checkbox(g.value, g.label, api.answers.guess.includes(g.value))));
     set.append(box);
@@ -119,7 +122,7 @@ const ReEngagementPlanner = (() => {
   function renderQuestions(wrap, api) {
     const a = api.answers;
     wrap.append(el('p', 'row-question', 'Questions to ask'),
-      el('p', 'small field-hint', 'Edit any of these, remove what doesn’t fit, or add your own.'));
+      el('p', 'small field-hint', 'These are starting points. Edit any of them, remove what doesn’t fit, or add your own.'));
     const list = el('div', 'ask-list');
     const add = el('button', 'btn row-add', 'Add a question');
     add.type = 'button';
@@ -177,7 +180,7 @@ const ReEngagementPlanner = (() => {
       box.append(el('p', 'row-question', 'If it comes up'), ifComesUp(api.answers, 'h3'));
       wrap.append(box);
     }
-    wrap.append(el('p', 'planner-note', support));
+    wrap.append(el('p', 'planner-note', support), el('p', 'planner-note', leaving));
   }
 
   function renderOffers(wrap, api) {
@@ -215,7 +218,7 @@ const ReEngagementPlanner = (() => {
     }
     wrap.append(dateBox('first', 'When’s the first conversation?', 'Change it if it’s later. Your check-in dates count from this day.'));
     checks.forEach((c, i) => wrap.append(dateBox(c.id, 'Check-in ' + (i + 1))));
-    wrap.append(el('p', 'planner-tip', 'Change any date you like. A check-in can be short: ten minutes in a one on one counts.'));
+    wrap.append(el('p', 'planner-tip', 'Change any date you like. A check-in can be short: ten minutes in a one-on-one counts.'));
     inputs.first.addEventListener('input', () => {
       api.set('first', inputs.first.value);
       if (!inputs.first.value) return;
@@ -287,7 +290,7 @@ const ReEngagementPlanner = (() => {
     brief.append(talk);
 
     const personal = section('If something personal comes up');
-    personal.append(el('p', null, support));
+    personal.append(el('p', null, support), el('p', null, leaving));
     brief.append(personal);
 
     const offers = chosenOffers(a).concat(text(a.otherOffer) ? [text(a.otherOffer)] : []);
@@ -302,9 +305,10 @@ const ReEngagementPlanner = (() => {
       before.append(el('p', 'brief-text', text(a.before)));
       brief.append(before);
     }
-    if (checkDates(a).length) {
+    const first = firstLine(a);
+    if (first || checkDates(a).length) {
       const dates = section('Your check-ins');
-      dates.append(list(checkDates(a).map(c => c.label + ': ' + c.date)));
+      dates.append(list((first ? [first] : []).concat(checkDates(a).map(c => c.label + ': ' + c.date))));
       brief.append(dates);
     }
     return brief;
@@ -317,6 +321,7 @@ const ReEngagementPlanner = (() => {
     brief.append(brandLine(), el('h2', 'brief-title', name ? 'Check-ins with ' + name : 'Check-ins'),
       el('p', null, 'Start each one by asking how things are going, then listen. You’re comparing with where things started, not grading anyone.'));
     const from = section('Where things started');
+    if (firstLine(a)) from.append(el('p', null, firstLine(a)));
     from.append(el('p', 'brief-text', text(a.noticed)));
     brief.append(from);
     const notice = section('What you might notice');
@@ -329,7 +334,12 @@ const ReEngagementPlanner = (() => {
       const lines = el('div', 'brief-lines');
       lines.setAttribute('aria-hidden', 'true');
       for (let i = 0; i < 3; i++) lines.append(el('div'));
-      s.append(el('p', null, 'How are things going?'), lines);
+      s.append(el('p', null, 'How are things going?'));
+      if (c.label === 'Check-in 1') {
+        s.append(el('p', null, 'Did I follow through on what I said I’d do?'));
+        if (text(a.before)) s.append(el('p', 'brief-text', text(a.before)));
+      }
+      s.append(lines);
       brief.append(s);
     });
     const stuck = section('If nothing has moved by the last check-in');
@@ -352,7 +362,10 @@ const ReEngagementPlanner = (() => {
     const again = el('button', 'btn', 'Start over');
     again.type = 'button';
     again.addEventListener('click', () => api.restart());
-    actions.append(print, again);
+    const back = el('button', 'btn', 'Edit your answers');
+    back.type = 'button';
+    back.addEventListener('click', () => api.goTo('checkins'));
+    actions.append(print, back, again);
     container.append(actions,
       el('p', 'small no-print', 'In the print window, choose “Save as PDF” to keep a digital copy, and turn off browser headers and footers for a cleaner page.'),
       planPage(a), checkinPage(a));
@@ -388,7 +401,7 @@ const ReEngagementPlanner = (() => {
       intro: 'The goal of this first talk is to listen and understand, not to fix anything yet. Ask, then let the pauses sit. Most people need a minute before they say what’s really going on.',
       fields: [
         { id: 'where', type: 'text', maxlength: 150, optional: true, label: 'When and where?',
-          hint: 'Somewhere private, at a time that isn’t rushed, and not right after a tough meeting. A regular one on one works if there’s room in it.' },
+          hint: 'Somewhere private, at a time that isn’t rushed, and not right after a tough meeting. A regular one-on-one works if there’s room in it.' },
         { id: 'opener', type: 'textarea', maxlength: 400, optional: true, label: 'How you’ll open',
           hint: 'Say it in your own words. Keep what you’ve noticed short and kind, then let them talk.' },
         custom('questions', renderQuestions),
