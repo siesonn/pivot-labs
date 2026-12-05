@@ -110,6 +110,13 @@ const GuidedPlanner = (() => {
       refresh: () => refresh()
     };
 
+    // The top Start over button shows only once something has been typed or picked, or step 1 is behind them.
+    function showRestart() {
+      dom.restart.hidden = furthest === 0 && !cfg.isDirty(answers);
+    }
+    // Custom fields can change answers without going through the form handlers, so check after any action.
+    ['input', 'change', 'click'].forEach(type => document.addEventListener(type, () => setTimeout(showRestart)));
+
     // Step list: finished and reached steps are buttons; later steps are plain text.
     function renderSteps() {
       dom.steps.replaceChildren();
@@ -231,6 +238,7 @@ const GuidedPlanner = (() => {
     // Show or hide conditional fields and update suggestion notes without rebuilding inputs.
     // Step titles can depend on answers (for example the chosen approach), so the step list follows.
     function refresh() {
+      showRestart();
       if (titles().join('\n') !== stepTitles) renderSteps();
       if (current >= total) return;
       // The button label can depend on answers (for example a stage name typed on this step).
@@ -328,6 +336,7 @@ const GuidedPlanner = (() => {
       } else renderStep();
       // Drawn after the step, so titles reflect answers the step sets as it opens.
       renderSteps();
+      showRestart();
     }
 
     // Typing and choosing save answers right away, so Back and the step list keep them.

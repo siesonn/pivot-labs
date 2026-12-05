@@ -342,3 +342,25 @@ cite{font-style:italic}
    .planner-ready to the body once the first step is drawn. Each planner page has a <noscript> rule that
    keeps Share, About and the footer visible if script does not run. */
 .planner-page:not(.planner-ready) .planner-nav,.planner-page:not(.planner-ready) .share,.planner-page:not(.planner-ready) .about,.planner-page:not(.planner-ready) .tool-footer{display:none}
+
+/* Header and footer line up on every page (December 2026). Tool work areas can be wider underneath.
+   The two-class selectors win over the width each page sets for itself. */
+.site-header .topbar{max-width:1200px;padding-inline:48px}
+footer.tool-footer.tool-footer{max-width:1200px;padding-inline:48px}
+footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
+@media(max-width:740px){.site-header .topbar,footer.tool-footer.tool-footer,footer.site-footer>div{padding-inline:16px}}
+
+/* Tablets and phones held sideways: no tagline, so the name and menu share one row */
+@media screen and (min-width:500px) and (max-width:1000px){
+  .site-header .brand-tagline{display:none}
+  .site-header .topbar{flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 12px}
+  .site-header .site-nav{margin:0 0 0 auto}
+}
+@media screen and (min-width:500px) and (max-width:600px){
+  .site-header .brand-name{font-size:22px}
+  .site-header .site-nav{gap:0}
+  .site-header .site-nav a{padding-inline:6px;font-size:15px}
+}
+
+/* Narrow screens: leave out the header band picture on All Tools and Visual Guides, so the list starts near the top */
+@media screen and (max-width:640px){.page-hero:not(.page-hero-seal) .page-hero-art{display:none}}

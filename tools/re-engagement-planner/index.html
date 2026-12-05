@@ -107,8 +107,5 @@ h1{margin:8px 0 16px}
 <dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your plan. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
 <script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script>
 'use strict';
-const planner = GuidedPlanner.create(ReEngagementPlanner);
-// The top Start over button shows only once something has been typed, picked or changed.
-const showRestart = () => setTimeout(() => { document.getElementById('restart').hidden = !ReEngagementPlanner.isDirty(planner.answers); });
-['input', 'change', 'click'].forEach(type => document.addEventListener(type, showRestart));
+GuidedPlanner.create(ReEngagementPlanner);
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
