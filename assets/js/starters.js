@@ -86,6 +86,10 @@ window.PivotStarters = (() => {
     teamCulture: {
       title: 'Team Culture Check', href: 'tools/team-culture-check/index.html',
       summary: 'Answer 12 short statements about the last four weeks. See whether people feel safe to speak up and know what good work looks like, then get questions to ask your team.'
+    },
+    receivingFeedback: {
+      title: 'Receiving Feedback Reflection', href: 'tools/receiving-feedback-reflection/index.html',
+      summary: 'Make sense of feedback you got, then plan a follow-up question and one thing to try. You leave with a one-page reflection.'
     }
   };
 
@@ -217,17 +221,20 @@ window.PivotStarters = (() => {
         { id: 'talk', type: 'choice', label: 'Who’s the conversation with?', options: [
           { value: 'team', label: 'Someone I lead.' },
           { value: 'senior', label: 'My manager or senior leaders.' },
+          { value: 'gotFeedback', label: 'Someone who gave me feedback.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] }
       ],
       options: [
         tool('feedback', 'When you need to talk with someone about their work.'),
-        tool('executiveAsk', 'When you need a decision from a manager or senior leaders.')
+        tool('executiveAsk', 'When you need a decision from a manager or senior leaders.'),
+        tool('receivingFeedback', 'When someone gave you feedback and it’s still on your mind.')
       ],
       suggest(a) {
         switch (a.talk) {
           case 'team': return pick('feedback', 'Whether it’s praise, a concern, or a nudge to grow, the Feedback Conversation Planner suggests an approach and helps you plan what to say, what to ask, and how to follow up.');
           case 'senior': return pick('executiveAsk', 'You need a decision. The Executive Ask Builder helps you say the ask in one sentence, give just enough context, prepare for concerns, and close by asking again.');
+          case 'gotFeedback': return pick('receivingFeedback', 'Before you go back to them, sort out what was said and what fits. The Receiving Feedback Reflection helps you plan a follow-up question and one thing to try. About 10 minutes.');
           case 'unsure': return pick('feedback', 'Start here. If the conversation is a request for a decision from senior leaders, use the Executive Ask Builder instead.');
           default: return null;
         }
