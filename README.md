@@ -143,9 +143,20 @@ The Emotion Wheel tool has its own pair of shareable images, kept in `tools/emot
 
 ## Share previews
 
-When a Pivot Labs link is posted on LinkedIn or elsewhere, the site shows a title, a short description, and a picture. Every page has these tags right after its `</title>`: `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` (with width, height, and alt text), and `twitter:card`. The description repeats the page's own `description`. The title repeats the page's `<title>` on most pages, but every tool page has its own short `og:title` that says what the visitor gets (for example "Find a time method to try this week"), written December 6, 2026 and kept under about 55 characters so phones do not cut it off; a new tool needs one. `og:url` is the page's folder address, for example `https://pivotlabsleadership.com/tools/eisenhower-matrix/`. Every page uses the same picture, `assets/img/pivot-labs-share-1200x630.png` (1200 x 630 px, the shape link previews use). Link previews need full web addresses, so `og:image` and `og:url` start with `https://pivotlabsleadership.com`.
+When a Pivot Labs link is posted on LinkedIn or elsewhere, the site shows a title, a short description, and a picture. Every page has these tags right after its `</title>`: `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` (with width, height, and alt text), and `twitter:card`. The description repeats the page's own `description`. The title repeats the page's `<title>` on most pages, but every tool page has its own short `og:title` that says what the visitor gets (for example "Find a time method to try this week"), written December 6, 2026 and kept under about 55 characters so phones do not cut it off; a new tool needs one. `og:url` is the page's folder address, for example `https://pivotlabsleadership.com/tools/eisenhower-matrix/`. The home page, Start Here, About, the guides and the other pages use the same picture, `assets/img/pivot-labs-share-1200x630.png` (1200 x 630 px, the shape link previews use). Every tool page has its own picture, `assets/img/share/tools/<tool-folder-name>.png`, with the tool's preview title as a big headline, the tool's name and the seal (see "Tool share pictures" below); its `og:image:alt` reads "Tool name, a free tool from Pivot Labs: the preview title." Link previews need full web addresses, so `og:image` and `og:url` start with `https://pivotlabsleadership.com`.
 
 For a new page, copy the tags from a similar page and change the title, description, and `og:url`. Keep them matching the page's own title and description.
+
+### Tool share pictures
+
+Each tool's link preview picture is made from `scripts/share-images/template.html` and the wording in `scripts/share-images/items.json` (the tool's name and its preview title, the same words as the tool page's `og:title`). To add or change one, edit `items.json`, then run this from the repository's top folder (it needs Google Chrome):
+
+```
+python3 -I scripts/share-images/build.py            # all tools
+python3 -I scripts/share-images/build.py time-method-picker   # one tool
+```
+
+The pictures go to `assets/img/share/tools/`. Then set the tool page's `og:image` to `https://pivotlabsleadership.com/assets/img/share/tools/<tool-folder-name>.png` and its `og:image:alt` to match. Keep the preview title under about 55 characters so it stays at two or three lines. A new tool needs an entry here, a picture, and the tags. LinkedIn keeps old previews for a while, so run the link through LinkedIn's Post Inspector (linkedin.com/post-inspector) after any change. The guides still use the general picture, because their own share pictures are tall (1080 x 1350) and would be cropped in a link preview.
 
 The picture's source is `assets/img/share-source.html`. To change the picture, edit it, then remake the PNG from the repository's top folder:
 

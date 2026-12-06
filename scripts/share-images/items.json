@@ -1,0 +1,23 @@
+{
+ "tools": {
+  "eisenhower-matrix": ["Eisenhower Matrix", "Sort a crowded to-do list into a plan"],
+  "time-method-picker": ["Time Method Picker", "Find a time method to try this week"],
+  "managing-or-leading-check": ["Managing or Leading Check", "Is the work running through you, or without you?"],
+  "delegation-planner": ["Delegation Planner", "Plan a handoff and a clear brief to share"],
+  "feedback-conversation-planner": ["Feedback Conversation Planner", "Prepare a feedback conversation and print a plan"],
+  "receiving-feedback-reflection": ["Receiving Feedback Reflection", "Still thinking about feedback? Sort what fits"],
+  "re-engagement-planner": ["Re-engagement Planner", "Someone gone quiet? Plan the conversation"],
+  "coaching-approach-picker": ["Coaching Approach Picker", "Plan one coaching conversation"],
+  "decision-approach-picker": ["Decision Approach Picker", "Not sure how to decide? Pick an approach"],
+  "executive-ask-builder": ["Executive Ask Builder", "Prepare to ask senior leaders for a decision"],
+  "role-clarity-builder": ["Role Clarity Builder", "Make one role clear, then print the sheet"],
+  "root-cause-finder": ["Root Cause Finder", "Same problem keeps coming back? Find the cause"],
+  "team-development-map": ["Team Development Map", "Decide how to support someone on one task"],
+  "team-culture-check": ["Team Culture Check", "A quick read on how your team is doing"],
+  "90-day-leader-plan": ["90-Day Leader Plan", "How will you spend the next 90 days?"],
+  "onboarding-plan-builder": ["Onboarding Plan Builder", "Plan the first three months for a new hire"],
+  "readiness-matrix-builder": ["Readiness Matrix Builder", "Map what ready looks like for a role"],
+  "johari-window": ["Johari Window", "What do others see in you?"],
+  "emotion-wheel": ["Emotion Wheel", "Name what you’re feeling, then decide what’s next"]
+ }
+}

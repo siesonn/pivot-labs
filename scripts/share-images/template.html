@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=1200"><title>Source for a tool share image | Pivot Labs</title><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<!--
+  Template for the 1200 x 630 link preview picture of one tool or guide. Not a page for visitors.
+  build.py fills in {{KIND}}, {{NAME}}, {{PROMISE}} and renders one PNG per entry in items.json. Edit the wording in items.json, not here.
+-->
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{display:flex;align-items:center;border-top:14px solid var(--navy);box-sizing:border-box;background:var(--ivory);color:var(--navy);font-family:var(--body)}
+.text{flex:1;min-width:0;padding:0 40px 0 80px;display:flex;flex-direction:column;justify-content:center;height:100%}
+.kind{margin:0;font-size:28px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--teal)}
+h1{margin:18px 0 0;font-family:var(--display);font-weight:700;font-size:70px;line-height:1.1;letter-spacing:-1px;text-wrap:balance}
+.rule{width:120px;height:3px;background:var(--mocha);margin:30px 0 22px}
+.name{margin:0;font-family:var(--display);font-style:italic;font-size:36px;line-height:1.25;color:var(--espresso)}
+.url{margin:34px 0 0;font-size:26px;font-weight:700;letter-spacing:.4px;color:var(--teal)}
+.seal{flex:0 0 auto;padding:0 72px 0 8px}
+.seal img{display:block;width:230px;height:230px}
+</style></head>
+<body>
+<div class="text">
+  <p class="kind">{{KIND}}</p>
+  <h1>{{PROMISE}}</h1>
+  <div class="rule"></div>
+  <p class="name">{{NAME}}, from Pivot Labs</p>
+  <p class="url">pivotlabsleadership.com</p>
+</div>
+<div class="seal"><img src="../../assets/img/pivot-labs-seal-560.webp" alt=""></div>
+</body></html>
