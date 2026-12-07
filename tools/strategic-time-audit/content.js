@@ -72,14 +72,17 @@ const StrategicTimeAudit = (() => {
   const counted = a => KINDS.reduce((sum, k) => sum + hoursOf(a, k.id), 0);
   const withHours = a => OTHERS.filter(k => hoursOf(a, k.id) > 0);
 
-  // Where the hours come from. A chosen kind with hours wins; "I’m not sure" (or a kind that
-  // no longer has hours) uses the kind with the most hours, ties in list order.
+  // Where the hours come from. A chosen kind with hours wins. "I’m not sure" uses the kind you said
+  // little of it needed you (the most hours if more than one), so the plan agrees with the note on the
+  // audit page; if you marked none, it uses the kind with the most hours. Ties go in list order.
+  // Nothing chosen yet (or a kind that no longer has hours) gives no source, so the moves wait.
+  const mostHours = (a, list) => list.reduce((best, k) => (hoursOf(a, k.id) > hoursOf(a, best.id) ? k : best), list[0]);
+  const littleKinds = a => withHours(a).filter(k => a['need_' + k.id] === 'little');
   function source(a) {
     const open = withHours(a);
     if (!open.length) return null;
-    const picked = open.find(k => k.id === a.source);
-    if (picked) return picked;
-    return open.reduce((best, k) => (hoursOf(a, k.id) > hoursOf(a, best.id) ? k : best), open[0]);
+    if (a.source === 'unsure') return mostHours(a, littleKinds(a).length ? littleKinds(a) : open);
+    return open.find(k => k.id === a.source) || null;
   }
 
   // Dates
@@ -222,10 +225,19 @@ const StrategicTimeAudit = (() => {
       const note = el('p', 'planner-note');
       note.setAttribute('aria-live', 'polite');
       const update = () => { note.textContent = hoursOf(a, 'priority') > 0 || text(a.h_priority) !== '' ? 'Last week: ' + hoursWord(hoursOf(a, 'priority')) + '.' : ''; };
+      // Gentle, never blocking: shown when the target is at least 6 hours and double last week's, or over half of last week's total.
+      const big = el('p', 'planner-note');
+      big.setAttribute('aria-live', 'polite');
+      const bigUpdate = () => {
+        const t = num(a.target), last = hoursOf(a, 'priority');
+        const jump = !isNaN(t) && t > 0 && t <= 120 && ((t - last >= 6 && t >= 2 * last) || (total(a) > 0 && t > total(a) / 2));
+        big.textContent = jump ? 'That’s a big step up from last week. A smaller step may be easier to keep. You can keep this number if it feels right.' : '';
+      };
       numberBox(wrap, api, { id: 'target', label: 'How many hours would you like to give to what matters most next week?',
-        hint: 'Your number, not a rule. Pick one you can reach. A couple more hours is often a big change.' });
-      wrap.append(note);
+        hint: 'Your number, not a rule. Pick one you can reach. A couple more hours is often a big change.', onInput: bigUpdate });
+      wrap.append(note, big);
       update();
+      bigUpdate();
     },
     validate(a) {
       const n = num(a.target);
@@ -241,7 +253,9 @@ const StrategicTimeAudit = (() => {
     type: 'choice',
     label: 'Where will those hours come from?',
     options: a => withHours(a).map(k => ({ value: k.id, label: k.name })).concat([{ value: 'unsure', label: "I’m not sure" }]),
-    note: a => (a.source === 'unsure' && source(a) ? "We’ll look at " + source(a).name.toLowerCase() + ', your biggest block.' : '')
+    note: a => (a.source === 'unsure' && source(a)
+      ? "We’ll look at " + source(a).name.toLowerCase() + (littleKinds(a).length ? ', where you said little of it needed you.' : ', your biggest block.')
+      : '')
   };
 
   // The moves depend on the source picked just above, so this field draws its own choices
@@ -258,6 +272,10 @@ const StrategicTimeAudit = (() => {
         const moves = s ? movesFor(s.id) : [];
         if (a.move && !moves.some(m => m.value === a.move)) api.set('move', '');
         set.replaceChildren(api.el('legend', null, 'Which move fits?'));
+        if (!s) {
+          set.append(api.el('p', 'hint', 'Pick where the hours will come from, and the moves that fit will show here.'), slot);
+          return;
+        }
         const opts = api.el('div', 'guide-options');
         moves.forEach((m, i) => {
           const lab = api.el('label');
@@ -281,11 +299,12 @@ const StrategicTimeAudit = (() => {
       });
     },
     validate(a) {
-      const s = source(a);
-      if (!s) return [];
+      if (!withHours(a).length) return [];
       if (a.source !== 'unsure' && !withHours(a).some(k => k.id === a.source)) {
         return [{ errorId: 'err-source', focusId: 'source-0', message: 'Choose where the hours will come from.' }];
       }
+      const s = source(a);
+      if (!s) return [];
       if (!movesFor(s.id).some(m => m.value === a.move)) {
         return [{ errorId: 'err-move', focusId: 'move-0', message: 'Choose a move to continue.' }];
       }
@@ -407,6 +426,14 @@ const StrategicTimeAudit = (() => {
     });
     if (left > 0) { const seg = el('span', 'audit-seg audit-seg-left'); seg.style.flexGrow = String(left); bar.append(seg); }
     where.append(bar);
+    // A small color square beside each row name matches the bar. It is decoration; the name carries the meaning.
+    const rowHead = (id, name) => {
+      const th = el('th');
+      const dot = el('span', 'audit-dot audit-dot-' + id);
+      dot.setAttribute('aria-hidden', 'true');
+      th.append(dot, document.createTextNode(name));
+      return th;
+    };
     // Each cell carries its column name so a narrow screen can stack the rows.
     const labelCells = tr => ['Hours', 'Share of the week', 'Needed you'].forEach((t, i) => { tr.children[i + 1].dataset.label = t; });
     const table = el('table', 'brief-table audit-table');
@@ -421,7 +448,7 @@ const StrategicTimeAudit = (() => {
       const h = hoursOf(a, k.id);
       if (h <= 0 && k.id !== 'priority') return;
       const tr = el('tr');
-      tr.append(el('th', null, k.name), el('td', null, fmtHours(h)), el('td', null, share(h)),
+      tr.append(rowHead(k.id, k.name), el('td', null, fmtHours(h)), el('td', null, share(h)),
         el('td', null, k.id === 'priority' ? 'Not asked' : needLabel(a['need_' + k.id])));
       tr.firstChild.scope = 'row';
       labelCells(tr);
@@ -429,7 +456,7 @@ const StrategicTimeAudit = (() => {
     });
     if (left > 0) {
       const tr = el('tr');
-      tr.append(el('th', null, 'Not counted'), el('td', null, fmtHours(left)), el('td', null, share(left)), el('td', null, 'Not asked'));
+      tr.append(rowHead('left', 'Not counted'), el('td', null, fmtHours(left)), el('td', null, share(left)), el('td', null, 'Not asked'));
       tr.firstChild.scope = 'row';
       labelCells(tr);
       tbody.append(tr);
