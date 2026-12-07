@@ -1,6 +1,6 @@
 'use strict';
 /*
-  Strategic Time Audit content: what matters, last week's hours, what needed you, next week, and the audit page.
+  Strategic Time Audit content: what matters, last week’s hours, what needed you, next week, and the audit page.
   Shared engine: assets/js/guided-planner.js (the steps). No changes to the engine or the shared stylesheet.
 
   Every prompt describes time, never the person. There is no ideal split and no benchmark by title.
@@ -27,7 +27,7 @@ const StrategicTimeAudit = (() => {
   // Small moves, by where the hours come from. Common practice, in our own words.
   const MOVES = {
     meetings: [
-      { value: 'skip', label: "Skip one I don't need to be in" },
+      { value: 'skip', label: "Skip one I don’t need to be in" },
       { value: 'shorter', label: 'Make one shorter' },
       { value: 'less', label: 'Meet less often' },
       { value: 'notes', label: 'Ask for notes instead of attending' }
@@ -72,7 +72,7 @@ const StrategicTimeAudit = (() => {
   const counted = a => KINDS.reduce((sum, k) => sum + hoursOf(a, k.id), 0);
   const withHours = a => OTHERS.filter(k => hoursOf(a, k.id) > 0);
 
-  // Where the hours come from. A chosen kind with hours wins; "I'm not sure" (or a kind that
+  // Where the hours come from. A chosen kind with hours wins; "I’m not sure" (or a kind that
   // no longer has hours) uses the kind with the most hours, ties in list order.
   function source(a) {
     const open = withHours(a);
@@ -112,13 +112,15 @@ const StrategicTimeAudit = (() => {
     input.addEventListener('input', () => {
       input.removeAttribute('aria-invalid');
       api.set(o.id, input.value);
+      const old = document.getElementById('err-' + o.id);
+      if (old) old.hidden = true;
       if (o.onInput) o.onInput();
     });
     wrap.append(label, hint, input, api.errorSlot('err-' + o.id));
     return input;
   }
 
-  // Step 2: last week's total and the hours in each kind of time.
+  // Step 2: last week’s total and the hours in each kind of time.
   const hoursField = {
     id: 'hours',
     type: 'custom',
@@ -131,14 +133,14 @@ const StrategicTimeAudit = (() => {
         if (!total(a) || isNaN(num(a.total))) { live.textContent = ''; return; }
         live.textContent = left >= 0
           ? 'Not counted yet: ' + hoursWord(left) + '.'
-          : 'That is ' + hoursWord(-left) + ' more than your total.';
+          : "That’s " + hoursWord(-left) + ' more than your total.';
       };
       numberBox(wrap, api, { id: 'total', label: 'About how many hours did you work last week?',
         hint: 'Count evenings or weekends if you worked them.', onInput: update });
 
       const set = el('fieldset', 'audit-kinds');
       set.append(el('legend', null, 'How many of those hours went to each of these?'));
-      const note = el('p', 'hint', 'Half hours are fine. Leave a box blank for none.');
+      const note = el('p', 'hint', 'Half hours are fine. Leave a box blank for none. Count each hour in one place only. A meeting about one of your priorities can go under either.');
       note.id = 'hint-kinds';
       set.append(note);
       KINDS.forEach(k => {
@@ -160,6 +162,8 @@ const StrategicTimeAudit = (() => {
         input.addEventListener('input', () => {
           input.removeAttribute('aria-invalid');
           api.set('h_' + k.id, input.value);
+          const old = document.getElementById('err-hours');
+          if (old) old.hidden = true;
           // A source or move picked earlier may no longer fit these hours; the next step asks again.
           update();
         });
@@ -176,14 +180,14 @@ const StrategicTimeAudit = (() => {
         return [{ errorId: 'err-total', focusId: 'field-total', message: 'Enter your hours for last week, like 40 or 42.5.' }];
       }
       if (t > 120) {
-        return [{ errorId: 'err-total', focusId: 'field-total', message: 'That is a lot for one week. Check the number and try again.' }];
+        return [{ errorId: 'err-total', focusId: 'field-total', message: 'Check this number. The most this tool takes is 120 hours.' }];
       }
       for (const k of KINDS) {
         const n = num(a['h_' + k.id]);
         if (isNaN(n)) return [{ errorId: 'err-hours', focusId: 'field-h_' + k.id, message: 'Use numbers only, like 4 or 4.5.' }];
       }
       if (counted(a) > t) {
-        return [{ errorId: 'err-hours', focusId: 'field-h_priority', message: 'These add up to more than the hours you worked. Check one of them, or change your total.' }];
+        return [{ errorId: 'err-hours', focusId: 'field-h_other', message: 'These add up to more than the hours you worked. Check one of them, or change your total.' }];
       }
       if (!withHours(a).length) {
         return [{ errorId: 'err-hours', focusId: 'field-h_meetings', message: 'Add hours to at least one of meetings, messages, interruptions or other work. If none fit, put them in Other work.' }];
@@ -206,7 +210,7 @@ const StrategicTimeAudit = (() => {
     type: 'textarea',
     optional: true,
     maxlength: 400,
-    label: "What's one thing in there you'd shorten, hand off or stop if you could?"
+    label: "What’s one thing in there you’d shorten, hand off or stop if you could?"
   };
 
   // Step 4: next week.
@@ -236,8 +240,8 @@ const StrategicTimeAudit = (() => {
     id: 'source',
     type: 'choice',
     label: 'Where will those hours come from?',
-    options: a => withHours(a).map(k => ({ value: k.id, label: k.name })).concat([{ value: 'unsure', label: "I'm not sure" }]),
-    note: a => (a.source === 'unsure' && source(a) ? 'We will look at ' + source(a).name.toLowerCase() + ', your biggest block.' : '')
+    options: a => withHours(a).map(k => ({ value: k.id, label: k.name })).concat([{ value: 'unsure', label: "I’m not sure" }]),
+    note: a => (a.source === 'unsure' && source(a) ? "We’ll look at " + source(a).name.toLowerCase() + ', your biggest block.' : '')
   };
 
   // The moves depend on the source picked just above, so this field draws its own choices
@@ -306,13 +310,13 @@ const StrategicTimeAudit = (() => {
     {
       id: 'week',
       title: 'Last week',
-      intro: "Skim last week's calendar and your sent messages. Rough hours are fine.",
+      intro: "Skim last week’s calendar and your sent messages. Rough hours are fine.",
       fields: [hoursField]
     },
     {
       id: 'need',
       title: 'What needed you',
-      intro: "Some meetings and questions are the job. Leading means being available. For each kind of time below, think about whether it needed you in particular. What would have happened if you hadn't been there? Could someone else have handled it just as well?",
+      intro: "Some meetings and questions are the job. Leading means being available. For each kind of time below, think about whether it needed you in particular. What would have happened if you hadn’t been there? Could someone else have handled it just as well?",
       fields: needFields.concat([trimField])
     },
     {
@@ -387,7 +391,7 @@ const StrategicTimeAudit = (() => {
     // Summary
     const sum = el('section', 'brief-section audit-summary');
     sum.append(el('p', 'audit-big', 'Last week, about ' + fmtHours(mine) + ' of ' + fmtHours(t) + ' hours went to what matters most (' + share(mine) + ').'));
-    sum.append(el('p', null, "Next week's target: " + hoursWord(num(a.target)) + '. This is one week. Another week may look different, and some of this time is the job.'));
+    sum.append(el('p', null, "Next week’s target: " + hoursWord(num(a.target)) + '. This is one week. Another week may look different, and some of this time is the job.'));
     doc.append(sum);
 
     // Where the time went
@@ -434,7 +438,7 @@ const StrategicTimeAudit = (() => {
     where.append(table);
     const little = withHours(a).filter(k => a['need_' + k.id] === 'little').map(k => k.name.toLowerCase());
     if (little.length) {
-      where.append(el('p', 'audit-note', 'You said little of this needed you: ' + little.join(', ') + '. That is a good place to look first.'));
+      where.append(el('p', 'audit-note', 'You said little of this needed you: ' + little.join(', ') + ". That’s a good place to look first."));
     }
     doc.append(where);
 
@@ -447,7 +451,7 @@ const StrategicTimeAudit = (() => {
 
     // One thing to change
     if (text(a.trim)) {
-      const n = section('One thing you would change', 2, api, 'what you would change');
+      const n = section("One thing you’d change", 2, api, "what you’d change");
       n.append(el('p', 'brief-text', text(a.trim)));
       doc.append(n);
     }

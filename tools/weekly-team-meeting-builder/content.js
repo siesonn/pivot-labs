@@ -5,11 +5,11 @@
   No changes to the engine or the shared stylesheet.
 
   Every prompt describes the meeting, never the people in it. There is no ideal rating and no required length.
-  "I'm not sure" never counts against anyone. The same answers always give the same plan.
+  "I’m not sure" never counts against anyone. The same answers always give the same plan.
   Nothing is saved or sent anywhere.
   Credit (About this tool only): Gino Wickman and EOS Worldwide, whose weekly leadership team meeting this follows
-  in outline (report first, then solve issues). EOS Worldwide's own names for the parts are not used.
-  The suggested minutes are our own starting point, not EOS's. Everything else is common practice.
+  in outline (report first, then solve issues). EOS Worldwide’s own names for the parts are not used.
+  The suggested minutes are our own starting point, not EOS’s. Everything else is common practice.
   Approved plan: December 7, 2026 ("Go ahead", with the recommendations).
 */
 const WeeklyTeamMeetingBuilder = (() => {
@@ -18,16 +18,18 @@ const WeeklyTeamMeetingBuilder = (() => {
 
   // What is not working. Each choice explains one line of "Why this plan" and points at one ground rule.
   const TROUBLE = [
-    { value: 'agenda', label: "There's no set agenda, so every week starts from scratch.",
+    { value: 'agenda', label: "There’s no set agenda, so every week starts from scratch.",
       why: 'No set agenda: every week uses the same blocks, so nobody starts from scratch.', rule: 'agenda' },
     { value: 'updates', label: 'Updates take most of the time.',
-      why: 'Updates take most of the time: they get their own short block, and the rule is to report them, not debate them.', rule: 'report' },
+      why: 'Updates take most of the time: they get their own short block, and the rule is to report them, not debate them.',
+      whyOff: "Updates take most of the time: they get their own short block, so there’s more time for the issues.", rule: 'report' },
     { value: 'unsolved', label: 'Issues get talked about, but not solved.',
       why: 'Issues get talked about but not solved: the issues block is for deciding, and every decision ends with an action, an owner and a date.', rule: 'action' },
     { value: 'late', label: 'It starts late or runs over.',
-      why: 'It starts late or runs over: the plan has a fixed length, and the rule is to start and end on time.', rule: 'ontime' }
+      why: 'It starts late or runs over: the plan has a fixed length, and the rule is to start and end on time.',
+      whyOff: 'It starts late or runs over: the plan has a fixed length, with minutes for each part.', rule: 'ontime' }
   ];
-  const NOT_SURE_WHY = "You weren't sure what's not working, so this is a plain weekly structure. Look at it again after a few weeks and adjust.";
+  const NOT_SURE_WHY = "You weren’t sure what’s not working, so this is a plain weekly structure. Look at it again after a few weeks and adjust.";
 
   const LENGTHS = ['30', '45', '60', '90'];
 
@@ -35,9 +37,9 @@ const WeeklyTeamMeetingBuilder = (() => {
   const BLOCKS = [
     { id: 'start', name: 'Start', short: 'a good-news start', what: 'One good thing each, personal or work.',
       mins: { 30: 3, 45: 5, 60: 5, 90: 5 } },
-    { id: 'updates', name: 'Updates', short: 'updates', what: 'Reported, not discussed. Anything that needs talking goes on the issues list.',
+    { id: 'updates', name: 'Updates', short: 'updates', what: 'Reported, not debated. Anything that needs talking goes on the issues list.',
       mins: { 30: 5, 45: 8, 60: 12, 90: 20 } },
-    { id: 'actions', name: "Last week's actions", short: "last week's actions", what: 'Each one is done or not done.',
+    { id: 'actions', name: "Last week’s actions", short: "last week’s actions", what: 'Each one is done or not done.',
       mins: { 30: 3, 45: 4, 60: 5, 90: 5 } },
     { id: 'issues', name: 'Work the issues', short: 'the issues', what: 'Pick the top three. Agree on the real issue, talk it through, then decide. Each decision becomes an action with an owner and a date.',
       mins: { 30: 16, 45: 24, 60: 33, 90: 55 } },
@@ -52,7 +54,7 @@ const WeeklyTeamMeetingBuilder = (() => {
     { value: 'ontime', label: 'Start and end on time.' },
     { value: 'report', label: 'Updates are reported, not debated. Anything that needs talking goes on the issues list.' },
     { value: 'action', label: 'Every issue we solve ends with an action, an owner and a date.' },
-    { value: 'held', label: "If someone's out, the meeting still happens." }
+    { value: 'held', label: "If someone’s out, the meeting still happens." }
   ];
   const ruleLabel = v => (RULES.find(r => r.value === v) || {}).label || '';
 
@@ -112,7 +114,7 @@ const WeeklyTeamMeetingBuilder = (() => {
         const left = len - placed(a);
         live.textContent = left === 0 ? 'That adds up to your ' + minutesWord(len) + '.'
           : left > 0 ? minutesWord(left) + ' left to place.'
-          : 'That is ' + minutesWord(-left) + ' over.';
+          : "That’s " + minutesWord(-left) + ' over.';
       };
       BLOCKS.forEach(b => {
         const row = el('div', 'meet-row');
@@ -149,7 +151,7 @@ const WeeklyTeamMeetingBuilder = (() => {
       const len = lengthOf(a);
       const sum = placed(a);
       if (sum !== len) {
-        return [{ errorId: 'err-agenda', focusId: 'field-m_start',
+        return [{ errorId: 'err-agenda', focusId: 'field-m_wrap',
           message: 'These add up to ' + minutesWord(sum) + '. Your meeting is ' + minutesWord(len) + '. Change one of them, or go back and change the length.' }];
       }
       return [];
@@ -165,7 +167,7 @@ const WeeklyTeamMeetingBuilder = (() => {
         { id: 'name', type: 'text', optional: true, maxlength: 60,
           label: 'What do you call this meeting?', hint: 'For example: Monday team meeting.' },
         { id: 'trouble', type: 'multi', optional: true,
-          label: "What's not working?", hint: "Pick any that fit. Skip this if you're not sure.",
+          label: "What’s not working?", hint: "Pick any that fit. Skip this if you’re not sure.",
           options: TROUBLE.map(t => ({ value: t.value, label: t.label })) }
       ]
     },
@@ -180,10 +182,10 @@ const WeeklyTeamMeetingBuilder = (() => {
           options: LENGTHS.map(n => ({ value: n, label: n + ' minutes' })),
           error: 'Choose a length to continue.' },
         { id: 'runner', type: 'text', optional: true, maxlength: 60,
-          label: 'Who runs it?', hint: 'The person who keeps the meeting moving.' },
+          label: 'Who runs it?', hint: 'The person who keeps the meeting moving. Use a name.' },
         { id: 'notes', type: 'text', optional: true, maxlength: 60,
-          label: 'Who keeps the agenda and notes?',
-          after: 'One person runs the meeting and another keeps the agenda and notes. They can be the same person, but it is easier when they are not.' }
+          label: 'Who keeps the agenda and notes?', hint: 'Use a name.',
+          after: "One person runs the meeting and another keeps the agenda and notes. They can be the same person, but it’s easier when they aren’t." }
       ]
     },
     {
@@ -195,7 +197,7 @@ const WeeklyTeamMeetingBuilder = (() => {
     {
       id: 'rules',
       title: 'Ground rules',
-      intro: 'Pick the rules you want the team to hold. Some are checked to start, based on what you said was not working.',
+      intro: 'Pick the rules you want the team to hold. Some are checked to start. Change any of them.',
       fields: [
         { id: 'rules', type: 'multi', optional: true, label: 'Which rules fit?',
           default: a => defaultRules(a),
@@ -208,10 +210,10 @@ const WeeklyTeamMeetingBuilder = (() => {
     },
     {
       id: 'check',
-      title: 'Check how it is going',
+      title: "Check how it’s going",
       intro: 'A new meeting format needs a few weeks before you can tell if it helps.',
       fields: [
-        { id: 'lookAgain', type: 'date', optional: true, label: 'When will you look at how it is going?',
+        { id: 'lookAgain', type: 'date', optional: true, label: "When will you look at how it’s going?",
           default: () => inFourWeeks() }
       ]
     }
@@ -236,15 +238,15 @@ const WeeklyTeamMeetingBuilder = (() => {
   // The first-meeting script, built from the answers. Parts with no answer are left out.
   function script(a) {
     const len = lengthOf(a);
-    const parts = ["Here's how we'll run this meeting from now on."];
-    parts.push(text(a.when) ? "We'll meet " + text(a.when) + ' for ' + minutesWord(len) + '.' : 'Each meeting is ' + minutesWord(len) + '.');
+    const parts = ["Here’s how we’ll try running this meeting for the next few weeks."];
+    parts.push(text(a.when) ? "We’ll meet " + text(a.when) + ' for ' + minutesWord(len) + '.' : 'Each meeting is ' + minutesWord(len) + '.');
     const names = BLOCKS.filter(b => minsOf(a, b.id) > 0).map(b => b.short);
-    if (names.length > 1) parts.push('Each time, we will go through ' + names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1] + '.');
+    if (names.length > 1) parts.push("Each time, we’ll go through " + names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1] + '.');
     if (text(a.runner) && text(a.notes) && text(a.runner) !== text(a.notes)) parts.push(text(a.runner) + ' will run it, and ' + text(a.notes) + ' will keep the agenda and notes.');
     else if (text(a.runner)) parts.push(text(a.runner) + ' will run it.');
     else if (text(a.notes)) parts.push(text(a.notes) + ' will keep the agenda and notes.');
     const d = parseDate(a.lookAgain);
-    parts.push((d ? 'On ' + fmtDate(d) : 'In a few weeks') + ", I'll ask what's working and what isn't.");
+    parts.push((d ? 'On ' + fmtDate(d) : 'In a few weeks') + ", I’ll ask what’s working and what isn’t.");
     return parts.join(' ');
   }
 
@@ -323,10 +325,10 @@ const WeeklyTeamMeetingBuilder = (() => {
     doc.append(rules);
 
     // Why this plan
-    const why = section('Why this plan', 0, api, 'what is not working');
+    const why = section('Why this plan', 0, api, "what’s not working");
     const wl = el('ul');
     const picked = TROUBLE.filter(t => (a.trouble || []).indexOf(t.value) >= 0);
-    if (picked.length) picked.forEach(t => wl.append(el('li', null, t.why)));
+    if (picked.length) picked.forEach(t => wl.append(el('li', null, t.whyOff && (a.rules || []).indexOf(t.rule) < 0 ? t.whyOff : t.why)));
     else wl.append(el('li', null, NOT_SURE_WHY));
     why.append(wl);
     doc.append(why);
@@ -339,8 +341,8 @@ const WeeklyTeamMeetingBuilder = (() => {
     // Look again
     const d = parseDate(a.lookAgain);
     const back = section('Look again', 4, api, 'your look-again date');
-    back.append(el('p', null, (d ? 'Look at how it is going on ' + fmtDate(d) + '. ' : 'Look at how it is going in a few weeks. ') +
-      "Ask the team three things: What's worth keeping? What takes time but doesn't help? What should we try next?"));
+    back.append(el('p', null, (d ? "Look at how it’s going on " + fmtDate(d) + '. ' : "Look at how it’s going in a few weeks. ") +
+      "Ask the team three things: What’s worth keeping? What takes time but doesn’t help? What should we try next?"));
     if (a.rating !== 'no') back.append(el('p', 'meet-note', 'Each week, ask for a 1 to 5 on how useful the meeting was. Look at the pattern over weeks, not one number.'));
     doc.append(back);
 
