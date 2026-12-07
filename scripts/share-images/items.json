@@ -21,5 +21,15 @@
   "readiness-matrix-builder": ["Readiness Matrix Builder", "Map what ready looks like for a role"],
   "johari-window": ["Johari Window", "What do others see in you?"],
   "emotion-wheel": ["Emotion Wheel", "Name what you’re feeling, then decide what’s next"]
+ },
+ "guides": {
+  "urgent-vs-important": ["Urgent vs important", "Sort urgent from important in two questions"],
+  "skill-and-will": ["Skill and will", "Skill or will? Two questions show how to help"],
+  "find-the-real-cause": ["Find the real cause", "Same problem again? Two ways to find the cause"],
+  "who-decides-what": ["Who decides what", "Hand off work and be clear who decides what"],
+  "six-ways-to-start": ["Six ways to start the conversation", "Six ways to start a feedback conversation"],
+  "coach-share-or-direct": ["Coach, share, or direct", "Coach, share, or direct? Choose how to help"],
+  "emotion-wheel": ["Emotion Wheel", "Find the word for what you're feeling"],
+  "johari-window": ["Johari Window", "What others see in you, and what you share"]
  }
 }
