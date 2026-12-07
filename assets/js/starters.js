@@ -70,6 +70,10 @@ window.PivotStarters = (() => {
       title: 'Time Method Picker', href: 'tools/time-method-picker/index.html',
       summary: 'Find one time method to try for a week. Answer a question or two about what’s going on with your time, get a method and why it fits, and print a simple week plan.'
     },
+    timeAudit: {
+      title: "Strategic Time Audit", href: "tools/strategic-time-audit/index.html",
+      summary: "See where last week went, which of it needed you, and one change to try next week. You leave with a one-page audit."
+    },
     onboarding: {
       title: 'Onboarding Plan Builder', href: 'tools/onboarding-plan-builder/index.html',
       // An extra line under "Why it fits" on the suggestion card.
@@ -102,6 +106,7 @@ window.PivotStarters = (() => {
     handoff: 'You already know what to hand off. The Delegation Planner helps you agree on what done looks like, who decides what, and when you’ll check in.',
     onboarding: 'Someone new can do their best work sooner when their first weeks are planned. The Onboarding Plan Builder helps you plan who they’ll meet, their first week, real work at 30, 60 and 90 days, and how decisions get made, then print a plan to go over with them. Set aside about 20 to 30 minutes.',
     method: 'Most time methods are good at one thing. The Time Method Picker asks a question or two about what’s going on, then suggests one method to try for a week, with a simple plan.',
+    audit: "Before you pick a fix, it helps to see where last week went. The Strategic Time Audit asks for rough hours in a few kinds of work, checks which of it needed you, and helps you pick one change for next week. Set aside about 15 minutes.",
     busy: 'When the work keeps coming back to you, it helps to see where it runs through you and where it doesn’t. The Managing or Leading Check has ten quick statements about your last two weeks and suggests one small thing to try.'
   };
 
@@ -113,6 +118,7 @@ window.PivotStarters = (() => {
           { value: 'handoff', label: 'I know what I want to hand off. I need to plan how.' },
           { value: 'busy', label: 'I’m busy all the time, and the work keeps coming back to me.' },
           { value: 'method', label: 'I want a better way to run my day or my week.' },
+          { value: 'audit', label: 'My week goes to meetings and interruptions, not my priorities.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] }
       ],
@@ -120,13 +126,15 @@ window.PivotStarters = (() => {
         tool('eisenhower', 'When you have a list to sort.'),
         tool('delegation', 'When you already know what you want to hand off.'),
         tool('managingLeading', 'When the work keeps coming back to you.'),
-        tool('timeMethod', 'When you want a new way to run your day or week.')
+        tool('timeMethod', 'When you want a new way to run your day or week.'),
+        tool('timeAudit', "When your week doesn't match what matters.")
       ],
       suggest(a) {
         if (a.time === 'list') return pick('eisenhower', WHY.matrix);
         if (a.time === 'handoff') return pick('delegation', WHY.handoff);
         if (a.time === 'busy') return pick('managingLeading', WHY.busy);
         if (a.time === 'method') return pick('timeMethod', WHY.method);
+        if (a.time === 'audit') return pick('timeAudit', WHY.audit);
         if (a.time === 'unsure') return pick('eisenhower', WHY.matrix + ' If a task could go to someone else, the matrix links you to the Delegation Planner.');
         return null;
       }

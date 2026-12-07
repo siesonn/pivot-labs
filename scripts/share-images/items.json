@@ -2,6 +2,7 @@
  "tools": {
   "eisenhower-matrix": ["Eisenhower Matrix", "Sort a crowded to-do list into a plan"],
   "time-method-picker": ["Time Method Picker", "Find a time method to try this week"],
+ "strategic-time-audit": ["Strategic Time Audit", "See where your week went, then pick one change"],
   "managing-or-leading-check": ["Managing or Leading Check", "Is the work running through you, or without you?"],
   "delegation-planner": ["Delegation Planner", "Plan a handoff and a clear brief to share"],
   "feedback-conversation-planner": ["Feedback Conversation Planner", "Prepare a feedback conversation and print a plan"],

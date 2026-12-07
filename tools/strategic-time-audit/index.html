@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="See where last week went with the Pivot Labs Strategic Time Audit. Enter rough hours in a few kinds of work, check which of it needed you, and print a one-page audit with one change to try next week."><title>Strategic Time Audit | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="See where your week went, then pick one change"><meta property="og:description" content="See where last week went with the Pivot Labs Strategic Time Audit. Enter rough hours in a few kinds of work, check which of it needed you, and print a one-page audit with one change to try next week."><meta property="og:url" content="https://pivotlabsleadership.com/tools/strategic-time-audit/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/strategic-time-audit.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Strategic Time Audit, a free tool from Pivot Labs: See where your week went, then pick one change"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, the guided planner layout and the situation picker come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1320px}
+main{max-width:1320px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:640px;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+
+/* Step 2: the hours boxes */
+.planner-field .audit-kinds{margin:28px 0 0;padding:0;border:0}
+.audit-kinds legend{font-size:18px;line-height:1.35;margin-bottom:8px;padding:0}
+.audit-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.audit-row:first-of-type{border-top:0}
+.audit-row-text{display:flex;flex-direction:column;gap:2px}
+.audit-row-text label{font-weight:700}
+.audit-hint{color:var(--espresso)}
+.audit-row input{text-align:right}
+.audit-live{font-weight:700}
+.planner-field+.planner-field{margin-top:28px}
+
+/* The audit page */
+.audit-big{margin:0 0 8px;font-family:var(--display);font-size:24px;line-height:1.3;font-weight:700;color:var(--navy)}
+.audit-summary{margin-top:8px;border-top:0;padding-top:0}
+.audit-bar{display:flex;height:22px;margin:12px 0 4px;border:1px solid var(--card-line);border-radius:999px;overflow:hidden;background:var(--ivory)}
+.audit-seg{display:block;min-width:4px}
+.audit-seg+.audit-seg{border-left:2px solid var(--ivory)}
+.audit-seg-priority{background:var(--navy)}
+.audit-seg-meetings{background:var(--teal)}
+.audit-seg-messages{background:var(--slate)}
+.audit-seg-interrupt{background:var(--terracotta)}
+.audit-seg-other{background:var(--amber)}
+.audit-seg-left{background:var(--mocha-tint)}
+.brief-table{width:100%;margin-top:12px;border-collapse:collapse;font-size:16px}
+.brief-table th,.brief-table td{padding:8px 10px;border:1px solid var(--card-line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.brief-table th{background:var(--selected-tint);font-weight:700}
+.brief-table tr{break-inside:avoid}
+.audit-table tbody th{background:none;font-weight:700}
+.audit-table td:nth-child(2),.audit-table td:nth-child(3),.audit-table th:nth-child(2),.audit-table th:nth-child(3){white-space:nowrap}
+.audit-note{margin:10px 0 0}
+.brief ul{margin:8px 0 0;padding-left:22px}
+.brief li+li{margin-top:4px}
+.brief dl{margin:8px 0 0}
+.brief dt{margin-top:10px;font-weight:700}
+.brief dd{margin:2px 0 0}
+.about p+p{margin-top:12px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .planner-page .brief{font-size:10pt;line-height:1.3}
+  .audit-big{font-size:14pt;margin-bottom:3pt}
+  .audit-bar{height:12pt;border-color:#a8a8a8;margin:6pt 0 2pt}
+  .audit-seg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .brief-table{font-size:10pt;line-height:1.15;margin-top:4pt}
+  .planner-page .brief li,.planner-page .brief dd,.planner-page .brief dt{line-height:1.3}
+  .brief-table th,.brief-table td{padding:1pt 5pt;border-color:#a8a8a8}
+  .audit-note{font-size:10pt;margin-top:4pt}
+  .planner-page .brief-section{margin-top:5pt;padding-top:4pt}
+  .planner-page .brief-top{margin-bottom:0}
+  .planner-page .brief-title{font-size:18pt;margin:0 0 2pt}
+  .planner-page .brief-brand{margin-bottom:6pt;padding-bottom:4pt}
+  .planner-page .audit-summary{margin-top:2pt}
+  .planner-page .brief li+li{margin-top:0}
+  .planner-page .brief-foot{margin-top:4pt;padding-top:4pt}
+  .planner-page .brief-section h3{font-size:12pt}
+  .planner-page .brief-section-head{break-after:avoid}
+  .planner-page .brief dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2pt 14pt;margin-top:4pt}
+  .planner-page .brief dt{margin:0}
+  .planner-page .brief dd{margin:0}
+  .planner-page .brief ul{margin-top:2pt}
+  .planner-page .brief-lines{margin-top:0}
+  .planner-page .brief-lines div{height:15pt}
+  .planner-page .brief-section h3{margin-bottom:0}
+  .planner-page .audit-bar+.audit-table{margin-top:3pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media screen and (max-width:560px){
+  .audit-table thead{position:absolute;left:-9999px}
+  .audit-table,.audit-table tbody,.audit-table tr,.audit-table th,.audit-table td{display:block;width:100%}
+  .audit-table tr{border:1px solid var(--card-line);margin-bottom:10px;padding:4px 0}
+  .audit-table th,.audit-table td{border:0;padding:4px 12px;white-space:normal!important}
+  .audit-table td{display:flex;justify-content:space-between;gap:12px}
+  .audit-table td::before{content:attr(data-label);color:var(--muted,#555)}
+}
+@media(max-width:740px){
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+  .audit-row{grid-template-columns:minmax(0,1fr) 88px}
+  .audit-big{font-size:21px}
+  .brief-table{font-size:15px}
+  .brief-table th,.brief-table td{padding:6px 8px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript></head><body class="planner-page">
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main>
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Strategic Time Audit</p>
+      <h1>Does your week match what matters?</h1>
+      <p>Some weeks end with a full calendar and a feeling that the important work didn't happen. This audit looks at last week: how many hours went to what matters most, and where the rest went. Open your calendar and inbox, set aside about 15 minutes, and you'll leave with a one-page audit and one change to try next week. Nothing is saved.</p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> To keep your audit, print it or save it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>This audit helps you see where a week went and choose one small change. It doesn't say how your time should be split. That depends on your role, your team and the season you're in.</p>
+    <p>Looking at where time actually went before trying to manage it, and asking whether each kind of time needed you in particular, draws on Peter F. Drucker's chapter "Know Thy Time" in <cite>The Effective Executive</cite> (Harper &amp; Row, 1967). Keeping a rough count of hours by kind of work is common practice.</p>
+    <p>The questions and wording are our own. Nothing you enter is saved or sent anywhere.</p>
+  </section>
+</main><footer class="tool-footer"><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../time-method-picker/index.html">Time Method Picker</a><span class="why">Pick one habit to try once you can see where the time goes.</span></li><li><a href="../delegation-planner/index.html">Delegation Planner</a><span class="why">Plan a handoff if some of it could go to someone else.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn't. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your audit. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script>
+'use strict';
+GuidedPlanner.create(StrategicTimeAudit);
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

@@ -1,6 +1,6 @@
 # Third-party notices
 
-The All tools page icons are copied from Tabler Icons (https://tabler.io/icons), outline set, version 3.52.0, and drawn inline in tools/index.html. Tabler Icons is released under the MIT license:
+The All tools page icons are copied from Tabler Icons (https://tabler.io/icons), outline set, version 3.52.0, and drawn inline in tools/index.html. Tabler Icons is released under the MIT license. The Strategic Time Audit's icon is Tabler's "chart-pie" (outline). The notice below covers it:
 
 MIT License
 
