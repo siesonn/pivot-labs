@@ -1,0 +1,27 @@
+# After each publish, compare the live site with the code (scripts/check-live/check.py).
+# A failed run means they differ; GitHub emails the person who published.
+name: Check live site matches code
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment", "pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+# A newer publish replaces a check that is still running.
+concurrency:
+  group: check-live
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Get the code
+        run: git clone --depth 1 --branch main "https://github.com/${GITHUB_REPOSITORY}.git" site
+      - name: Compare with the live site
+        run: python3 -I site/scripts/check-live/check.py
