@@ -325,7 +325,7 @@ cite{font-style:italic}
 
 /* Footer at the end of each tool page: related tools, a feedback link, and a few page links.
    It never prints, and it is hidden in the Eisenhower Matrix and Team Development Map screenshot view. */
-.tool-footer{max-width:1320px;margin:0 auto;padding:8px 48px 40px}
+.tool-footer{max-width:1200px;margin:0 auto;padding:8px 48px 40px}
 .tool-footer.wide{max-width:1440px}
 .tool-footer .related{padding-top:24px;border-top:1px solid var(--line)}
 .tool-footer h2{margin:0 0 8px;font-size:22px}
