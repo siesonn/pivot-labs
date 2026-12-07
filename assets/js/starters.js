@@ -74,6 +74,10 @@ window.PivotStarters = (() => {
       title: "Strategic Time Audit", href: "tools/strategic-time-audit/index.html",
       summary: "See where last week went, which of it needed you, and one change to try next week. You leave with a one-page audit."
     },
+    meeting: {
+      title: "Weekly Team Meeting Builder", href: "tools/weekly-team-meeting-builder/index.html",
+      summary: "Set the length, the agenda and the ground rules for a weekly team meeting. You leave with a one-page plan."
+    },
     onboarding: {
       title: 'Onboarding Plan Builder', href: 'tools/onboarding-plan-builder/index.html',
       // An extra line under "Why it fits" on the suggestion card.
@@ -104,6 +108,7 @@ window.PivotStarters = (() => {
   const WHY = {
     matrix: 'Get everything in one place first. The Eisenhower Matrix helps you sort each task by urgency and importance, then decide what to do now, schedule, delegate, or reconsider.',
     handoff: 'You already know what to hand off. The Delegation Planner helps you agree on what done looks like, who decides what, and when you’ll check in.',
+    meeting: "A weekly meeting works best when everyone knows what it's for. The Weekly Team Meeting Builder asks about the meeting you run, what is not working, how long it runs and what each part is for, then gives you a one-page plan with ground rules and a date to check how it's going. Set aside about 10 minutes.",
     onboarding: 'Someone new can do their best work sooner when their first weeks are planned. The Onboarding Plan Builder helps you plan who they’ll meet, their first week, real work at 30, 60 and 90 days, and how decisions get made, then print a plan to go over with them. Set aside about 20 to 30 minutes.',
     method: 'Most time methods are good at one thing. The Time Method Picker asks a question or two about what’s going on, then suggests one method to try for a week, with a simple plan.',
     audit: "Before you pick a fix, it helps to see where last week went. The Strategic Time Audit asks for rough hours in a few kinds of work, checks which of it needed you, and helps you pick one change for next week. Set aside about 15 minutes.",
@@ -146,6 +151,7 @@ window.PivotStarters = (() => {
           { value: 'person', label: 'One person.' },
           { value: 'joining', label: 'Someone new who’s joining the team.' },
           { value: 'team', label: 'The whole team.' },
+          { value: 'meeting', label: 'A meeting I run with my team.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
         { id: 'owners', type: 'choice', label: 'What’s going on?', showIf: a => a.scope === 'team', options: [
@@ -189,10 +195,12 @@ window.PivotStarters = (() => {
         tool('onboarding', 'When someone new is joining the team.'),
         tool('johari', 'When you want to see how others see you.'),
         tool('readiness', 'When you want to map what ready looks like in a role.'),
-        tool('teamCulture', 'When you want a read on how the team is doing.')
+        tool('teamCulture', 'When you want a read on how the team is doing.'),
+        tool('meeting', "When your team meeting isn't working.")
       ],
       suggest(a) {
         if (a.scope === 'joining') return pick('onboarding', WHY.onboarding);
+        if (a.scope === 'meeting') return pick('meeting', WHY.meeting);
         if (a.scope === 'team') {
           if (a.owners === 'owns') return pick('roleClarity', 'The Role Clarity Builder helps you make one role clear: what it runs, what it shares, what belongs to someone else, and who decides what. Then you go through the sheet together.');
           if (a.owners === 'new') return pick('ninetyDay', 'When you’re new, or things are changing, it pays to learn before you act. The 90-Day Leader Plan helps you decide who to meet and what to ask, plan how to work with your manager, and set check-ins at day 30, 60 and 90. You leave with a plan you can print.');
