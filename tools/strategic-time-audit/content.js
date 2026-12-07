@@ -133,6 +133,12 @@ const StrategicTimeAudit = (() => {
       live.setAttribute('aria-live', 'polite');
       const update = () => {
         const left = total(a) - counted(a);
+        // An hours message already showing is checked again when a box or the total changes.
+        const slot = wrap.querySelector('#err-hours');
+        if (slot && !slot.hidden && counted(a) <= total(a)) {
+          slot.hidden = true;
+          wrap.querySelectorAll('.audit-row [aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
+        }
         if (!total(a) || isNaN(num(a.total))) { live.textContent = ''; return; }
         live.textContent = left >= 0
           ? 'Not counted yet: ' + hoursWord(left) + '.'
@@ -225,12 +231,12 @@ const StrategicTimeAudit = (() => {
       const note = el('p', 'planner-note');
       note.setAttribute('aria-live', 'polite');
       const update = () => { note.textContent = hoursOf(a, 'priority') > 0 || text(a.h_priority) !== '' ? 'Last week: ' + hoursWord(hoursOf(a, 'priority')) + '.' : ''; };
-      // Gentle, never blocking: shown when the target is at least 6 hours and double last week's, or over half of last week's total.
+      // Gentle, never blocking: shown when the target is at least 6 hours more than last week's, and also double it or over half of last week's total.
       const big = el('p', 'planner-note');
       big.setAttribute('aria-live', 'polite');
       const bigUpdate = () => {
         const t = num(a.target), last = hoursOf(a, 'priority');
-        const jump = !isNaN(t) && t > 0 && t <= 120 && ((t - last >= 6 && t >= 2 * last) || (total(a) > 0 && t > total(a) / 2));
+        const jump = !isNaN(t) && t > 0 && t <= 120 && t - last >= 6 && (t >= 2 * last || (total(a) > 0 && t > total(a) / 2));
         big.textContent = jump ? 'That’s a big step up from last week. A smaller step may be easier to keep. You can keep this number if it feels right.' : '';
       };
       numberBox(wrap, api, { id: 'target', label: 'How many hours would you like to give to what matters most next week?',
@@ -241,7 +247,10 @@ const StrategicTimeAudit = (() => {
     },
     validate(a) {
       const n = num(a.target);
-      if (text(a.target) === '' || isNaN(n) || n <= 0 || n > 120) {
+      if (!isNaN(n) && n > 120) {
+        return [{ errorId: 'err-target', focusId: 'field-target', message: 'That’s more than 120 hours. Check the number and try again.' }];
+      }
+      if (text(a.target) === '' || isNaN(n) || n <= 0) {
         return [{ errorId: 'err-target', focusId: 'field-target', message: 'Enter a number of hours, like 12.' }];
       }
       return [];
@@ -395,7 +404,7 @@ const StrategicTimeAudit = (() => {
     again.addEventListener('click', () => api.restart());
     actions.append(print, editAll, again);
     container.append(actions,
-      el('p', 'small no-print', 'In the print window, choose "Save as PDF" to keep a digital copy, and turn off browser headers and footers for a cleaner page.'));
+      el('p', 'small no-print', 'In the print window, choose “Save as PDF” to keep a digital copy, and turn off browser headers and footers for a cleaner page.'));
 
     const doc = el('article', 'brief');
     doc.setAttribute('aria-label', 'Time audit');

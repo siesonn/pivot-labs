@@ -21,10 +21,11 @@ const WeeklyTeamMeetingBuilder = (() => {
     { value: 'agenda', label: "There’s no set agenda, so every week starts from scratch.",
       why: 'No set agenda: every week uses the same blocks, so nobody starts from scratch.', rule: 'agenda' },
     { value: 'updates', label: 'Updates take most of the time.',
-      why: 'Updates take most of the time: they get their own short block, and the rule is to report them, not debate them.',
+      why: 'Updates take most of the time: they get their own short block, and updates are reported, not debated.',
       whyOff: "Updates take most of the time: they get their own short block, so there’s more time for the issues.", rule: 'report' },
     { value: 'unsolved', label: 'Issues get talked about, but not solved.',
-      why: 'Issues get talked about but not solved: the issues block is for deciding, and every decision ends with an action, an owner and a date.', rule: 'action' },
+      why: 'Issues get talked about but not solved: the issues block is for deciding, and every decision ends with an action, an owner and a date.',
+      whyOff: 'Issues get talked about but not solved: the issues block has time set aside for deciding.', rule: 'action' },
     { value: 'late', label: 'It starts late or runs over.',
       why: 'It starts late or runs over: the plan has a fixed length, and the rule is to start and end on time.',
       whyOff: 'It starts late or runs over: the plan has a fixed length, with minutes for each part.', rule: 'ontime' }
@@ -116,6 +117,17 @@ const WeeklyTeamMeetingBuilder = (() => {
           : left > 0 ? minutesWord(left) + ' left to place.'
           : "That’s " + minutesWord(-left) + ' over.';
       };
+      // Once an error is showing, check again on each edit so it clears or updates.
+      const recheck = () => {
+        const slot = set.querySelector('#err-agenda');
+        if (!slot || slot.hidden) return;
+        const found = agendaField.validate(a)[0];
+        if (found) slot.querySelector('.field-error-text').textContent = found.message;
+        else {
+          slot.hidden = true;
+          set.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
+        }
+      };
       BLOCKS.forEach(b => {
         const row = el('div', 'meet-row');
         const lab = el('label', null, b.name);
@@ -136,6 +148,7 @@ const WeeklyTeamMeetingBuilder = (() => {
           input.removeAttribute('aria-invalid');
           api.set('m_' + b.id, input.value);
           update();
+          recheck();
         });
         row.append(rowText, input);
         set.append(row);
@@ -151,7 +164,9 @@ const WeeklyTeamMeetingBuilder = (() => {
       const len = lengthOf(a);
       const sum = placed(a);
       if (sum !== len) {
-        return [{ errorId: 'err-agenda', focusId: 'field-m_wrap',
+        // Point at the first part changed from the suggested minutes.
+        const edited = BLOCKS.find(b => minsOf(a, b.id) !== b.mins[len]) || BLOCKS[0];
+        return [{ errorId: 'err-agenda', focusId: 'field-m_' + edited.id,
           message: 'These add up to ' + minutesWord(sum) + '. Your meeting is ' + minutesWord(len) + '. Change one of them, or go back and change the length.' }];
       }
       return [];
@@ -200,7 +215,7 @@ const WeeklyTeamMeetingBuilder = (() => {
       intro: 'Pick the rules you want the team to hold. Some are checked to start. Change any of them.',
       fields: [
         { id: 'rules', type: 'multi', optional: true, label: 'Which rules fit?',
-          default: a => defaultRules(a),
+          default: a => defaultRules(a), keepEmpty: true,
           options: RULES.map(r => ({ value: r.value, label: r.label })) },
         { id: 'rating', type: 'choice', optional: true, label: 'Rate the meeting at the end?',
           hint: 'A quick 1 to 5 from everyone on how useful it was. Look at the pattern over weeks, not one number.',
@@ -270,7 +285,7 @@ const WeeklyTeamMeetingBuilder = (() => {
     again.addEventListener('click', () => api.restart());
     actions.append(print, editAll, again);
     container.append(actions,
-      el('p', 'small no-print', 'In the print window, choose "Save as PDF" to keep a digital copy, and turn off browser headers and footers for a cleaner page.'));
+      el('p', 'small no-print', 'In the print window, choose “Save as PDF” to keep a digital copy, and turn off browser headers and footers for a cleaner page.'));
 
     const doc = el('article', 'brief');
     doc.setAttribute('aria-label', 'Weekly meeting plan');
@@ -367,11 +382,11 @@ const WeeklyTeamMeetingBuilder = (() => {
   function initialAnswers() {
     return { name: '', trouble: [], when: '', length: '', runner: '', notes: '',
       m_start: '', m_updates: '', m_actions: '', m_issues: '', m_wrap: '', mLen: '',
-      rules: [], rating: '', lookAgain: '' };
+      rules: null, rating: '', lookAgain: '' };
   }
   const blankAnswers = JSON.stringify(initialAnswers());
   // The date, rating and suggested rules and minutes are filled in for the person, so they alone do not count as work to lose.
-  const isDirty = a => JSON.stringify(Object.assign({}, a, { lookAgain: '', rating: '', rules: [], m_start: '', m_updates: '', m_actions: '', m_issues: '', m_wrap: '', mLen: '' })) !== blankAnswers;
+  const isDirty = a => JSON.stringify(Object.assign({}, a, { lookAgain: '', rating: '', rules: null, m_start: '', m_updates: '', m_actions: '', m_issues: '', m_wrap: '', mLen: '' })) !== blankAnswers;
 
   return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your plan', finishLabel: 'See my plan',
     // Exposed for testing the defaults and the minutes.

@@ -27,6 +27,7 @@
     placeholder (optional) example text shown inside an empty text field
     options   [{ value, label }] for choice and multi
     default(answers)  value set the first time the step opens, if the answer is still empty
+    keepEmpty true to apply default only while the answer is null (start it as null in initialAnswers)
     note(answers)     suggestion shown under the control; updates as answers change
     showIf(answers)   hide the field unless this returns true (its answer is kept)
     after     tip shown under the control
@@ -203,7 +204,9 @@ const GuidedPlanner = (() => {
     function renderStep() {
       const step = cfg.steps[current];
       step.fields.forEach(f => {
-        if (f.default && isEmpty(answers[f.id])) answers[f.id] = f.default(answers);
+        // keepEmpty: fill only before the first visit (answer is null), so clearing every box stays cleared.
+        const unset = f.keepEmpty ? answers[f.id] === null : isEmpty(answers[f.id]);
+        if (f.default && unset) answers[f.id] = f.default(answers);
       });
       dom.count.textContent = 'Step ' + (current + 1) + ' of ' + total;
       dom.title.textContent = resolve(step.heading || step.title, answers);
@@ -278,8 +281,10 @@ const GuidedPlanner = (() => {
       dom.fields.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
     }
 
-    function showErrors(errors) {
+    function showErrors(found) {
       clearErrors();
+      // Two checks can point at the same message; count it once.
+      const errors = found.filter((e, i) => found.findIndex(x => x.errorId === e.errorId) === i);
       errors.forEach(e => {
         const slot = document.getElementById(e.errorId);
         if (slot) { slot.querySelector('.field-error-text').textContent = e.message; slot.hidden = false; }

@@ -372,3 +372,8 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 
 /* Narrow screens: leave out the header band picture on All Tools and Visual Guides, so the list starts near the top */
 @media screen and (max-width:640px){.page-hero:not(.page-hero-seal) .page-hero-art{display:none}}
+
+/* Tablet widths: tool pages keep the same left edge as the header and footer (December 2026). */
+@media screen and (min-width:741px) and (max-width:1000px){
+  main#main:has(+footer.tool-footer){padding-inline:48px}
+}
