@@ -12,7 +12,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:40px 48px 48px}
 h1{margin:8px 0 16px}
 .tool-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 32px}
-.tool-group{padding-top:16px;border-top:1px solid var(--card-line)}
+.tool-group{padding-top:16px;border-top:2px solid var(--terracotta)}
 .tool-group h2{font-size:19px;line-height:1.3;margin:0 0 4px}
 .tool-group ul{list-style:none;margin:0;padding:0}
 .tool-group a{display:flex;align-items:flex-start;gap:12px;padding:6px 0;text-decoration:none}
@@ -21,6 +21,11 @@ h1{margin:8px 0 16px}
 .tool-text{display:block;min-width:0}
 .tool-name{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .tool-group a:hover .tool-name{text-decoration-thickness:2px}
+/* Hover and keyboard focus (December 7, 2026): the link lifts 2px with a soft shadow over 150ms. The side padding gives the shadow an edge; the negative margin keeps every icon where it was. Motion is off under prefers-reduced-motion. */
+.tool-group a{padding:6px 8px;margin:0 -8px;border-radius:var(--radius);transition:transform 150ms ease,box-shadow 150ms ease}
+.tool-group a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,43,71,.14)}
+.tool-group a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--ivory),0 6px 16px rgba(26,43,71,.14)}
+@media(prefers-reduced-motion:reduce){.tool-group a{transition:none}.tool-group a:hover,.tool-group a:focus-visible{transform:none}}
 .tool-line{display:block;font-size:15px}
 .more{margin:40px 0 0;font-size:15px}
 .more+.more{margin-top:8px}
