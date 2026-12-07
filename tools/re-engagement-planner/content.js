@@ -362,7 +362,7 @@ const ReEngagementPlanner = (() => {
     const again = el('button', 'btn', 'Start over');
     again.type = 'button';
     again.addEventListener('click', () => api.restart());
-    const back = el('button', 'btn', 'Edit your answers');
+    const back = el('button', 'btn', 'Edit my answers');
     back.type = 'button';
     back.addEventListener('click', () => api.goTo('checkins'));
     actions.append(print, back, again);
@@ -373,7 +373,7 @@ const ReEngagementPlanner = (() => {
 
   const custom = (id, render) => ({ id, type: 'custom', render });
   const steps = [
-    { id: 'changed', title: 'What’s changed', nextLabel: 'Next',
+    { id: 'changed', title: 'What’s changed', nextLabel: 'Continue',
       intro: 'Start with what you’ve actually seen in their work, not what you think it means. “She hasn’t offered an idea in our last three team meetings” tells you more than “She doesn’t care anymore.”',
       fields: [
         { id: 'name', type: 'text', maxlength: 40, optional: true, label: 'Their first name or initials',
@@ -394,10 +394,10 @@ const ReEngagementPlanner = (() => {
           wrap.append(p);
         })
       ] },
-    { id: 'behind', title: 'What might be behind it', nextLabel: 'Next',
+    { id: 'behind', title: 'What might be behind it', nextLabel: 'Continue',
       intro: 'This is your guess, and it’s fine not to have one. The conversation is how you find out. Pick any that might fit. Each one adds a couple of questions to have ready, in case it comes up.',
       fields: [custom('guess', renderGuess)] },
-    { id: 'talk', title: 'The first conversation', nextLabel: 'Next',
+    { id: 'talk', title: 'The first conversation', nextLabel: 'Continue',
       intro: 'The goal of this first talk is to listen and understand, not to fix anything yet. Ask, then let the pauses sit. Most people need a minute before they say what’s really going on.',
       fields: [
         { id: 'where', type: 'text', maxlength: 150, optional: true, label: 'When and where?',
@@ -410,7 +410,7 @@ const ReEngagementPlanner = (() => {
         { id: 'closer', type: 'textarea', maxlength: 300, optional: true, label: 'How you’ll close' },
         custom('extra', renderExtra)
       ] },
-    { id: 'change', title: 'If they’re open to a change', nextLabel: 'Next',
+    { id: 'change', title: 'If they’re open to a change', nextLabel: 'Continue',
       intro: 'Have a few small things ready, but don’t lead with them. Ask what they’d want first. Only offer what you can actually do, and if something needs someone else’s OK, say so.',
       fields: [
         custom('offers', renderOffers),

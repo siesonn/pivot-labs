@@ -681,7 +681,7 @@ const OnboardingPlanBuilder = (() => {
     const print = el('button', 'btn primary', 'Print or save as PDF');
     print.type = 'button';
     print.addEventListener('click', () => window.print());
-    const edit = el('button', 'btn', 'Edit');
+    const edit = el('button', 'btn', 'Edit my answers');
     edit.type = 'button';
     edit.addEventListener('click', () => api.goTo(0));
     const again = el('button', 'btn', 'Start over');

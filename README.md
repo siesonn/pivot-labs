@@ -95,7 +95,9 @@ Guided planners (for example the Executive Ask Builder and the Role Clarity Buil
 
 1. Copy `tools/delegation-planner/index.html` as a starting point. Keep `class="planner-page"` on `<body>` and the element ids the engine uses (listed at the top of `assets/js/guided-planner.js`).
 2. Write a `content.js` for the new tool: its steps, questions, suggestions, and how to build the finished brief. Set `finishLabel` if the last button should say something other than "Review my brief." Optional step settings: `heading` (replaces the title above the step; the step list keeps `title`), `nextLabel` (replaces "Continue" on that step; can be a function of the answers), and, on a typed field, `placeholder` (example text shown inside an empty field). The Readiness Matrix Builder uses all three.
-3. Load `../../assets/js/guided-planner.js`, then `content.js`, then call `GuidedPlanner.create(...)` with the tool's content.
+3. Load `../../assets/js/guided-planner.js`, then `content.js`, then `start.js`, which holds the one line that starts the tool (`'use strict'; GuidedPlanner.create(...)` with the tool's content). Never put a script inside the page itself: since December 7, 2026 the page's security setting (`script-src`) no longer allows inline scripts, so an inline one would be blocked and the tool would not start. A page that is not a tool needs no script of its own.
+4. Keep the page's skip link and `<main id="main" tabindex="-1">`. Every page has a "Skip to main content" link as the first thing in `<body>` (hidden until a keyboard user tabs to it; styles in the shared CSS) and the matching `id="main"`. A copied page keeps both.
+5. Use the standard result buttons so the tools match: Continue (next step), then on the finished page Print or save as PDF, Edit my answers and Start over, in that order. The last step's button keeps its own `finishLabel`. The small Edit buttons beside each section of a result keep the plain label "Edit".
 
 ## Adding a situation picker
 

@@ -413,13 +413,13 @@ const RootCauseFinder = (() => {
     }
 
     const actions = el('div', 'result-actions no-print');
-    const print = el('button', 'btn primary', 'Print summary');
+    const print = el('button', 'btn primary', 'Print or save as PDF');
     print.type = 'button';
     print.addEventListener('click', () => window.print());
     const editAll = el('button', 'btn', 'Edit my answers');
     editAll.type = 'button';
     editAll.addEventListener('click', () => api.goTo(5));
-    const again = el('button', 'btn', 'Start a new problem');
+    const again = el('button', 'btn', 'Start over');
     again.type = 'button';
     again.addEventListener('click', () => api.restart());
     actions.append(print, editAll, again);

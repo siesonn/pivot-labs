@@ -295,7 +295,7 @@ const ReceivingFeedbackReflection = (() => {
     const print = el('button', 'btn primary', 'Print or save as PDF');
     print.type = 'button';
     print.addEventListener('click', () => window.print());
-    const back = el('button', 'btn', 'Edit your answers');
+    const back = el('button', 'btn', 'Edit my answers');
     back.type = 'button';
     back.addEventListener('click', () => api.goTo('tryit'));
     const again = el('button', 'btn', 'Start over');
@@ -312,7 +312,7 @@ const ReceivingFeedbackReflection = (() => {
 
   const custom = (id, render, extra) => Object.assign({ id, type: 'custom', render }, extra);
   const steps = [
-    { id: 'said', title: 'What was said', nextLabel: 'Next',
+    { id: 'said', title: 'What was said', nextLabel: 'Continue',
       intro: 'Write it down while it’s fresh, as close to their words as you can. A hard conversation blurs quickly into a general feeling, and the details are what you’ll need later.',
       fields: [
         { id: 'giver', type: 'text', maxlength: 40, optional: true, label: 'Who gave it?',
@@ -324,7 +324,7 @@ const ReceivingFeedbackReflection = (() => {
         { id: 'example', type: 'choice', optional: true, label: 'Did they give an example?',
           options: examples }
       ] },
-    { id: 'landed', title: 'How it landed', nextLabel: 'Next',
+    { id: 'landed', title: 'How it landed', nextLabel: 'Continue',
       intro: 'Your first reaction is information, not a verdict. Naming it can make it easier to set aside while you look at what was actually said.',
       fields: [
         custom('landed', renderLanded),
@@ -336,7 +336,7 @@ const ReceivingFeedbackReflection = (() => {
           hint: 'For example: “I felt fine in the room and kept replaying it that night.”' },
         note('lineNote', 'If something crossed a line, such as comments about your identity, health or personal life, that isn’t feedback to work on. Talk to HR, or someone you trust where you work.')
       ] },
-    { id: 'rings', title: 'What rings true', nextLabel: 'Next',
+    { id: 'rings', title: 'What rings true', nextLabel: 'Continue',
       intro: 'Feedback is rarely all right or all wrong. Before you decide, look for the part that might be true, even if it’s small, and be honest about the part that doesn’t fit.',
       fields: [
         { id: 'rings', type: 'textarea', maxlength: 400, optional: true, label: 'What rings true, even a little?',
@@ -349,7 +349,7 @@ const ReceivingFeedbackReflection = (() => {
           options: lands.map(l => ({ value: l.value, label: l.label })),
           after: 'Any answer is fine. Your page suggests a next step either way.' }
       ] },
-    { id: 'ask', title: 'A question to take back', nextLabel: 'Next',
+    { id: 'ask', title: 'A question to take back', nextLabel: 'Continue',
       intro: 'Going back with a question shows you took it seriously, and it’s often how vague feedback becomes specific. Wait until you’re calm. A day or two later is fine.',
       fields: [
         { id: 'opener', type: 'textarea', maxlength: 400, optional: true, label: 'How you’ll open',

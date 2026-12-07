@@ -49,6 +49,11 @@ a{color:var(--navy);text-underline-offset:3px}
 /* On Navy bands the Navy outline disappears, so the ring flips: Ivory outline with a thin Navy gap. */
 .hero :focus-visible,.page-hero :focus-visible{outline-color:var(--ivory);outline-offset:3px;box-shadow:0 0 0 2px var(--navy)}
 .nowrap{white-space:nowrap} /* keeps a hyphenated word like re-engage on one line */
+/* Skip link (UX review L2, December 7, 2026): first thing in every page, hidden until a keyboard user tabs to it. The first main on each page has id="main". */
+.skip-link{position:absolute;left:8px;top:-100px;z-index:1000;padding:10px 16px;background:var(--navy);color:var(--ivory);font-size:16px;font-weight:700;border-radius:var(--radius);text-decoration:none}
+.skip-link:focus{top:8px;outline:3px solid var(--ivory);outline-offset:0;box-shadow:0 0 0 6px var(--navy)}
+main:focus{outline:none}
+@media print{.skip-link{display:none}}
 
 /* Headings and labels. Pages set their own margins and smaller-screen sizes. */
 h1,h2,h3{font-family:var(--display);font-weight:600}
@@ -203,6 +208,7 @@ cite{font-style:italic}
 /* The finished brief: on screen and printed */
 .result-head h2{font-size:28px;margin:8px 0}
 .result-head h2:focus{outline:none}
+.brief-title:focus{outline:none} /* UX review L5: same as .result-head h2, for results that use .brief-title (Team Culture Check) */
 .result-head p{margin:0;max-width:680px;font-size:18px}
 .result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:24px 0 8px}
 .result-actions .check-option{flex-basis:100%}

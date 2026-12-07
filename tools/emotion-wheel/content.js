@@ -467,13 +467,13 @@ const EmotionWheel = (() => {
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
-    const print = el('button', 'btn primary', 'Print note');
+    const print = el('button', 'btn primary', 'Print or save as PDF');
     print.type = 'button';
     print.addEventListener('click', () => window.print());
     const editAll = el('button', 'btn', 'Edit my answers');
     editAll.type = 'button';
     editAll.addEventListener('click', () => api.goTo(0));
-    const again = el('button', 'btn', 'Start a new check-in');
+    const again = el('button', 'btn', 'Start over');
     again.type = 'button';
     again.addEventListener('click', () => api.restart());
     actions.append(print, editAll, again);

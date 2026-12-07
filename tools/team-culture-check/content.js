@@ -236,10 +236,13 @@ const TeamCultureCheck = (() => {
     const print = el('button', 'btn primary', 'Print or save as PDF');
     print.type = 'button';
     print.addEventListener('click', () => window.print());
+    const edit = el('button', 'btn', 'Edit my answers');
+    edit.type = 'button';
+    edit.addEventListener('click', () => api.goTo(0));
     const again = el('button', 'btn', 'Start over');
     again.type = 'button';
     again.addEventListener('click', () => api.restart());
-    actions.append(print, again);
+    actions.append(print, edit, again);
     container.append(actions,
       el('p', 'small no-print', 'In the print window, choose “Save as PDF” to keep a digital copy, and turn off browser headers and footers for a cleaner page.'));
 
@@ -323,7 +326,7 @@ const TeamCultureCheck = (() => {
       id: 'before',
       title: 'Before you start',
       intro: 'Think about the last four weeks with this team. Answer for what you’ve actually seen, not what you hope is true. If you’re not sure, that’s an answer too.',
-      nextLabel: 'Next',
+      nextLabel: 'Continue',
       fields: [
         { id: 'teamName', type: 'text', maxlength: 60, optional: true, label: 'Team name',
           hint: 'For example, Client support team. Only shows on your printout.' },
@@ -335,14 +338,14 @@ const TeamCultureCheck = (() => {
       id: 'safe',
       title: 'Safe to speak up',
       intro: 'Over the last four weeks, how often did you see this?',
-      nextLabel: 'Next',
+      nextLabel: 'Continue',
       fields: fieldsFor(1)
     },
     {
       id: 'clear',
       title: 'Clear on what good work looks like',
       intro: 'Over the last four weeks, how often did you see this?',
-      nextLabel: 'Next',
+      nextLabel: 'Continue',
       fields: fieldsFor(2)
     },
     {
