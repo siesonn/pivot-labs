@@ -23,7 +23,7 @@ h1{margin:8px 0 16px}
 .tool-group a:hover .tool-name{text-decoration-thickness:2px}
 /* Hover and keyboard focus (December 7, 2026): the link lifts 2px with a soft shadow over 150ms. The side padding gives the shadow an edge; the negative margin keeps every icon where it was. Motion is off under prefers-reduced-motion. */
 .tool-group a{padding:6px 8px;margin:0 -8px;border-radius:var(--radius);transition:transform 150ms ease,box-shadow 150ms ease}
-.tool-group a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,43,71,.14)}
+@media(hover:hover){.tool-group a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,43,71,.14)}}
 .tool-group a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--ivory),0 6px 16px rgba(26,43,71,.14)}
 @media(prefers-reduced-motion:reduce){.tool-group a{transition:none}.tool-group a:hover,.tool-group a:focus-visible{transform:none}}
 .tool-line{display:block;font-size:15px}

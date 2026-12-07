@@ -50,6 +50,8 @@ h1{margin:8px 0 16px}
 .brief dt{margin-top:10px;font-weight:700}
 .brief dd{margin:2px 0 0}
 .about p+p{margin-top:12px}
+/* Results page: one Start over, the one with the other result buttons. */
+main:has(#planner-result:not([hidden])) #restart{display:none}
 
 @media print{
   @page{size:letter portrait;margin:.5in}

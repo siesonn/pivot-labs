@@ -37,9 +37,10 @@ h1{margin:0 0 16px}
 /* Hover and keyboard focus (December 7, 2026): the tile lifts 2px with a soft shadow and the arrow slides 4px right, over 150ms. Motion is off under prefers-reduced-motion. */
 .tile a{transition:transform 150ms ease,box-shadow 150ms ease}
 .tile .go svg{transition:transform 150ms ease}
-.tile a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,43,71,.14)}
+@media(hover:hover){.tile a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,43,71,.14)}}
 .tile a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--ivory),0 6px 16px rgba(26,43,71,.14)}
-.tile a:hover .go svg,.tile a:focus-visible .go svg{transform:translateX(4px)}
+@media(hover:hover){.tile a:hover .go svg{transform:translateX(4px)}}
+.tile a:focus-visible .go svg{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.tile a,.tile .go svg{transition:none}.tile a:hover,.tile a:focus-visible,.tile a:hover .go svg,.tile a:focus-visible .go svg{transform:none}}
 .tile .pic{padding:16px 24px;background:var(--navy-tint);border-bottom:1px solid var(--card-line)}
 .tile .pic .art{max-width:200px;margin:0 auto}

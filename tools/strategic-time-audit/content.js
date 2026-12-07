@@ -74,14 +74,19 @@ const StrategicTimeAudit = (() => {
 
   // Where the hours come from. A chosen kind with hours wins. "I’m not sure" uses the kind you said
   // little of it needed you (the most hours if more than one), so the plan agrees with the note on the
-  // audit page; if you marked none, it uses the kind with the most hours. Ties go in list order.
+  // audit page; if you marked none, it uses the kind with the most hours among those not marked
+  // "most of it", and a "most of it" kind only if nothing else has hours. Ties go in list order.
   // Nothing chosen yet (or a kind that no longer has hours) gives no source, so the moves wait.
   const mostHours = (a, list) => list.reduce((best, k) => (hoursOf(a, k.id) > hoursOf(a, best.id) ? k : best), list[0]);
   const littleKinds = a => withHours(a).filter(k => a['need_' + k.id] === 'little');
   function source(a) {
     const open = withHours(a);
     if (!open.length) return null;
-    if (a.source === 'unsure') return mostHours(a, littleKinds(a).length ? littleKinds(a) : open);
+    if (a.source === 'unsure') {
+      const little = littleKinds(a);
+      const notMost = open.filter(k => a['need_' + k.id] !== 'most');
+      return mostHours(a, little.length ? little : notMost.length ? notMost : open);
+    }
     return open.find(k => k.id === a.source) || null;
   }
 
@@ -262,9 +267,14 @@ const StrategicTimeAudit = (() => {
     type: 'choice',
     label: 'Where will those hours come from?',
     options: a => withHours(a).map(k => ({ value: k.id, label: k.name })).concat([{ value: 'unsure', label: "I’m not sure" }]),
-    note: a => (a.source === 'unsure' && source(a)
-      ? "We’ll look at " + source(a).name.toLowerCase() + (littleKinds(a).length ? ', where you said little of it needed you.' : ', your biggest block.')
-      : '')
+    note: a => {
+      const s = a.source === 'unsure' ? source(a) : null;
+      if (!s) return '';
+      // A bigger block marked "most of it" was passed over, so don't call this one the biggest of all.
+      const passed = withHours(a).some(k => a['need_' + k.id] === 'most' && hoursOf(a, k.id) > hoursOf(a, s.id));
+      return "We’ll look at " + s.name.toLowerCase() + (littleKinds(a).length ? ', where you said little of it needed you.'
+        : passed ? ', your biggest block apart from what mostly needed you.' : ', your biggest block.');
+    }
   };
 
   // The moves depend on the source picked just above, so this field draws its own choices

@@ -379,5 +379,5 @@ const ReceivingFeedbackReflection = (() => {
   }
   const isDirty = a => JSON.stringify(a) !== JSON.stringify(initialAnswers());
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your reflection', finishLabel: 'See your reflection' };
+  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your reflection', finishLabel: 'See my reflection' };
 })();

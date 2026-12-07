@@ -420,7 +420,7 @@ const ReadinessMatrixBuilder = (() => {
     title: a => stageName(a, i),
     heading: a => 'Stage ' + (i + 1) + ' of 4: ' + stageName(a, i),
     intro: a => means(a, i) + (whenOf(a, i) ? ' · About when: ' + whenOf(a, i) : ''),
-    nextLabel: i < STAGES.length - 1 ? a => 'Next: ' + stageName(a, i + 1) : 'See your matrix',
+    nextLabel: i < STAGES.length - 1 ? a => 'Next: ' + stageName(a, i + 1) : 'See my matrix',
     fields: [stageField(i)]
   }));
 
@@ -472,7 +472,7 @@ const ReadinessMatrixBuilder = (() => {
   const blankState = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blankState;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your matrix', finishLabel: 'See your matrix',
+  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your matrix', finishLabel: 'See my matrix',
     printSoFar,
     // Exposed for testing.
     STAGES, stageName, means, rampText, behaviorsOf };
