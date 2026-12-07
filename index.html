@@ -160,6 +160,8 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 .first-band .first-head{margin-top:0}
 .first-band .intro{border:0;border-radius:0;background:none;padding:0}
 .first-band .intro-foot{border-top-color:var(--card-line)}
+/* The step circles' tints nearly match the band (about 1.05:1), so each gets a 2px copper (Terracotta) outline: 3.16:1 against the band. */
+.first-band .intro-pic{box-shadow:0 0 0 2px var(--terracotta)}
 /* Teal on the slate tint is 3.48:1, under the 4.5:1 text minimum, so the transcript link is navy on the band. */
 .first-band .transcript summary{color:var(--navy)}
 @media(max-width:740px){.first-band{margin-top:32px;padding:28px 0 32px}}
