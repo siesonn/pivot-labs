@@ -31,10 +31,10 @@ const DevelopmentOptionsFinder = (() => {
   // Scoring: goal 3, time 2, who's around 2; ties go to the earlier option in this list.
   const personOptions = [
     { id: 'stepin', group: 'doing', title: 'Step in while someone’s away',
-      what: 'Cover part of a bigger role during a vacation or leave.',
+      what: 'Cover part of a bigger role when someone’s out, whether it’s planned or sudden.',
       why: 'You get a real taste of the next level, with an end date.',
-      watch: 'Agree up front what’s yours to decide.',
-      steps: ['Find a coming absence.', 'Agree which pieces you’ll cover.', 'Talk it through with them when they’re back.'],
+      watch: 'Absences don’t always come with notice, so agree ahead of time what you’d pick up and what’s yours to decide.',
+      steps: ['Let your manager know you’d like to step in the next time someone’s out, planned or not.', 'Agree now which pieces you’d cover, so you’re ready when it happens.', 'Talk it through with them when they’re back.'],
       tags: { goal: ['next'], time: ['block'], people: ['ahead'] } },
     { id: 'stretch', group: 'doing', title: 'A stretch task',
       what: 'Real work that’s a little beyond what you’ve done before, with support close by.',
