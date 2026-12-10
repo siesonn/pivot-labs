@@ -83,7 +83,7 @@ textarea{resize:vertical;min-height:96px;line-height:1.5}
 .task-plan>div+div{margin-top:2px}
 /* Compact cards (UX layout fixes, December 9, 2026): one row of small controls. "Move" is a menu that opens in one tap. Every control stays at least 44px. */
 .task-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}
-.task-bottom .move-select{width:80px;min-height:44px;padding:8px 4px 8px 10px;font-size:15px;font-weight:600}
+.task-bottom .move-select{width:84px;min-height:44px;padding:8px 4px 8px 10px;font-size:16px;font-weight:600} /* 16px so iPhone Safari doesn't zoom the page when the menu is tapped */
 .task-controls{display:flex;flex-wrap:wrap;gap:4px}
 .mini{min-width:44px;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:var(--radius);background:transparent;color:var(--navy);font-size:16px;font-weight:600}
 .mini:hover{background:var(--hover-tint);border-color:var(--control)}
@@ -120,11 +120,22 @@ legend{padding:0;font-weight:600}
 #wizard-task{margin:8px 0;padding:12px 16px;max-height:7.5rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mocha-tint);border-radius:var(--radius);font-weight:600}
 /* Guide me: the buttons stay pinned to the bottom of the dialog while the questions scroll, so Continue is always in view on short screens (copied from the Eisenhower Matrix, December 9, 2026). The negative margins match the dialog's padding. */
 #wizard{scroll-padding-bottom:96px}
+/* Steady size (copied from the Eisenhower Matrix, December 9, 2026): the guide window keeps one minimum height on every step, and its buttons stay at the bottom, so nothing jumps between questions. */
+#wizard{min-height:min(820px,90vh)}
+#wizard[open]{display:flex;flex-direction:column}
+#wizard[open]>*{flex-shrink:0}
+#guide-form{flex:1 0 auto;display:flex;flex-direction:column;gap:24px}
+#wizard #guide-form>.dialog-actions{margin-top:auto}
+#wizard[open]>.close{position:absolute;top:20px;right:20px;margin:0}
+#wizard>.eyebrow,#wizard>h2{margin-right:32px}
+@media(max-width:740px){#wizard[open]>.close{top:12px;right:12px}#wizard>.eyebrow,#wizard>h2{margin-right:28px}}
 #wizard .dialog-actions{position:sticky;bottom:-32px;z-index:1;margin:24px -32px -32px;padding:12px 32px 32px;background:var(--ivory);border-top:1px solid var(--line)}
 @media(max-width:740px){#wizard .dialog-actions{bottom:-24px;margin:24px -24px -24px;padding:12px 24px 24px}}
 /* Short screens (phones in landscape): tighter spacing so more of each question fits. */
 @media(max-height:600px){
-  #wizard{max-height:calc(100vh - 16px);padding-top:20px}
+  #wizard{max-height:calc(100vh - 16px);min-height:calc(100vh - 16px);padding-top:20px}
+  #guide-form{gap:12px}
+  #wizard[open]>.close{top:8px;right:12px}
   #wizard h2{font-size:21px;margin:2px 0 4px}
   #wizard-task{margin:6px 0;padding:8px 12px;max-height:4.5rem}
   #guide-stage{margin-top:8px}
