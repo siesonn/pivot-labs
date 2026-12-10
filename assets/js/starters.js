@@ -98,6 +98,14 @@ window.PivotStarters = (() => {
     receivingFeedback: {
       title: 'Receiving Feedback Reflection', href: 'tools/receiving-feedback-reflection/index.html',
       summary: 'Make sense of feedback you got, then plan a follow-up question and one thing to try. You leave with a one-page reflection.'
+    },
+    decisionApproach: {
+      title: 'Decision Approach Picker', href: 'tools/decision-approach-picker/index.html',
+      summary: 'Make one decision. Describe the situation, get a suggested way to decide and why it fits, work it through, and print a short decision record to share.'
+    },
+    stakeholder: {
+      title: 'Stakeholder Map', href: 'tools/stakeholder-map/index.html',
+      summary: 'Map the people around a project or change. Place each by how much say they have and how much the work matters to them, get a next step for each, and print your map.'
     }
   };
 
@@ -252,6 +260,29 @@ window.PivotStarters = (() => {
           case 'senior': return pick('executiveAsk', 'You need a decision. The Executive Ask Builder helps you say the ask in one sentence, give just enough context, prepare for concerns, and close by asking again.');
           case 'gotFeedback': return pick('receivingFeedback', 'Before you go back to them, sort out what was said and what fits. The Receiving Feedback Reflection helps you plan a follow-up question and one thing to try. About 10 minutes.');
           case 'unsure': return pick('feedback', 'Start here. If the conversation is a request for a decision from senior leaders, use the Executive Ask Builder instead.');
+          default: return null;
+        }
+      }
+    },
+
+    // The "I have a decision to make" tile (December 10, 2026, with the Stakeholder Map). The Role Risk Map adds a third answer later.
+    decide: {
+      questions: [
+        { id: 'decide', type: 'choice', label: 'What do you need help with?', options: [
+            { value: 'how', label: 'Choosing how to make the decision.' },
+            { value: 'people', label: 'Getting the right people on board with a project, change or decision.' },
+            { value: 'unsure', label: 'I’m not sure.' }
+          ] }
+      ],
+      options: [
+        tool('decisionApproach', 'When you need to choose how to make the decision.'),
+        tool('stakeholder', 'When you need the right people on board.')
+      ],
+      suggest(a) {
+        switch (a.decide) {
+          case 'how': return pick('decisionApproach', 'The Decision Approach Picker asks a few questions about your decision, suggests a way to make it, and leaves you with a record of what you decided and why.');
+          case 'people': return pick('stakeholder', 'The Stakeholder Map helps you see who has a say and who cares most, then suggests how to work with each of them.');
+          case 'unsure': return pick('decisionApproach', 'Start with how you’ll decide. If getting people on board is the harder part, try the Stakeholder Map.');
           default: return null;
         }
       }
