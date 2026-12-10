@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Find a way to grow that fits your time and the people around you, for yourself, someone you lead, or your whole team. Answer three quick questions, get one option to try, two more ideas, and a short plan to print."><title>Development Options Finder | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Find your next way to grow, alone or as a team"><meta property="og:description" content="Find a way to grow that fits your time and the people around you, for yourself, someone you lead, or your whole team. Answer three quick questions, get one option to try, two more ideas, and a short plan to print."><meta property="og:url" content="https://pivotlabsleadership.com/tools/development-options-finder/"><link rel="canonical" href="https://pivotlabsleadership.com/tools/development-options-finder/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/development-options-finder.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Development Options Finder, a free tool from Pivot Labs: Find your next way to grow, alone or as a team"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, the guided planner layout and the situation picker come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1200px}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:640px;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+
+/* Step 5: the three options to choose from */
+.picker-choice{margin-top:24px}
+
+/* Step 6: the three first steps */
+.first-step-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.first-step-num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal-tint);display:flex;align-items:center;justify-content:center;font-weight:700}
+.first-step-row input{flex:1;min-width:0}
+.first-step-reset{margin:12px 0 0}
+
+/* The plan */
+.brief-habit{font-style:italic}
+.brief ol{margin:4px 0 0;padding-left:22px}
+.brief ol li+li{margin-top:4px}
+.rule-of-thumb{margin-top:12px}
+.budget summary{cursor:pointer;font-family:var(--display);font-size:22px;font-weight:600}
+.budget summary::marker{color:var(--teal)}
+.brief-foot .small{margin-top:4px}
+.about ul{margin:8px 0 0;padding-left:22px}
+.about li+li{margin-top:4px}
+
+/* Screenshot view: only the plan shows */
+#capture-toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 24px;background:var(--navy);color:#fff}
+#capture-toolbar span{flex:1;min-width:200px}
+body.capture-mode .site-header,body.capture-mode .intro,body.capture-mode .notice,body.capture-mode .planner-progress,body.capture-mode .about,body.capture-mode .tool-footer,body.capture-mode .result-head,body.capture-mode .result-actions,body.capture-mode #planner-result>.small,body.capture-mode .brief-edit{display:none!important}
+body.capture-mode .planner-layout{display:block}
+body.capture-mode .brief{margin:0 auto}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  #capture-toolbar{display:none!important}
+  #growth-plan .brief-section{margin-top:12px;padding-top:8px}
+  #growth-plan .brief-section h3{font-size:18px}
+  #growth-plan p{margin-top:4px}
+  #growth-plan .brief-title{font-size:26px}
+  #growth-plan .brief-lines div{height:20pt}
+  #growth-plan .brief-brand{margin-bottom:8px}
+  #growth-plan ol li+li{margin-top:2px}
+  .budget:not([open]){display:none}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+  .brief{padding:24px 20px}
+  .result-actions .btn{flex:1 1 100%}
+  #capture-toolbar{padding:12px 16px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript><script src="../../assets/js/share-tool.js" defer></script></head><body class="planner-page"><a class="skip-link" href="#main">Skip to main content</a><div id="capture-toolbar" hidden><strong>Screenshot view</strong><span>Take a screenshot of your plan. Use a full-page capture if it runs below the screen.</span><button class="btn" type="button" id="exit-capture">Back to my plan</button><button class="btn primary" type="button" id="capture-print">Print or save as PDF</button></div>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Development Options Finder</p>
+      <h1>What’s the next way to grow?</h1>
+      <p>Growth doesn’t have to mean a course. Answer three quick questions and you’ll get one option to try, two more ideas, and a short plan for the next couple of weeks. It works for your own growth, someone you lead, or your whole team. Nothing is saved.</p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> To keep your plan, print it or save it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>This tool suggests ways to grow that fit the time you have and the people around you. Most growth happens on the job and through other people, so those come first. Paid options show only as extras.</p>
+    <p>The options sit in three groups: learn by doing, learn from other people, and learn on your own or in a course. That split follows the 70-20-10 rule of thumb, which says most growth comes from experience on the job, a good share from other people, and a smaller share from formal learning. The idea comes from Center for Creative Leadership research into how executives learned, described by Morgan W. McCall Jr., Michael M. Lombardo and Ann M. Morrison in <cite>The Lessons of Experience</cite> (1988), and was summarized as 70-20-10 by Michael M. Lombardo and Robert W. Eichinger (1996). The numbers are a rule of thumb, not a research finding, so this tool never treats them as a target.</p>
+    <p>Groups of people who do the same work and learn from each other are often called communities of practice, a term from Jean Lave and Etienne Wenger (1991). The other options and team formats are common practice. The questions, structure and wording here are our own.</p>
+    <p>None of these people or organizations is connected to Pivot Labs, and none has reviewed or endorsed this tool.</p>
+    <p class="small sources"><strong>Sources:</strong> Lave, J., &amp; Wenger, E. (1991). <cite>Situated learning: Legitimate peripheral participation.</cite> Cambridge University Press. · Lombardo, M. M., &amp; Eichinger, R. W. (1996). <cite>The career architect development planner.</cite> Lominger. · McCall, M. W., Jr., Lombardo, M. M., &amp; Morrison, A. M. (1988). <cite>The lessons of experience: How successful executives develop on the job.</cite> Lexington Books.</p>
+  </section>
+</main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../coaching-approach-picker/index.html">Coaching Approach Picker</a><span class="why">Plan a conversation about where someone wants to grow.</span></li><li><a href="../weekly-team-meeting-builder/index.html">Weekly Team Meeting Builder</a><span class="why">Make room in your team meeting for a tip or a look back.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your plan. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="../../assets/js/situation-picker.js"></script><script src="content.js"></script><script src="start.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

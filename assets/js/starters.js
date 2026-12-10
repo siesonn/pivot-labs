@@ -103,6 +103,14 @@ window.PivotStarters = (() => {
       title: 'Decision Approach Picker', href: 'tools/decision-approach-picker/index.html',
       summary: 'Make one decision. Describe the situation, get a suggested way to decide and why it fits, work it through, and print a short decision record to share.'
     },
+    developmentOptions: {
+      title: 'Development Options Finder', href: 'tools/development-options-finder/index.html?for=lead',
+      summary: 'Find a way to grow that fits the time you have and the people around you. Answer three quick questions, get one option to try and two more ideas, and print a short plan.'
+    },
+    developmentOptionsTeam: {
+      title: 'Development Options Finder for teams', href: 'tools/development-options-finder/index.html?for=team',
+      summary: 'Find a way to build learning into your team’s week. Answer three quick questions about your team, get one format to try and two more ideas, and print a short plan.'
+    },
     stakeholder: {
       title: 'Stakeholder Map', href: 'tools/stakeholder-map/index.html',
       summary: 'Map the people around a project or change. Place each by how much say they have and how much the work matters to them, get a next step for each, and print your map.'
@@ -160,6 +168,7 @@ window.PivotStarters = (() => {
           { value: 'joining', label: 'Someone new who’s joining the team.' },
           { value: 'team', label: 'The whole team.' },
           { value: 'meeting', label: 'A meeting I run with my team.' },
+          { value: 'learning', label: 'How my team learns.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] },
         { id: 'owners', type: 'choice', label: 'What’s going on?', showIf: a => a.scope === 'team', options: [
@@ -189,6 +198,7 @@ window.PivotStarters = (() => {
           { value: 'task', label: 'I have a task or project that could stretch them.' },
           { value: 'ideas', label: 'They know what they want to work on, and I have ideas to share.' },
           { value: 'notTalked', label: 'We haven’t talked yet about where they want to grow.' },
+          { value: 'learnIdeas', label: 'I’d like ideas for how they could learn.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] }
       ],
@@ -204,11 +214,14 @@ window.PivotStarters = (() => {
         tool('johari', 'When you want to see how others see you.'),
         tool('readiness', 'When you want to map what ready looks like in a role.'),
         tool('teamCulture', 'When you want a read on how the team is doing.'),
-        tool('meeting', "When your team meeting isn't working.")
+        tool('meeting', "When your team meeting isn't working."),
+        tool('developmentOptions', 'When you want ideas for how someone could learn.'),
+        tool('developmentOptionsTeam', 'When you want to build learning into your team’s week.')
       ],
       suggest(a) {
         if (a.scope === 'joining') return pick('onboarding', WHY.onboarding);
         if (a.scope === 'meeting') return pick('meeting', WHY.meeting);
+        if (a.scope === 'learning') return pick('developmentOptionsTeam', 'Learning doesn’t need a training budget. The Development Options Finder asks what would help your team, how it works and how much time you have, then suggests one format to try, like a five-minute tip or a look back after a project, with a short plan. Set aside about 5 minutes.');
         if (a.scope === 'team') {
           if (a.owners === 'owns') return pick('roleClarity', 'The Role Clarity Builder helps you make one role clear: what it runs, what it shares, what belongs to someone else, and who decides what. Then you go through the sheet together.');
           if (a.owners === 'new') return pick('ninetyDay', 'When you’re new, or things are changing, it pays to learn before you act. The 90-Day Leader Plan helps you decide who to meet and what to ask, plan how to work with your manager, and set check-ins at day 30, 60 and 90. You leave with a plan you can print.');
@@ -230,6 +243,7 @@ window.PivotStarters = (() => {
           case 'grow':
             if (a.growTask === 'task') return pick('development', 'Real work is a good place to grow. The Team Development Map helps you decide how far to stretch them and how much support to give.');
             if (a.growTask === 'ideas') return pick('feedback', 'The Feedback Conversation Planner helps you agree on one thing to work toward and trade ideas for the next chance to try it.');
+            if (a.growTask === 'learnIdeas') return pick('developmentOptions', 'Growth doesn’t have to mean a course. The Development Options Finder asks what they want to grow, how much time there is and who’s around to learn from, then suggests one option to try, two more ideas, and a short plan. Set aside about 5 minutes.');
             if (a.growTask === 'notTalked') return pick('coaching', 'Start with a conversation about where they want to go. The Coaching Approach Picker suggests an approach and helps you plan the questions you’ll ask.');
             if (a.growTask === 'unsure') return pick('coaching', 'The Coaching Approach Picker asks a few questions about the situation, then suggests whether to coach, share your experience, or give direction.');
             return null;
