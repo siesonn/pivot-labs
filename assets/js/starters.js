@@ -108,10 +108,12 @@ window.PivotStarters = (() => {
     },
     developmentOptions: {
       title: 'Development Options Finder', href: 'tools/development-options-finder/index.html?for=lead',
+      guide: { title: 'Three ways to grow', href: 'guides/three-ways-to-grow/index.html' },
       summary: 'Find a way to grow that fits the time you have and the people around you. Answer three quick questions, get one option to try and two more ideas, and print a short plan.'
     },
     developmentOptionsTeam: {
       title: 'Development Options Finder for teams', href: 'tools/development-options-finder/index.html?for=team',
+      guide: { title: 'Three ways to grow', href: 'guides/three-ways-to-grow/index.html' },
       summary: 'Find a way to build learning into your team’s week. Answer three quick questions about your team, get one format to try and two more ideas, and print a short plan.'
     },
     stakeholder: {
