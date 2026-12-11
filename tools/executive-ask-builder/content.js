@@ -4,8 +4,8 @@
   The step engine is shared: assets/js/guided-planner.js.
 
   Leading with the ask draws on bottom line up front (BLUF), from U.S. Army writing guidance
-  (AR 25-50). The time split draws on Alvin Huang's "How To Walk Out Of Any Senior Meeting With
-  A Decision" (added November 23, 2026). The structure and wording here are our own. The brief is for the leader. Concerns are
+  (AR 25-50). The timing line draws on Nancy Duarte, "How to Present to Senior Executives" (HBR, 2012):
+  open with the summary, then leave the rest of the time for discussion. The structure and wording here are our own. The brief is for the leader. Concerns are
   described by type (cost, timing, capacity, risk), never by guesses about a person.
 */
 const ExecutiveAskBuilder = (() => {
@@ -53,23 +53,11 @@ const ExecutiveAskBuilder = (() => {
     if (!ask || !outcome || !consequence) return '';
     return 'Here’s the decision I need from you: ' + ask + '. That lets us ' + outcome + ' and keeps us from ' + consequence + '.';
   }
-  // How the time in the conversation can be split: minutes for the ask, the context,
-  // their concerns, and asking again. The rest is left open. "Not sure" (or no answer)
-  // keeps the order and shows no times. The same length always gives the same split.
-  const timeSlots = [
-    { value: '15', label: '15 minutes', total: 15, split: [2, 4, 5, 2] },
-    { value: '30', label: '30 minutes', total: 30, split: [3, 8, 12, 3] },
-    { value: '60', label: '1 hour', total: 60, split: [5, 15, 25, 5] },
-    { value: 'unsure', label: 'Not sure' }
-  ];
-  function timing(a) {
-    const slot = timeSlots.find(s => s.value === a.timeSlot);
-    if (!slot || !slot.split) return '';
-    const [ask, context, concerns, again] = slot.split;
-    const left = slot.total - (ask + context + concerns + again);
-    return 'Timing: the ask, about ' + ask + ' minutes. Context, about ' + context + '. Their concerns, about ' + concerns +
-      '. Ask again, about ' + again + '. That leaves about ' + left + ' minutes for anything else.';
-  }
+  // How to use the time, in words, the same for any length of conversation (owner's call, December 11, 2026,
+  // replacing a minute-by-minute split). Keeping the opening short and leaving most of the time for discussion
+  // draws on Nancy Duarte (Harvard Business Review, 2012); leading with the ask is BLUF.
+  const timingLine = 'Timing: say the ask in the first minute or two. Keep the context to a few minutes. Give their concerns at least half the time. Save the last few minutes to ask again.';
+  const timing = () => timingLine;
   const askShort = a => bare(a.ask) || 'this';
   const defaultClose = a => 'Can I get your decision on ' + askShort(a) + ' today?';
   const defaultRedirect = a => 'I want to make sure we cover that. Can we settle ' + askShort(a) + ' first, then come back to it?';
@@ -183,8 +171,7 @@ const ExecutiveAskBuilder = (() => {
       'Answer concerns as they come up.',
       'Close by asking again: “' + (text(a.closeLine) || defaultClose(a)) + '”'
     ], 'ol'));
-    const split = timing(a);
-    if (split) room.append(el('p', null, split));
+    room.append(el('p', null, timing()));
     room.append(el('h4', null, 'If the conversation drifts'),
       el('p', null, '“' + (text(a.redirect) || defaultRedirect(a)) + '”'));
     room.append(el('h4', null, 'If they stall'),
@@ -210,7 +197,7 @@ const ExecutiveAskBuilder = (() => {
     const foot = el('footer', 'brief-foot');
     foot.append(el('p', null, 'This brief is a starting point. Change what doesn’t fit the people and the moment.'));
     foot.append(el('p', null, 'Made with the Pivot Labs Executive Ask Builder · ' + new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) +
-      ' · Leading with the ask draws on bottom line up front (BLUF) from U.S. Army writing guidance. The time split draws on Alvin Huang’s “How To Walk Out Of Any Senior Meeting With A Decision.”'));
+      ' · Leading with the ask draws on bottom line up front (BLUF) from U.S. Army writing guidance. Leaving most of the time for discussion draws on Nancy Duarte (Harvard Business Review, 2012).'));
     brief.append(foot);
     container.append(brief);
   }
@@ -300,9 +287,6 @@ const ExecutiveAskBuilder = (() => {
       title: 'In the room',
       intro: 'Plan how you’ll close, and what you’ll do if the conversation goes off track.',
       fields: [
-        { id: 'timeSlot', type: 'choice', optional: true, label: 'How long is the conversation?',
-          hint: 'If you know the slot, your brief will suggest how to split the time.',
-          options: timeSlots.map(s => ({ value: s.value, label: s.label })) },
         { id: 'closeLine', type: 'textarea', maxlength: 300, label: 'How will you ask again at the end?',
           default: defaultClose, hint: 'Close by asking for the decision directly. Edit the line to sound like you.' },
         { id: 'redirect', type: 'textarea', maxlength: 300, label: 'What will you say if the conversation drifts?',
@@ -335,7 +319,7 @@ const ExecutiveAskBuilder = (() => {
       situation: '', know: '', alternatives: '',
       outcome: '', consequence: '',
       concerns: [], costAnswer: '', timingAnswer: '', capacityAnswer: '', riskAnswer: '', otherName: '', otherAnswer: '',
-      timeSlot: '', closeLine: '', redirect: '', yesNext: '', condNext: '', noNext: '', tell: '',
+      closeLine: '', redirect: '', yesNext: '', condNext: '', noNext: '', tell: '',
       checks: []
     };
   }
@@ -344,5 +328,5 @@ const ExecutiveAskBuilder = (() => {
 
   return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your brief',
     // Exposed for testing.
-    statement, reminders, concernPairs, concerns, checks, timing, timeSlots };
+    statement, reminders, concernPairs, concerns, checks, timing };
 })();
