@@ -12,36 +12,64 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
 h1{margin:8px 0 16px}
 .save-note{margin:0;max-width:640px}
 .guide-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:24px}
-.guide-card{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;padding:20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.guide-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:start;padding:20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
 .guide-card img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius)}
 .guide-card h3{margin:0 0 8px;font-size:24px}
 .guide-card h3 a{color:var(--navy)}
 .guide-card p{margin:0}
 .guide-card .tool-name{margin-top:8px;font-size:15px}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* Jump to a topic (Dec 11, 2026, owner's call): one link per group heading, with its guide count. Add a link here when a new group heading is added. */
+.jump{margin-top:24px;padding:16px 20px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.jump-title{margin:0 0 12px;font-weight:700;font-size:17px;color:var(--navy)}
+.jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jump a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border:1px solid var(--card-line);border-radius:999px;color:var(--navy);text-decoration:none;background:#fff}
+.jump a:hover{background:var(--hover-tint);border-color:var(--slate)}
+.jump a:hover .jump-label{text-decoration:underline}
+.jump .count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--slate-tint);font-size:14px;font-weight:600}
 /* Cards sit under the All tools page's category headings, in the same order (since guide 10). A category with no guide yet gets no heading. */
-.group-head{margin:48px 0 0;padding-top:32px;border-top:1px solid var(--line);font-size:26px}
+.group-head{margin:48px 0 0;padding-top:32px;border-top:1px solid var(--line);font-size:26px;scroll-margin-top:16px}
 .group-head.first{margin-top:32px;padding-top:0;border-top:0}
 .guide-list.group{margin-top:20px}
+.back-top{margin:16px 0 0;font-size:15px}
 .more{margin-top:32px;font-size:15px}
+/* Two cards per row on wide screens (Dec 11, 2026). */
+@media screen and (min-width:1000px){
+  .guide-list.group{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media screen and (max-width:740px){
   main{padding:32px 16px 40px}
   .topbar,.site-footer>div{padding-inline:16px}
   h1{font-size:32px}
-  .guide-card{grid-template-columns:1fr;gap:0}
+  /* Phone: small picture beside the title and text; the two buttons get the full card width so they stay side by side. */
+  .guide-card{grid-template-columns:72px minmax(0,1fr);gap:0 16px;padding:16px}
   .guide-card>div{display:contents}
-  .guide-card h3{order:1}
-  .guide-card>div>p{order:2}
-  .guide-card>div>p.tool-name{order:3}
-  .guide-card img{order:4;max-width:280px;margin-top:16px}
-  .guide-card .cta{order:5}
+  .guide-card img{grid-column:1;grid-row:1 / span 3}
+  .guide-card h3,.guide-card>div>p{grid-column:2}
+  .guide-card h3{font-size:22px}
+  .guide-card .cta{grid-column:1 / -1}
+  .jump{padding:14px 16px 16px}
 }
+@media print{.jump,.back-top{display:none}}
 </style></head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="topbar"><a class="brand-name" href="../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../start/index.html">Start Here</a><a href="../tools/index.html">All Tools</a><a href="../guides/index.html" aria-current="page">Visual Guides</a><a href="../about/index.html">About</a></nav></div></header>
 <section class="page-hero" aria-labelledby="page-title"><div class="page-hero-inner"><div><h1 id="page-title">Visual Guides</h1><p class="lede">A one-page picture of the methods behind the tools. Read it here, print it, or share the image.</p></div><img class="page-hero-art" src="../assets/img/guides-header-spread.webp" alt="" width="1400" height="712"></div></section>
 <main id="main" tabindex="-1">
 <p class="small save-note">To save an image, open it, then press and hold or right‑click to save.</p>
+<nav class="jump" aria-labelledby="jump-title" id="topics">
+  <p class="jump-title" id="jump-title">Jump to a topic</p>
+  <ul>
+    <li><a href="#time-title"><span class="jump-label">Prioritize your time</span><span class="count" aria-hidden="true">3</span><span class="visually-hidden"> (3 guides)</span></a></li>
+    <li><a href="#team-title"><span class="jump-label">Set expectations and run the team</span><span class="count" aria-hidden="true">3</span><span class="visually-hidden"> (3 guides)</span></a></li>
+    <li><a href="#talk-title"><span class="jump-label">Have the conversation</span><span class="count" aria-hidden="true">3</span><span class="visually-hidden"> (3 guides)</span></a></li>
+    <li><a href="#develop-title"><span class="jump-label">Develop your people</span><span class="count" aria-hidden="true">5</span><span class="visually-hidden"> (5 guides)</span></a></li>
+    <li><a href="#solve-title"><span class="jump-label">Decide, solve, and plan ahead</span><span class="count" aria-hidden="true">4</span><span class="visually-hidden"> (4 guides)</span></a></li>
+    <li><a href="#change-title"><span class="jump-label">Lead change and build trust</span><span class="count" aria-hidden="true">3</span><span class="visually-hidden"> (3 guides)</span></a></li>
+    <li><a href="#self-title"><span class="jump-label">Know yourself as a leader</span><span class="count" aria-hidden="true">3</span><span class="visually-hidden"> (3 guides)</span></a></li>
+  </ul>
+</nav>
   <h2 class="group-head first" id="time-title">Prioritize your time</h2>
   <ul class="guide-list group" aria-labelledby="time-title">
     <li class="guide-card">
@@ -72,6 +100,7 @@ h1{margin:8px 0 16px}
       </div>
     </li>
   </ul>
+  <p class="back-top"><a href="#topics">Back to topics</a></p>
   <h2 class="group-head" id="team-title">Set expectations and run the team</h2>
   <ul class="guide-list group" aria-labelledby="team-title">
     <li class="guide-card">
@@ -102,6 +131,7 @@ h1{margin:8px 0 16px}
       </div>
     </li>
   </ul>
+  <p class="back-top"><a href="#topics">Back to topics</a></p>
   <h2 class="group-head" id="talk-title">Have the conversation</h2>
   <ul class="guide-list group" aria-labelledby="talk-title">
     <li class="guide-card">
@@ -132,6 +162,7 @@ h1{margin:8px 0 16px}
       </div>
     </li>
   </ul>
+  <p class="back-top"><a href="#topics">Back to topics</a></p>
   <h2 class="group-head" id="develop-title">Develop your people</h2>
   <ul class="guide-list group" aria-labelledby="develop-title">
     <li class="guide-card">
@@ -180,6 +211,7 @@ h1{margin:8px 0 16px}
       </div>
     </li>
   </ul>
+  <p class="back-top"><a href="#topics">Back to topics</a></p>
   <h2 class="group-head" id="solve-title">Decide, solve, and plan ahead</h2>
   <ul class="guide-list group" aria-labelledby="solve-title">
     <li class="guide-card">
@@ -219,6 +251,7 @@ h1{margin:8px 0 16px}
       </div>
     </li>
   </ul>
+  <p class="back-top"><a href="#topics">Back to topics</a></p>
   <h2 class="group-head" id="change-title">Lead change and build trust</h2>
   <ul class="guide-list group" aria-labelledby="change-title">
     <li class="guide-card">
@@ -249,6 +282,7 @@ h1{margin:8px 0 16px}
       </div>
     </li>
   </ul>
+  <p class="back-top"><a href="#topics">Back to topics</a></p>
   <h2 class="group-head" id="self-title">Know yourself as a leader</h2>
   <ul class="guide-list group" aria-labelledby="self-title">
     <li class="guide-card">
@@ -279,6 +313,7 @@ h1{margin:8px 0 16px}
       </div>
     </li>
   </ul>
+  <p class="back-top"><a href="#topics">Back to topics</a></p>
 
   <p class="more">More guides are on the way.</p>
 </main>
