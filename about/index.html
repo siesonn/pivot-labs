@@ -75,6 +75,42 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
 /* The band now separates the heading from the text, so the first section needs no divider above it. */
 .about-layout>div>.about-section:first-child{margin-top:0;padding-top:0;border-top:0}
 
+/* Use the width on laptops (Dec 11, 2026, owner's call, UX option C): same soft slate tint as Visual Guides, each section in an
+   ivory panel with a faint shadow and a navy bar on its heading. At 1000px and wider the content spans 1104px (the header's width)
+   and sections sit in two columns where they fit; each column stays about 470 to 520px so lines stay easy to read.
+   Under 1000px the page stays one column. Screen only; print stays on white paper. Navy on the tint is 9.92:1. */
+.about-pair{display:block}
+@media screen{
+  body{background:#ECEEEB}
+  .about-section,.about-layout>div>.about-section:first-child{margin-top:24px;padding:24px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(36,57,92,.08)}
+  .about-layout>div>.about-section:first-child{margin-top:0}
+  .about-section h2{padding-left:12px;border-left:6px solid var(--navy)}
+  .about-close{margin-top:24px}
+}
+@media screen and (max-width:740px){
+  .about-section,.about-layout>div>.about-section:first-child{padding:20px 16px}
+}
+@media screen and (min-width:1000px){
+  .about-layout>div{max-width:1104px}
+  .page-hero-seal .page-hero-inner{max-width:1200px}
+  .about-section,.about-layout>div>.about-section:first-child{max-width:none;padding:32px 36px}
+  /* What this is: text left, the two example results right. */
+  section[aria-labelledby=what-title]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;column-gap:48px}
+  section[aria-labelledby=what-title]>*{grid-column:1}
+  section[aria-labelledby=what-title]>.result-shots{grid-column:2;grid-row:1 / span 3;margin:0!important;align-self:start}
+  /* How it's made and Who's behind this side by side. */
+  .about-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin-top:24px}
+  .about-pair>.about-section{margin-top:0}
+  /* Your privacy: the three points as three columns. */
+  .privacy-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .privacy-rows li,.privacy-rows li:first-child{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;padding:0;border-bottom:0}
+  .about-section .privacy-note{margin-top:24px}
+  /* Keep exploring: text left, buttons right. */
+  .about-close{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center}
+  .about-close h2,.about-close p{grid-column:1}
+  .about-close p{margin:0}
+  .about-close-actions{grid-column:2;grid-row:1 / span 2}
+}
 </style></head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="topbar"><a class="brand-name" href="../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../start/index.html">Start Here</a><a href="../tools/index.html">All Tools</a><a href="../guides/index.html">Visual Guides</a><a href="../about/index.html" aria-current="page">About</a></nav></div></header>
@@ -92,6 +128,7 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
     <p>Sometimes a leader needs to pivot. That’s where the name comes from. These tools help you work out what to change and what to do next.</p>
   </section>
 
+  <div class="about-pair">
   <section class="about-section" aria-labelledby="made-title">
     <h2 id="made-title">How it’s made</h2>
     <p>Most tools and guides start from a <span class="nowrap">well-known</span> leadership method. AI helps with research and first drafts. A person reads and approves everything before it goes live.</p>
@@ -102,6 +139,8 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
     <h2 id="behind-title">Who’s behind this</h2>
     <p>Pivot Labs was built by Siesonn Fontaine, who has worked in higher education since 2013 and has designed learning experiences and led training and quality work since 2015. Siesonn holds an MS in Industrial and Organizational Psychology and is CAPM certified. Siesonn built Pivot Labs because leaders juggle a lot, and the frameworks that could help are easy to forget, hard to find, or don’t come up until there’s a problem to solve.</p>
   </section>
+
+  </div>
 
   <section class="about-section" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Your privacy</h2>
