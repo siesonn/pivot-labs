@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to choosing a time method: five things that go wrong with time, the method that fits each, and how to try one for a week and see what changes. From Pivot Labs."><title>One method, one week | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Time slipping away? Pick one method to try for a week"><meta property="og:description" content="A one-page visual guide to choosing a time method: five things that go wrong with time, the method that fits each, and how to try one for a week and see what changes. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/one-method-one-week/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/one-method-one-week/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/one-method-one-week.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One method, one week, a free visual guide from Pivot Labs: Important work keep slipping? See where your week went"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.box ul.list{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box ul.list li+li{margin-top:4px}
+
+/* Five situations, one box each. The tints only tell the boxes apart; each is named in words. */
+.sits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.sits .box{padding:16px 18px}
+.sits .box h3{font-size:20px}
+.g1{background:var(--teal-tint)!important;border-color:var(--teal)!important}
+.g2{background:var(--amber-tint)!important;border-color:var(--amber)!important}
+.g3{background:var(--mocha-tint)!important;border-color:var(--mocha)!important}
+.g4{background:var(--ivory)!important;border-color:var(--navy)!important}
+.g5{background:var(--navy-tint)!important;border-color:var(--slate)!important}
+.meth{margin:10px 0 0;padding:0;list-style:none}
+.meth li{padding-top:10px;margin-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.meth li:first-child{margin-top:0}
+.meth strong{display:block;font-size:17px;color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.steps .box{border-color:var(--navy)}
+.steps .box .num{display:inline-block;width:28px;height:28px;margin-bottom:8px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;line-height:28px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box.last{background:var(--navy);color:#fff}
+.box.last h3,.box.last .kind{color:#fff}
+.box.last .num{background:#fff;color:var(--navy)}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+.about ul{margin:8px 0 0;padding-left:20px}.about li{margin-top:4px}
+
+@media screen and (max-width:1099px){
+  .sits{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:899px){
+  .sits,.steps,.cards.three-c{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .sits,.steps{gap:8px;margin-top:8px}
+  .box{padding:8px 10px}.box h3,.sits .box h3{font-size:14px;margin-bottom:2px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:12px;margin-top:4px}
+  .meth{margin-top:4px}.meth li{padding-top:4px;margin-top:4px;font-size:11px}.meth strong{font-size:12px}
+  .steps .box .num{width:18px;height:18px;line-height:18px;font-size:11px;margin-bottom:3px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p,.about li{font-size:11px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}.about li{margin-top:1px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .sits,.steps,.box,.cards>div,.tip{break-inside:avoid}
+  section[aria-labelledby="week-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>One method, one week</h1>
+  <p class="lede">There are dozens of time methods, and no one method fits every problem. Start with what’s going on with your time right now, pick the one method that fits, and try it for a week. Notice what changes, and keep what helps.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/time-method-picker/">Find your method</a><a class="btn" href="one-method-one-week-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="sits-title">
+    <h2 id="sits-title">What’s going on with your time?</h2>
+    <p>Think about the last week or two. Find the problem that sounds closest, then the line under it that fits best.</p>
+    <ul class="sits" role="list">
+      <li class="box g1"><h3>Not sure what to work on first</h3><ul class="meth"><li><strong>Hardest thing first</strong>When one hard task keeps getting put off.</li><li><strong>Six things, in order</strong>When the day ends without a clear place to start tomorrow.</li><li><strong>Most important first</strong>When the important things are still waiting at the end of the day.</li><li><strong>One big, three medium, five small</strong>When the list mixes big and small things and never gets done.</li></ul></li>
+      <li class="box g2"><h3>Can’t get time to focus</h3><ul class="meth"><li><strong>Short focus rounds</strong>When the work keeps getting interrupted after a few minutes.</li><li><strong>Put it on the calendar</strong>When there’s no open time on the calendar for the work.</li><li><strong>Set a shorter deadline</strong>When a task stretches to fill the whole day.</li></ul></li>
+      <li class="box g3"><h3>Small things keep piling up</h3><ul class="meth"><li><strong>Do it now if it takes two minutes</strong>When quick things that take a minute or two pile up.</li><li><strong>Group them</strong>When the same kind of task comes up all through the day.</li><li><strong>Big things in first</strong>When small things fill the day before the big ones get a turn.</li></ul></li>
+      <li class="box g4"><h3>Too much, and can’t see what matters</h3><ul class="meth"><li><strong>Sort it first</strong>When you need to sort what’s urgent from what’s important.</li><li><strong>The few that matter most</strong>When you want to find the few things that make the most difference.</li></ul></li>
+      <li class="box g5"><h3>Work scattered across too many places</h3><ul class="meth"><li><strong>One trusted list</strong>When work is scattered across too many places.</li></ul></li>
+    </ul>
+    <div class="tip"><p>Sorting what’s urgent from what’s important has its own tool: the <a href="../../tools/eisenhower-matrix/">Eisenhower Matrix</a>.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="week-title">
+    <h2 id="week-title">Try it for a week</h2>
+    <p>A method is a habit to try for a week, not a fix. A few words make the plan yours.</p>
+    <ol class="steps" role="list">
+      <li class="box"><span class="num" aria-hidden="true">1</span><h3>Pick one method</h3><p class="line">Just one. Trying three at once makes it hard to tell what helped.</p></li>
+      <li class="box"><span class="num" aria-hidden="true">2</span><h3>What will you try it on?</h3><p class="line">A task, a project, or your whole week.</p></li>
+      <li class="box"><span class="num" aria-hidden="true">3</span><h3>What might get in the way?</h3><p class="line">Name it, and what you’ll do if it does.</p></li>
+      <li class="box last"><span class="num" aria-hidden="true">4</span><h3>Look back</h3><p class="line">A week later, notice what changed. Keep what helps, and drop what doesn’t.</p></li>
+    </ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>About your time, not you</h3><p>The questions describe what’s been happening over the last week or two. Nothing says what kind of person you are.</p></div>
+      <div><h3>No method makes more hours</h3><p>If there’s simply too much, a method helps you see it. Then the real move is to hand off, drop or push back.</p></div>
+      <div><h3>Didn’t stick? Try another</h3><p>A method that doesn’t fit isn’t a failure. Go back to the problem and pick the next closest line.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Time Method Picker asks a question or two about what’s going on with your time, gives you one method and why it fits, and prints a simple week plan. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/time-method-picker/">Find your method</a><a class="btn" href="one-method-one-week-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Time Method Picker. The methods are common practice. The grouping, drawing and wording are Pivot Labs’ own. Where the methods come from:</p>
+    <ul>
+      <li><strong>Six things, in order:</strong> usually credited to Ivy Lee, a public relations pioneer, around 1918.</li>
+      <li><strong>Most important first:</strong> Leo Babauta, who popularized “Most Important Tasks.”</li>
+      <li><strong>One big, three medium, five small:</strong> Alex Cavoulacos, cofounder of The Muse.</li>
+      <li><strong>Hardest thing first:</strong> Brian Tracy, <cite>Eat That Frog!</cite> (2001).</li>
+      <li><strong>Short focus rounds:</strong> Francesco Cirillo, the Pomodoro® Technique (late 1980s).</li>
+      <li><strong>Put it on the calendar:</strong> timeboxing, a common practice with no single originator.</li>
+      <li><strong>Set a shorter deadline:</strong> C. Northcote Parkinson, “Parkinson’s Law,” <cite>The Economist</cite> (1955).</li>
+      <li><strong>Do it now if it takes two minutes</strong> and <strong>One trusted list:</strong> David Allen, <cite>Getting Things Done®</cite> (2001).</li>
+      <li><strong>Group them:</strong> task batching, a common practice.</li>
+      <li><strong>Big things in first:</strong> the jar-and-rocks story, popularized by Stephen R. Covey, A. Roger Merrill, and Rebecca R. Merrill in <cite>First Things First</cite> (1994).</li>
+      <li><strong>The few that matter most:</strong> the Pareto principle, named by Joseph M. Juran after the economist Vilfredo Pareto.</li>
+      <li><strong>Sorting by urgent and important:</strong> the Eisenhower Matrix, which has <a href="../../tools/eisenhower-matrix/">its own tool here</a>.</li>
+    </ul>
+    <p>None of these people or companies is connected to Pivot Labs, and none has reviewed or endorsed this guide.</p>
+    <p class="small sources"><strong>Sources:</strong> Allen, D. (2001). <cite>Getting things done: The art of stress-free productivity.</cite> Viking. · Babauta, L. (2007). Purpose your day: Most important task (MIT). <cite>Zen Habits.</cite> https://zenhabits.net/purpose-your-day-most-important-task/ · Cirillo, F. (2018). <cite>The Pomodoro Technique.</cite> Currency. · Covey, S. R., Merrill, A. R., &amp; Merrill, R. R. (1994). <cite>First things first.</cite> Simon &amp; Schuster. · Juran, J. M. (Ed.). (1951). <cite>Quality-control handbook.</cite> McGraw-Hill. · Parkinson, C. N. (1955). Parkinson’s law. <cite>The Economist.</cite> · The Muse Editors. (2020). A better to-do list: The 1-3-5 rule. <cite>The Muse.</cite> https://www.themuse.com/advice/a-better-todo-list-the-135-rule · Tracy, B. (2001). <cite>Eat that frog!</cite> Berrett-Koehler.</p>
+    <p class="small">Pomodoro® and Pomodoro Technique® are registered trademarks of Francesco Cirillo. GTD® and Getting Things Done® are registered trademarks of the David Allen Company.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Time Method Picker.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

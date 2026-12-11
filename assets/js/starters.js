@@ -69,6 +69,7 @@ window.PivotStarters = (() => {
     },
     timeMethod: {
       title: 'Time Method Picker', href: 'tools/time-method-picker/index.html',
+      guide: { title: 'One method, one week', href: 'guides/one-method-one-week/index.html' },
       summary: 'Find one time method to try for a week. Answer a question or two about what’s going on with your time, get a method and why it fits, and print a simple week plan.'
     },
     timeAudit: {
