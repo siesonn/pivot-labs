@@ -14,13 +14,14 @@ h1{margin:8px 0 16px}
 .guide-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:24px}
 .guide-card{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;padding:20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
 .guide-card img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius)}
-.guide-card h2{margin:0 0 8px;font-size:24px}
-.guide-card h2 a{color:var(--navy)}
+.guide-card h3{margin:0 0 8px;font-size:24px}
+.guide-card h3 a{color:var(--navy)}
 .guide-card p{margin:0;max-width:640px}
 .guide-card .tool-name{margin-top:8px;font-size:15px}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-/* Cards follow the category order of the All tools page. Guides about yourself sit apart, under their own heading. */
+/* Cards sit under the All tools page's category headings, in the same order (since guide 10). A category with no guide yet gets no heading. */
 .group-head{margin:48px 0 0;padding-top:32px;border-top:1px solid var(--line);font-size:26px}
+.group-head.first{margin-top:32px;padding-top:0;border-top:0}
 .guide-list.group{margin-top:20px}
 .more{margin-top:32px;font-size:15px}
 @media screen and (max-width:740px){
@@ -29,7 +30,7 @@ h1{margin:8px 0 16px}
   h1{font-size:32px}
   .guide-card{grid-template-columns:1fr;gap:0}
   .guide-card>div{display:contents}
-  .guide-card h2{order:1}
+  .guide-card h3{order:1}
   .guide-card>div>p{order:2}
   .guide-card>div>p.tool-name{order:3}
   .guide-card img{order:4;max-width:280px;margin-top:16px}
@@ -41,38 +42,57 @@ h1{margin:8px 0 16px}
 <section class="page-hero" aria-labelledby="page-title"><div class="page-hero-inner"><div><h1 id="page-title">Visual Guides</h1><p class="lede">A one-page picture of the methods behind the tools. Read it here, print it, or share the image.</p></div><img class="page-hero-art" src="../assets/img/guides-header-spread.webp" alt="" width="1400" height="712"></div></section>
 <main id="main" tabindex="-1">
 <p class="small save-note">To save an image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p>
-<ul class="guide-list">
+  <h2 class="group-head first" id="time-title">Prioritize your time</h2>
+  <ul class="guide-list group" aria-labelledby="time-title">
     <li class="guide-card">
       <img src="urgent-vs-important/urgent-vs-important-share.png" alt="Preview of the Urgent vs important guide: a four-box grid of urgent and important work, with Do now, Schedule, Delegate or discuss, and Reconsider, and a strip asking who can do it." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="urgent-vs-important/index.html">Urgent vs important</a></h2>
+        <h3><a href="urgent-vs-important/index.html">Urgent vs important</a></h3>
         <p>Two questions sort a full list into four next steps, with an example for each and a third question about who can do the work.</p>
         <p class="tool-name">Goes with the <a href="../tools/eisenhower-matrix/index.html">Eisenhower Matrix</a>.</p>
         <div class="cta"><a class="btn primary" href="urgent-vs-important/index.html">Open the guide</a><a class="btn" href="urgent-vs-important/urgent-vs-important-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
       </div>
     </li>
+  </ul>
+  <h2 class="group-head" id="team-title">Set expectations and run the team</h2>
+  <ul class="guide-list group" aria-labelledby="team-title">
     <li class="guide-card">
       <img src="who-decides-what/who-decides-what-share.png" alt="Preview of the Who decides what guide: three decision levels from more up to them to more with you. They decide, They decide, then tell you, and Check with you first, each with the decisions it often fits." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="who-decides-what/index.html">Who decides what</a></h2>
+        <h3><a href="who-decides-what/index.html">Who decides what</a></h3>
         <p>Three levels for who makes which calls in a handoff, with a starting point for common decisions and an example.</p>
         <p class="tool-name">Goes with the <a href="../tools/delegation-planner/index.html">Delegation Planner</a>.</p>
         <div class="cta"><a class="btn primary" href="who-decides-what/index.html">Open the guide</a><a class="btn" href="who-decides-what/who-decides-what-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
       </div>
     </li>
     <li class="guide-card">
+      <img src="report-first-then-solve/report-first-then-solve-share.png" alt="Preview of the Report first, then solve guide: four parts of a weekly meeting stacked in order, Start, Report, Solve and Wrap up, with Solve the largest, and four common problems each paired with a ground rule." width="1080" height="1350" loading="lazy">
+      <div>
+        <h3><a href="report-first-then-solve/index.html">Report first, then solve</a></h3>
+        <p>One shape for a weekly team meeting: keep the reporting short, spend most of the time solving issues, and end each one with an action, an owner and a date. With a ground rule for four common problems.</p>
+        <p class="tool-name">Goes with the <a href="../tools/weekly-team-meeting-builder/index.html">Weekly Team Meeting Builder</a>.</p>
+        <div class="cta"><a class="btn primary" href="report-first-then-solve/index.html">Open the guide</a><a class="btn" href="report-first-then-solve/report-first-then-solve-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
+      </div>
+    </li>
+  </ul>
+  <h2 class="group-head" id="talk-title">Have the conversation</h2>
+  <ul class="guide-list group" aria-labelledby="talk-title">
+    <li class="guide-card">
       <img src="six-ways-to-start/six-ways-to-start-share.png" alt="Preview of the Six ways to start the conversation guide: two ways when it's going well, Recognize what's working and Look ahead, and four ways when something needs to change, from gentlest to most direct: Get their view first, Describe and agree, Name the pattern, and Set a clear expectation." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="six-ways-to-start/index.html">Six ways to start the conversation</a></h2>
+        <h3><a href="six-ways-to-start/index.html">Six ways to start the conversation</a></h3>
         <p>Three questions point to one of six ways to start a feedback conversation, from recognizing what’s working to setting a clear expectation, with an example.</p>
         <p class="tool-name">Goes with the <a href="../tools/feedback-conversation-planner/index.html">Feedback Conversation Planner</a>.</p>
         <div class="cta"><a class="btn primary" href="six-ways-to-start/index.html">Open the guide</a><a class="btn" href="six-ways-to-start/six-ways-to-start-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
       </div>
     </li>
+  </ul>
+  <h2 class="group-head" id="develop-title">Develop your people</h2>
+  <ul class="guide-list group" aria-labelledby="develop-title">
     <li class="guide-card">
       <img src="skill-and-will/skill-and-will-share.png" alt="Preview of the Skill and will guide: a four-box grid of skill and willingness with Guide, Stretch, Direct, and Re-engage, and a strip asking what is behind the hesitation." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="skill-and-will/index.html">Skill and will</a></h2>
+        <h3><a href="skill-and-will/index.html">Skill and will</a></h3>
         <p>Two questions about skill and will point to one of four ways to support someone, with an example for each and a third question about what’s behind someone’s hesitation.</p>
         <p class="tool-name">Goes with the <a href="../tools/team-development-map/index.html">Team Development Map</a>.</p>
         <div class="cta"><a class="btn primary" href="skill-and-will/index.html">Open the guide</a><a class="btn" href="skill-and-will/skill-and-will-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
@@ -81,16 +101,19 @@ h1{margin:8px 0 16px}
     <li class="guide-card">
       <img src="coach-share-or-direct/coach-share-or-direct-share.png" alt="Preview of the Coach, share, or direct guide: three starting points for what someone needs from you, with seven approaches from asking to telling." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="coach-share-or-direct/index.html">Coach, share, or direct</a></h2>
+        <h3><a href="coach-share-or-direct/index.html">Coach, share, or direct</a></h3>
         <p>Start with what the person needs from you, then choose from seven approaches that run from asking questions to giving clear direction, with an example you can follow.</p>
         <p class="tool-name">Goes with the <a href="../tools/coaching-approach-picker/index.html">Coaching Approach Picker</a>.</p>
         <div class="cta"><a class="btn primary" href="coach-share-or-direct/index.html">Open the guide</a><a class="btn" href="coach-share-or-direct/coach-share-or-direct-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
       </div>
     </li>
+  </ul>
+  <h2 class="group-head" id="solve-title">Decide, solve, and plan ahead</h2>
+  <ul class="guide-list group" aria-labelledby="solve-title">
     <li class="guide-card">
       <img src="find-the-real-cause/find-the-real-cause-share.png" alt="Preview of the Find the real cause guide: a 5 Whys chain and a fishbone diagram of why a weekly report went out late." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="find-the-real-cause/index.html">Find the real cause</a></h2>
+        <h3><a href="find-the-real-cause/index.html">Find the real cause</a></h3>
         <p>The 5 Whys and the fishbone diagram, with one example you can follow from the problem to its root cause.</p>
         <p class="tool-name">Goes with the <a href="../tools/root-cause-finder/index.html">Root Cause Finder</a>.</p>
         <div class="cta"><a class="btn primary" href="find-the-real-cause/index.html">Open the guide</a><a class="btn" href="find-the-real-cause/find-the-real-cause-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
@@ -99,7 +122,7 @@ h1{margin:8px 0 16px}
     <li class="guide-card">
       <img src="who-to-bring-along/who-to-bring-along-share.png" alt="Preview of the Who to bring along guide: a four-box grid of say and interest with Keep satisfied, Work closely, Check in now and then, and Keep informed, and a strip asking where they stand right now." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="who-to-bring-along/index.html">Who to bring along</a></h2>
+        <h3><a href="who-to-bring-along/index.html">Who to bring along</a></h3>
         <p>Two questions about say and interest point to one of four ways to work with each person or group around your work, with an example for each and a third question about where they stand.</p>
         <p class="tool-name">Goes with the <a href="../tools/stakeholder-map/index.html">Stakeholder Map</a>.</p>
         <div class="cta"><a class="btn primary" href="who-to-bring-along/index.html">Open the guide</a><a class="btn" href="who-to-bring-along/who-to-bring-along-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
@@ -111,7 +134,7 @@ h1{margin:8px 0 16px}
     <li class="guide-card">
       <img src="../tools/emotion-wheel/emotion-wheel-share.png" alt="Preview of the Emotion Wheel guide: six core feelings (Joy, Connection, Surprise, Fear, Sadness, Anger), each with six more exact words." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="emotion-wheel/index.html">Emotion Wheel</a></h2>
+        <h3><a href="emotion-wheel/index.html">Emotion Wheel</a></h3>
         <p>Six core feelings with six more exact words under each, plus what each feeling often points to and one next move.</p>
         <p class="tool-name">Goes with the <a href="../tools/emotion-wheel/index.html">Emotion Wheel</a>.</p>
         <div class="cta"><a class="btn primary" href="emotion-wheel/index.html">Open the guide</a><a class="btn" href="../tools/emotion-wheel/emotion-wheel-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
@@ -120,13 +143,14 @@ h1{margin:8px 0 16px}
     <li class="guide-card">
       <img src="johari-window/johari-window-share.png" alt="Preview of the Johari Window guide: four boxes (Open, Blind spot, Hidden, Unknown) showing what you and others know about you, with two ways to grow the Open box." width="1080" height="1350" loading="lazy">
       <div>
-        <h2><a href="johari-window/index.html">What others see, and what you share</a></h2>
+        <h3><a href="johari-window/index.html">What others see, and what you share</a></h3>
         <p>The four boxes of the Johari Window, two ways to grow the Open box, and an example of one person’s window and the talk it started.</p>
         <p class="tool-name">Goes with the <a href="../tools/johari-window/index.html">Johari Window</a>.</p>
         <div class="cta"><a class="btn primary" href="johari-window/index.html">Open the guide</a><a class="btn" href="johari-window/johari-window-share.png" target="_blank" rel="noopener">Open the image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a></div>
       </div>
     </li>
   </ul>
+
   <p class="more">More guides are on the way.</p>
 </main>
 <footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>Visual guides to the Pivot Labs tools.</span><span><a href="../">Home</a> · <a href="../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>

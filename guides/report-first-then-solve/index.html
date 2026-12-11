@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to a weekly team meeting that gets things solved: report first and keep it short, spend most of the time solving issues, and end each one with an action, an owner and a date. From Pivot Labs."><title>Report first, then solve | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="A weekly meeting that solves things, not just reports them"><meta property="og:description" content="A one-page visual guide to a weekly team meeting that gets things solved: report first and keep it short, spend most of the time solving issues, and end each one with an action, an owner and a date. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/report-first-then-solve/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/report-first-then-solve/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/report-first-then-solve.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Report first, then solve, a free visual guide from Pivot Labs: A weekly meeting that solves things, not just reports them"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Cards used by What's not working and Three things to watch */
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.after-cards{margin-top:16px!important}
+
+/* The shape of the meeting. Four parts in order, left to right. Widths roughly follow the time each part gets,
+   so Solve is the widest. Start and Wrap up: ivory with an edge; Report: Slate Blue tint; Solve: solid Navy.
+   Every part has its name and a tag in words ("Most of the time"), so meaning never depends on color or width. */
+.shape{display:grid;grid-template-columns:1.3fr 2.1fr 4fr 1.3fr;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.part{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.part h3{font-size:24px;margin:0 0 4px}
+.part p{margin:0}
+.part .part-tag{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.part .step{margin-top:12px;font-size:17px}
+.part.report{background:var(--slate-tint);border-color:var(--slate)}
+.part.solve{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.part ul{margin:12px 0 0;padding-left:20px;font-size:17px}
+.part li+li{margin-top:6px}
+
+/* How an issue ends: one sample action with its three pieces */
+.ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.ends li{padding:16px 20px;border:1px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ends .what{display:block;font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.ends .val{display:block;margin-top:6px;font-size:18px}
+
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:899px){
+  .cards.three{grid-template-columns:1fr}
+  /* Below 900 px the four parts stack in order, one per row. */
+  .shape{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .cards.two{grid-template-columns:1fr}
+  .part{padding:16px 20px}
+  .ends{grid-template-columns:1fr}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:14px;padding-top:10px}
+  .shape{gap:8px;margin-top:10px}.part{padding:10px 12px}.part h3{font-size:18px;margin-bottom:2px}.part .part-tag{font-size:11px;letter-spacing:.8px}
+  .part .step,.part ul{margin-top:6px;font-size:13px}.part li+li{margin-top:2px}
+  .ends{gap:8px;margin-top:10px}.ends li{padding:8px 12px}.ends .what{font-size:11px}.ends .val{font-size:14px;margin-top:2px}
+  .cards{margin-top:10px;gap:8px}.cards>div{padding:8px 12px}.cards h3{font-size:15px;margin-bottom:2px}.cards p{font-size:13px}
+  h1{font-size:30px;margin:4px 0 8px}.lede{font-size:15px}.guide-section>p{font-size:14px}
+  .about{margin-top:16px;padding-top:10px}.about p{font-size:12.5px}
+  .guide-section,.about,.part,.cards>div{break-inside:avoid}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Report first, then solve</h1>
+  <p class="lede">A weekly team meeting can save the team time, or quietly cost it. One shape helps: keep the reporting short, spend most of the time solving the issues that matter, and end each one with an action, an owner and a date.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/weekly-team-meeting-builder/">Plan your meeting with the Weekly Team Meeting Builder</a><a class="btn" href="report-first-then-solve-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="shape-title">
+    <h2 id="shape-title">One shape, every week</h2>
+    <p>Four parts, in the same order each time. Most of the time goes to solving.</p>
+    <ol class="shape" role="list">
+      <li class="part"><h3>Start</h3><p class="part-tag">A few minutes</p><p class="step">One good thing each, personal or work.</p></li>
+      <li class="part report"><h3>Report</h3><p class="part-tag">Short</p><ul><li>Updates are reported, not debated.</li><li>Last week’s actions: each one is done or not done.</li><li>Anything that needs talking goes on the issues list.</li></ul></li>
+      <li class="part solve"><h3>Solve</h3><p class="part-tag">Most of the time</p><ul><li>Pick the top three issues from the list.</li><li>Agree on the real issue, talk it through, then decide.</li><li>Each decision becomes an action with an owner and a date.</li><li>Anything left waits for next week.</li></ul></li>
+      <li class="part"><h3>Wrap up</h3><p class="part-tag">A few minutes</p><p class="step">Recap the actions and say who needs to hear what.</p></li>
+    </ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ends-title">
+    <h2 id="ends-title">How an issue ends</h2>
+    <p>An issue isn’t solved when everyone agrees it matters. It’s solved when it has all three of these.</p>
+    <ul class="ends" role="list" aria-label="Example: new hires keep missing system access on their first day">
+      <li><span class="what">Action</span><span class="val">Send IT the start dates two weeks ahead</span></li>
+      <li><span class="what">Owner</span><span class="val">Priya</span></li>
+      <li><span class="what">By when</span><span class="val">Before the next hire starts</span></li>
+    </ul>
+    <p class="after-cards">Example: new hires keep missing system access on their first day. Next week, the action comes back in Report as done or not done.</p>
+  </section>
+
+  <section class="guide-section" aria-labelledby="fix-title">
+    <h2 id="fix-title">What’s not working, and a rule that helps</h2>
+    <p>Pick the one that sounds most like your meeting. Each comes with a ground rule the whole team can hold.</p>
+    <div class="cards two">
+      <div><h3>There’s no set agenda, so every week starts from scratch.</h3><p>Same agenda every week, shared ahead of time.</p></div>
+      <div><h3>Updates take most of the time.</h3><p>Updates are reported, not debated. Anything that needs talking goes on the issues list.</p></div>
+      <div><h3>Issues get talked about, but not solved.</h3><p>Every issue we solve ends with an action, an owner and a date.</p></div>
+      <div><h3>It starts late or runs over.</h3><p>Start and end on time.</p></div>
+    </div>
+    <p class="after-cards">Two more rules help any weekly meeting: the same day and time every week, and if someone’s out, the meeting still happens.</p>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three">
+      <div><h3>Fix the meeting, not the people</h3><p>When a meeting drifts, look at the format first: the agenda, the length, the rules. Changing those is easier and fairer than blaming anyone.</p></div>
+      <div><h3>Give it a few weeks</h3><p>A new format needs a few weeks before you can tell if it helps. Pick a date about four weeks out, ask what’s working and what isn’t, and adjust.</p></div>
+      <div><h3>No right length, no right score</h3><p>The length and the split are yours to set. If you ask for a quick 1 to 5 at the end, look at the pattern over weeks, not one number.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Weekly Team Meeting Builder asks what’s not working, how long your meeting runs and who runs it. It suggests minutes for each part and ground rules that fit, and you leave with a one-page plan, a script for the first meeting, and a date to look again.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/weekly-team-meeting-builder/">Plan your meeting with the Weekly Team Meeting Builder</a><a class="btn" href="report-first-then-solve-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Weekly Team Meeting Builder: report first, then spend most of the meeting solving issues. That weekly rhythm follows the weekly leadership team meeting that Gino Wickman describes in <cite>Traction</cite> and teaches through EOS Worldwide. EOS, Entrepreneurial Operating System and Level 10 Meeting are marks of EOS Worldwide, and this guide isn’t connected to or endorsed by them. Habits like the same time each week, starting on time, and ending each issue with an action, an owner and a date are common practice. The parts, the drawing, the example and the wording are Pivot Labs’ own.</p>
+    <p class="small sources"><strong>Source:</strong> Wickman, G. (2012). <cite>Traction: Get a grip on your business</cite> (Expanded ed.). BenBella Books.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Weekly Team Meeting Builder.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

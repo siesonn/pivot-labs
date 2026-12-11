@@ -76,6 +76,7 @@ window.PivotStarters = (() => {
     },
     meeting: {
       title: "Weekly Team Meeting Builder", href: "tools/weekly-team-meeting-builder/index.html",
+      guide: { title: 'Report first, then solve', href: 'guides/report-first-then-solve/index.html' },
       summary: "Set the length, the agenda and the ground rules for a weekly team meeting. You leave with a one-page plan."
     },
     onboarding: {
