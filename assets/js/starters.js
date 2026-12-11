@@ -56,6 +56,7 @@ window.PivotStarters = (() => {
     },
     ninetyDay: {
       title: '90-Day Leader Plan', href: 'tools/90-day-leader-plan/index.html',
+      guide: { title: 'Listen, make sense, then act', href: 'guides/listen-make-sense-then-act/index.html' },
       summary: 'Plan your next 90 days in three parts: listen and learn, make sense of it together, then act and check in. Print a plan with dated check-ins.'
     },
     managingLeading: {
