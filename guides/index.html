@@ -51,6 +51,13 @@ h1{margin:8px 0 16px}
   .guide-card .cta{grid-column:1 / -1}
   .jump{padding:14px 16px 16px}
 }
+/* Break up the ivory (Dec 11, 2026, owner's call, UX option R): soft slate tint behind the cards, ivory cards and jump box with a faint shadow, and a navy bar on the left of each topic heading. Screen only; print stays on white paper. Navy on the tint is 9.92:1. */
+@media screen{
+  body{background:#ECEEEB}
+  .guide-card,.jump{box-shadow:0 1px 2px rgba(36,57,92,.08)}
+  .group-head{border-top:0;padding:2px 0 2px 14px;border-left:6px solid var(--navy)}
+  .group-head.first{padding-top:2px}
+}
 @media print{.jump,.back-top{display:none}}
 </style></head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
