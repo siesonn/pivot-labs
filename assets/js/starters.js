@@ -97,6 +97,7 @@ window.PivotStarters = (() => {
     },
     teamCulture: {
       title: 'Team Culture Check', href: 'tools/team-culture-check/index.html',
+      guide: { title: 'Open and clear', href: 'guides/open-and-clear/index.html' },
       summary: 'Answer 12 short statements about the last four weeks. See whether people feel safe to speak up and know what good work looks like, then get questions to ask your team.'
     },
     receivingFeedback: {

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to how your team is really doing: two lines to look at, safe to speak up and clear on what good work looks like, four places a team can sit, five areas with one thing to try, and questions to ask your team. From Pivot Labs."><title>Open and clear | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="How is your team really doing? Look at two lines"><meta property="og:description" content="A one-page visual guide to how your team is really doing: two lines to look at, safe to speak up and clear on what good work looks like, four places a team can sit, five areas with one thing to try, and questions to ask your team. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/open-and-clear/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/open-and-clear/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/open-and-clear.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Open and clear, a free visual guide from Pivot Labs: How is your team really doing? Look at two lines"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.box ul.list{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box ul.list li+li{margin-top:4px}
+
+/* Two lines: teal tint for Safe to speak up, amber tint for Clear on what good work looks like. Same size, neither comes first in value. */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.box.safe{background:var(--teal-tint);border-color:var(--teal)}
+.box.clear{background:var(--amber-tint);border-color:var(--amber)}
+
+/* The 2 by 2, drawn like the tool's "Where your team sits": safe to speak up up the side, clear along the bottom.
+   No corner is shaded: this is the map, not a result. Each corner is named in words. */
+.map{margin:24px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px}
+.map-axis{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:15px;font-weight:700;color:var(--navy)}
+.map-x{grid-column:2;text-align:center;font-size:15px;font-weight:700;color:var(--navy)}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none;border:1px solid var(--navy);border-radius:var(--radius);overflow:hidden;background:var(--ivory)}
+.map-grid li{padding:18px 20px}
+.map-grid li:nth-child(-n+2){border-bottom:1px solid var(--card-line)}
+.map-grid li:nth-child(odd){border-right:1px solid var(--card-line)}
+.map-grid h3{font-size:22px;margin:0 0 2px}
+.map-grid .kind{margin:0;font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.map-grid p{margin:8px 0 0;font-size:17px}
+
+/* Five areas: the box edge and tag say which line it belongs to, in words. */
+.areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.areas .box{padding:16px 18px}
+.areas .box h3{font-size:20px}
+
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.qs li{padding:14px 18px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.qs li strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:1099px){
+  .areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:899px){
+  .two,.areas,.qs,.cards.three-c{grid-template-columns:1fr}
+}
+@media screen and (max-width:640px){
+  /* On phones the corners stack, each still named in words with its place on both lines. */
+  .map{grid-template-columns:1fr}
+  .map-axis,.map-x{display:none}
+  .map-grid{grid-template-columns:1fr}
+  .map-grid li{border-right:0!important;border-bottom:1px solid var(--card-line)}
+  .map-grid li:last-child{border-bottom:0}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .two,.areas,.qs{gap:8px;margin-top:8px}
+  .box{padding:8px 10px}.box h3,.areas .box h3{font-size:15px;margin-bottom:2px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:12px;margin-top:4px}
+  .box .end{margin-top:5px;padding-top:4px;font-size:11.5px}.box .end strong{font-size:9.5px;letter-spacing:.6px}
+  .box ul.list{margin-top:4px;padding-left:14px;font-size:12px}
+  .map{margin-top:8px;gap:4px 8px}.map-axis,.map-x{font-size:11px}
+  .map-grid li{padding:8px 10px}.map-grid h3{font-size:15px}.map-grid .kind{font-size:10px;letter-spacing:.6px}.map-grid p{font-size:12px;margin-top:3px}
+  .qs li{padding:6px 10px;font-size:12px}.qs li strong{font-size:9.5px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .two,.areas,.qs,.box,.map,.cards>div,.about,.tip{break-inside:avoid}
+  .box ul.list{display:block;margin:4px 0 0;padding:0;list-style:none}.box ul.list li{display:inline}.box ul.list li+li::before{content:" · "}
+  .areas .box{padding:6px 8px}
+  section[aria-labelledby="ask-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Open and clear</h1>
+  <p class="lede">You can usually tell when something’s off on a team, even when you can’t name it. Two lines help you put words to it: whether people feel safe to speak up, and whether they’re clear on what good work looks like. Teams do their best with both. Here’s how to read them, and what to try.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/team-culture-check/">Take the Team Culture Check</a><a class="btn" href="open-and-clear-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="lines-title">
+    <h2 id="lines-title">Two lines to look at</h2>
+    <p>Both matter, and one doesn’t replace the other. Each line has its own areas.</p>
+    <ul class="two" role="list">
+      <li class="box safe"><h3>Safe to speak up</h3><p class="kind">People can raise a concern, ask, or admit a mistake</p>
+        <ul class="list"><li>Speaking up</li><li>Trust in you</li><li>Looking out for each other</li></ul></li>
+      <li class="box clear"><h3>Clear on what good work looks like</h3><p class="kind">People know the bar, and they’re expected to reach it</p>
+        <ul class="list"><li>Knowing the goal</li><li>Following through</li></ul></li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="map-title">
+    <h2 id="map-title">Four places a team can sit</h2>
+    <p>Put the two lines together and you get four corners. Each says what teams there often see, not what your team is.</p>
+    <div class="map">
+      <span class="map-axis" aria-hidden="true">Safe to speak up ↑</span>
+      <ul class="map-grid" role="list">
+        <li><h3>Open, not yet clear</h3><p class="kind">Safe to speak up, less clear</p><p>People seem comfortable speaking up, but the bar for the work isn’t clear yet. Teams like this often get along well and still miss deadlines or redo work.</p></li>
+        <li><h3>Open and clear</h3><p class="kind">Safe to speak up, and clear</p><p>People speak up, and they know what good work looks like. The work now is keeping it that way, especially when things get busy or the team changes.</p></li>
+        <li><h3>Not yet open or clear</h3><p class="kind">Less safe, less clear</p><p>Speaking up and clarity both have room to grow. That’s a common place to start, especially after a change. Pick one small thing, not everything at once.</p></li>
+        <li><h3>Clear, not yet open</h3><p class="kind">Clear, less safe to speak up</p><p>People know what’s expected, but they may not feel safe saying when something’s wrong. Teams like this can look on track until a problem shows up late.</p></li>
+      </ul>
+      <span class="map-x" aria-hidden="true">Clear on what good work looks like →</span>
+    </div>
+    <div class="tip"><p>Not sure how an area is going? That’s worth noticing on its own. It often means you don’t have a clear view of that part of the team yet.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="areas-title">
+    <h2 id="areas-title">Five areas, one thing to try</h2>
+    <p>Start with the area where the most room to grow is, on the weaker line. Try one small thing this week.</p>
+    <ul class="areas" role="list">
+      <li class="box safe"><h3>Speaking up</h3><p class="kind">Safe to speak up</p><p class="line">People raise a concern or disagree out loud, including with you.</p><p class="end"><strong>Try this</strong>In your next meeting, ask “What are we missing?” and wait. When someone answers, thank them before you respond.</p></li>
+      <li class="box safe"><h3>Trust in you</h3><p class="kind">Safe to speak up</p><p class="line">People bring you problems and bad news early, not at the last minute.</p><p class="end"><strong>Try this</strong>Share one decision you made this week and why. Then ask what they’d have wanted to know sooner.</p></li>
+      <li class="box safe"><h3>Looking out for each other</h3><p class="kind">Safe to speak up</p><p class="line">Newer or quieter people get a real chance to speak, and others build on what they say.</p><p class="end"><strong>Try this</strong>In your next meeting, hear from everyone once before the discussion opens up.</p></li>
+      <li class="box clear"><h3>Knowing the goal</h3><p class="kind">Clear on good work</p><p class="line">People know the team’s top priorities right now, and their answers would match.</p><p class="end"><strong>Try this</strong>Ask each person to write down the team’s top three priorities, then compare. Where the lists differ is where to start.</p></li>
+      <li class="box clear"><h3>Following through</h3><p class="kind">Clear on good work</p><p class="line">When people commit to something, it gets done when they said, or they speak up early if it won’t.</p><p class="end"><strong>Try this</strong>End your next meeting by reading back who’s doing what, and by when.</p></li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ask-title">
+    <h2 id="ask-title">It’s your view, so ask your team</h2>
+    <p>Ask in a team meeting or one-on-one. Then listen more than you talk, and thank people for what they tell you, even when it’s hard to hear.</p>
+    <ul class="qs" role="list">
+      <li><strong>Speaking up</strong>What’s something you thought about raising but didn’t?</li>
+      <li><strong>Trust in you</strong>Is there anything you’d like to hear from me sooner?</li>
+      <li><strong>Looking out for each other</strong>Is anything making it hard to get a word in?</li>
+      <li><strong>Knowing the goal</strong>What do you think matters most for us right now?</li>
+      <li><strong>Following through</strong>Is there a problem we keep working around?</li>
+      <li><strong>Then</strong>Look again in about four weeks, and see what’s moved.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>About the team, not a person</h3><p>Think about what happens on the team, not about anyone by name. It doesn’t rate anyone.</p></div>
+      <div><h3>A snapshot, not a grade</h3><p>It’s a picture of the last four weeks, from your point of view. It isn’t a full culture assessment or a team survey.</p></div>
+      <div><h3>Your team may see it differently</h3><p>That’s worth finding out. Their answers to the questions above are the real read.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Team Culture Check asks 12 short statements about the last four weeks, then shows where your team sits, where to start, one thing to try, and questions to ask your team. You can print the snapshot. About 10 minutes. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/team-culture-check/">Take the Team Culture Check</a><a class="btn" href="open-and-clear-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Team Culture Check. The two lines come from Amy C. Edmondson’s research on psychological safety: the shared belief that it’s safe to speak up, ask questions and admit mistakes on a team. Her work shows that teams do their best when people feel safe to speak up and also know what good work looks like and are expected to reach it. The 2 by 2 is adapted from <cite>The Fearless Organization</cite> (2018). “Trust in you” draws on Frances Frei and Anne Morriss’s idea that people trust a leader when they see the real you, believe your reasoning, and feel you care. The idea that people do their best when they know the goal and their part in it draws on Edwin Locke and Gary Latham’s research on goal setting.</p>
+    <p>The corner names, areas, drawing and wording are Pivot Labs’ own. None of these authors is connected to Pivot Labs, and none has reviewed or endorsed this guide.</p>
+    <p class="small sources"><strong>Sources:</strong> Edmondson, A. (1999). Psychological safety and learning behavior in work teams. <cite>Administrative Science Quarterly, 44</cite>(2), 350–383. · Edmondson, A. C. (2018). <cite>The fearless organization.</cite> Wiley. · Frei, F. X., &amp; Morriss, A. (2020, May–June). Begin with trust. <cite>Harvard Business Review.</cite> · Locke, E. A., &amp; Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation. <cite>American Psychologist, 57</cite>(9), 705–717.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Team Culture Check.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
