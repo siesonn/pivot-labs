@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to what ready looks like in a role: four stages from first weeks to mastery, five things to write for each stage, and how to use the matrix in real conversations. From Pivot Labs."><title>What ready looks like | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="What does ready look like in this role? Map it in four stages"><meta property="og:description" content="A one-page visual guide to what ready looks like in a role: four stages from first weeks to mastery, five things to write for each stage, and how to use the matrix in real conversations. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/what-ready-looks-like/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/what-ready-looks-like/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/what-ready-looks-like.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="What ready looks like, a free visual guide from Pivot Labs: Important work keep slipping? See where your week went"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.box ul.list{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box ul.list li+li{margin-top:4px}
+
+/* Four stages in order. The fill deepens as someone grows (ivory, teal tint, mocha tint, navy); each stage is named in words. */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none;align-items:end}
+.stages .box{border-color:var(--navy)}
+.stages .box h3{font-size:22px}
+.stages li:nth-child(1){min-height:250px}.stages li:nth-child(2){min-height:280px}.stages li:nth-child(3){min-height:310px}.stages li:nth-child(4){min-height:340px}
+.s2{background:var(--teal-tint)!important}.s3{background:var(--mocha-tint)!important}
+.s4{background:var(--navy)!important;color:#fff}.s4 h3,.s4 .kind,.s4 .end strong{color:#fff}.s4 .end{border-top-color:rgba(255,255,255,.45)!important}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.when{display:inline-block;margin-top:12px;font-size:15px;font-style:italic}
+/* The example, one stage filled in: five rows. */
+.ex{margin:24px 0 0;border:1px solid var(--navy);border-radius:var(--radius);background:#fff;overflow:hidden}
+.ex-head{margin:0;padding:12px 20px;background:var(--navy);color:#fff;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ex dl{margin:0;display:grid;grid-template-columns:260px minmax(0,1fr)}
+.ex dt,.ex dd{margin:0;padding:12px 20px;border-top:1px solid var(--card-line);font-size:17px}
+.ex dt{font-weight:700;color:var(--navy);background:var(--ivory)}
+.ex dl>dt:first-child,.ex dl>dt:first-child+dd{border-top:0}
+.ex-cap{margin:0;padding:10px 20px;border-top:1px solid var(--card-line);font-size:14px}
+.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.use li{padding:14px 18px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:1099px){
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stages li{min-height:0!important}
+}
+@media screen and (max-width:899px){
+  .stages,.use,.cards.three-c{grid-template-columns:1fr}
+  .ex dl{grid-template-columns:1fr}
+  .ex dd{border-top:0;padding-top:0}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .stages,.use{gap:8px;margin-top:8px}
+  .stages li{min-height:0!important}
+  .box{padding:8px 10px}.box h3,.stages .box h3{font-size:15px;margin-bottom:2px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:12px;margin-top:4px}
+  .box .end{margin-top:5px;padding-top:4px;font-size:11.5px}.box .end strong{font-size:9.5px}
+  .when{font-size:11px;margin-top:4px}
+  .ex{margin-top:8px}.ex-head{padding:5px 12px;font-size:12px}.ex dl{grid-template-columns:1.6in minmax(0,1fr)}.ex dt,.ex dd{padding:5px 12px;font-size:12px}.ex-cap{padding:4px 12px;font-size:11px}
+  .use li{padding:6px 10px;font-size:12px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .stages,.box,.ex,.use,.cards>div,.tip,.about{break-inside:avoid}
+  section[aria-labelledby="use-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>What ready looks like</h1>
+  <p class="lede">Everyone grows into a role in stages, from their first weeks to doing the work at a high level. When you write down what each stage looks like, in behavior you can see, coaching conversations get clearer for you and for them. Here’s the shape of it.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/readiness-matrix-builder/">Build a readiness matrix</a><a class="btn" href="what-ready-looks-like-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="stages-title">
+    <h2 id="stages-title">Four stages</h2>
+    <p>The same four stages work for an individual contributor role or a leader role. Only what each stage means changes.</p>
+    <ol class="stages" role="list">
+      <li class="box s1"><h3>Contribution</h3><p class="kind">Stage 1</p><p class="end"><strong>Individual contributor</strong>Doing parts of the job with support</p><p class="end"><strong>Leader</strong>Early leadership application</p><span class="when">For example, the first 3 months</span></li>
+      <li class="box s2"><h3>Independence</h3><p class="kind">Stage 2</p><p class="end"><strong>Individual contributor</strong>Handling the core job on their own</p><p class="end"><strong>Leader</strong>Independent leadership</p><span class="when">For example, months 4 to 6</span></li>
+      <li class="box s3"><h3>Proficiency</h3><p class="kind">Stage 3</p><p class="end"><strong>Individual contributor</strong>Doing the job well and consistently, even the hard cases</p><p class="end"><strong>Leader</strong>Stable, effective leadership</p><span class="when">For example, months 7 to 12</span></li>
+      <li class="box s4"><h3>Mastery</h3><p class="kind">Stage 4</p><p class="end"><strong>Individual contributor</strong>Shaping how the work gets done and helping others grow</p><p class="end"><strong>Leader</strong>Advanced leadership impact</p><span class="when">For example, after a year</span></li>
+    </ol>
+    <div class="tip"><p>Timeframes are a guide, not a deadline. People may move faster, pause, or come back to a stage.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ex-title">
+    <h2 id="ex-title">Five things to write for each stage</h2>
+    <p>Describe behavior you can see, never personality. Here is stage 1 for one role.</p>
+    <div class="ex">
+      <p class="ex-head">Event Coordinator · Stage 1: Contribution</p>
+      <dl>
+        <dt>What it means</dt><dd>Plans small events with a checklist and a teammate’s review.</dd>
+        <dt>What you’d see</dt><dd>Books rooms and vendors from the approved list. Sends invites using the template. Asks before changing a budget line.</dd>
+        <dt>How you’d know</dt><dd>The teammate’s review of the checklist. Feedback from the event host.</dd>
+        <dt>What you’d expect by month 3</dt><dd>Runs two small events with a teammate’s review.</dd>
+        <dt>Signs they’re meeting it</dt><dd>Few fixes on review. Asks questions before the event, not after. Hosts would book again.</dd>
+      </dl>
+      <p class="ex-cap">Example only.</p>
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="use-title">
+    <h2 id="use-title">Using it</h2>
+    <p>A matrix is most useful once it’s out of your head and in a real conversation.</p>
+    <ul class="use" role="list">
+      <li>Share it. Go through it with the person, ask where they think they are, and compare what you each see.</li>
+      <li>Point to what you’ve seen and when, not general impressions.</li>
+      <li>Progress comes from what someone shows, not how long they’ve been in the role. People may move ahead, pause, or come back to a stage.</li>
+      <li>It guides coaching and development conversations. It isn’t an evaluation on its own, and it doesn’t set timelines or decide promotions.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>Behavior, not personality</h3><p>Write what someone does, like “asks before changing a budget line,” never what they’re like. Anyone could show it.</p></div>
+      <div><h3>It scores no one</h3><p>The matrix describes the role. It doesn’t rate the person in it, and the same answers always give the same matrix.</p></div>
+      <div><h3>One role at a time</h3><p>Map one role, then test it in a few real conversations. Adjust what doesn’t hold up before you map the next.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Readiness Matrix Builder walks you through the role and each of the four stages, with an example on the first. You leave with a matrix you can print and go over with the person. About an hour. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/readiness-matrix-builder/">Build a readiness matrix</a><a class="btn" href="what-ready-looks-like-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Readiness Matrix Builder. It comes from Pivot Labs’ own readiness framework, which describes how someone grows in a role, from their first weeks to doing the work at a high level, based on behavior you can see.</p>
+    <p>It draws on the idea of Return on Expectations from Jim and Wendy Kirkpatrick: judge development by whether it delivers what stakeholders expected, not only by a dollar figure. This guide isn’t connected to or endorsed by Kirkpatrick Partners.</p>
+    <p class="small sources"><strong>Source:</strong> Kirkpatrick, J. D., &amp; Kirkpatrick, W. K. (2010, August). ROE’s rising star. <cite>T+D, 64</cite>(8), 34–38.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Readiness Matrix Builder.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

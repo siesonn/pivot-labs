@@ -90,6 +90,7 @@ window.PivotStarters = (() => {
     },
     readiness: {
       title: 'Readiness Matrix Builder', href: 'tools/readiness-matrix-builder/index.html',
+      guide: { title: 'What ready looks like', href: 'guides/what-ready-looks-like/index.html' },
       summary: 'Map what ready looks like in one role. Describe four stages, what you’d see at each one and how you’d know, then print a matrix to use in development conversations.'
     },
     reengage: {

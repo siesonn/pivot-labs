@@ -44,6 +44,7 @@
   "ready-before-day-one": ["Ready before day one", "Someone new joining your team? Plan their first three months"],
   "open-and-clear": ["Open and clear", "How is your team really doing? Look at two lines"],
   "where-your-week-went": ["Where your week went", "Important work keeps slipping? See where your week went"],
-  "one-method-one-week": ["One method, one week", "Time slipping away? Pick one method to try for a week"]
+  "one-method-one-week": ["One method, one week", "Time slipping away? Pick one method to try for a week"],
+  "what-ready-looks-like": ["What ready looks like", "What does ready look like in this role? Map it in four stages"]
  }
 }
