@@ -90,6 +90,7 @@ window.PivotStarters = (() => {
     },
     reengage: {
       title: 'Re-engagement Planner', href: 'tools/re-engagement-planner/index.html',
+      guide: { title: 'Notice, ask, check back', href: 'guides/notice-ask-check-back/index.html' },
       summary: 'Plan a conversation with someone who seems to have pulled back, then check back over the next few weeks. You leave with a plan and a check-in page.'
     },
     teamCulture: {

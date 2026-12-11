@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to reconnecting with someone who seems to have pulled back: notice what’s changed in the work, ask and listen, offer a small change if they want one, and check back over a few weeks. From Pivot Labs."><title>Notice, ask, check back | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Someone pulled back? Reconnect over a few weeks"><meta property="og:description" content="A one-page visual guide to reconnecting with someone who seems to have pulled back: notice what’s changed in the work, ask and listen, offer a small change if they want one, and check back over a few weeks. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/notice-ask-check-back/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/notice-ask-check-back/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/notice-ask-check-back.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Notice, ask, check back, a free visual guide from Pivot Labs: Someone pulled back? Reconnect over a few weeks"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Cards used by Other things that play a part and Three things to watch */
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.after-cards{margin-top:16px!important}
+
+/* Four steps over a few weeks, in order, left to right. Notice: ivory with an edge; Ask: solid Navy (the heart of it);
+   Offer: Dusty Teal tint; Check back: Amber tint. Every step has its name and a "when" tag in words, so meaning never depends on color. */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none;counter-reset:step}
+.part{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.part h3{font-size:24px;margin:0 0 4px}
+.part h3::before{counter-increment:step;content:counter(step) ". "}
+.part p{margin:0}
+.part .part-tag{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.part .step{margin-top:12px;font-size:17px}
+.part .example{margin-top:12px;padding-top:12px;border-top:1px solid currentColor;font-size:15px}
+.part.ask{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.part.offer{background:var(--teal-tint);border-color:var(--teal)}
+.part.back{background:var(--amber-tint);border-color:var(--amber)}
+
+/* Three needs. Each has a plain name, what it sounds like, and a question to have ready. */
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.need{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.need h3{font-size:22px;margin:0 0 6px}
+.need p{margin:0}
+.need .ask-line{margin-top:12px;padding-top:12px;border-top:1px solid currentColor;font-size:16px}
+.need.say{background:var(--teal-tint);border-color:var(--teal)}
+.need.stretch{background:var(--slate-tint);border-color:var(--slate)}
+.need.connected{background:var(--mocha-tint);border-color:var(--mocha)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{padding:8px 14px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:16px}
+.qlist{margin:16px 0 0;padding-left:22px;font-size:17px}
+.qlist li+li{margin-top:6px}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:899px){
+  .cards.three,.needs{grid-template-columns:1fr}
+  /* Below 900 px the four steps stack in order, one per row. */
+  .steps{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .part,.need{padding:16px 20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:12px;padding-top:8px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:14px}.guide-section>p{font-size:13.5px}
+  .steps,.needs{gap:8px;margin-top:10px}.part,.need{padding:10px 12px}.part h3{font-size:18px;margin-bottom:2px}.need h3{font-size:16px;margin-bottom:2px}
+  .part .part-tag{font-size:11px;letter-spacing:.8px}.part .step,.need p{font-size:13px}.part .step{margin-top:6px}
+  .part .example,.need .ask-line{margin-top:6px;padding-top:6px;font-size:12px}
+  .chips{margin-top:8px;gap:6px}.chips li{padding:4px 10px;font-size:12.5px}
+  .qlist{margin-top:8px;font-size:13px}.qlist li+li{margin-top:2px}
+  .tip{margin-top:8px;padding:6px 12px}.tip p{font-size:13px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:8px 12px}.cards h3{font-size:15px;margin-bottom:2px}.cards p{font-size:13px}
+  .after-cards{margin-top:8px!important}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:12px}.about h2{font-size:18px}
+  .site-footer>div{padding:8px 0;font-size:12px}
+  .guide-section h2{break-after:avoid}
+  .steps,.needs,.part,.need,.cards>div,.about,.tip,.qlist{break-inside:avoid}
+  /* Two Letter pages: the questions start page 2 so the heading stays with its list. */
+  section[aria-labelledby="questions-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Notice, ask, check back</h1>
+  <p class="lede">Someone who used to jump in has gone quiet. Maybe the work still gets done, but something’s different. One conversation is a start, not a fix. Over a few weeks: notice what’s changed in the work, ask and listen, offer a small change if they want one, and check back so they know you meant it.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/re-engagement-planner/">Plan it with the Re-engagement Planner</a><a class="btn" href="notice-ask-check-back-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="steps-title">
+    <h2 id="steps-title">Four steps over a few weeks</h2>
+    <p>The first conversation is the heart of it. The steps around it make it more than a one-off.</p>
+    <ol class="steps" role="list">
+      <li class="part"><h3>Notice</h3><p class="part-tag">Before you talk</p><p class="step">Write down what you’ve actually seen in their work, not what you think it means.</p><p class="example"><strong>Example:</strong> “Hasn’t offered an idea in our last three team meetings,” not “doesn’t care anymore.”</p></li>
+      <li class="part ask"><h3>Ask</h3><p class="part-tag">The first conversation</p><p class="step">Keep what you’ve noticed short and kind, then listen. The goal is to understand, not to fix anything yet.</p><p class="example"><strong>Example:</strong> “Things seem a little different lately, and I’d rather ask than guess. How’s work feeling for you right now?”</p></li>
+      <li class="part offer"><h3>Offer</h3><p class="part-tag">If they’re open to it</p><p class="step">Ask what they’d want first. Only offer what you can actually do.</p><p class="example"><strong>Example:</strong> more say in how they do one piece of their work.</p></li>
+      <li class="part back"><h3>Check back</h3><p class="part-tag">About 1, 3 and 6 weeks later</p><p class="step">Keep it short. Start each check-in by asking how things are going, not with what you’ve seen.</p><p class="example"><strong>Example:</strong> ten minutes in a one-on-one counts.</p></li>
+    </ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="needs-title">
+    <h2 id="needs-title">What might be behind it</h2>
+    <p>You can go in with a guess, or without one. A guess only shapes what you have ready. The conversation is how you find out. Research on motivation points to three needs that often sit underneath.</p>
+    <ul class="needs" role="list">
+      <li class="need say"><h3>Having a say</h3><p>In how they do their work.</p><p class="ask-line"><strong>Have ready:</strong> “Where would you like more say in how you do your work?”</p></li>
+      <li class="need stretch"><h3>Feeling capable and stretched</h3><p>The work doesn’t stretch them, or they’re less sure of themselves in part of it.</p><p class="ask-line"><strong>Have ready:</strong> “What kind of work would feel like a good stretch for you?”</p></li>
+      <li class="need connected"><h3>Feeling connected</h3><p>To the people they work with.</p><p class="ask-line"><strong>Have ready:</strong> “Who do you like working with, or wish you worked with more?”</p></li>
+    </ul>
+    <p class="after-cards">Other things often play a part too:</p>
+    <ul class="chips" role="list">
+      <li>Their workload or pace has changed</li>
+      <li>Priorities aren’t clear</li>
+      <li>Something changed around them</li>
+      <li>How we work together, or how I lead</li>
+      <li>Something outside work. You may never know, and that’s OK.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="questions-title">
+    <h2 id="questions-title">Questions that open things up</h2>
+    <p>The same opening questions work whatever you guessed. Ask, then let the pauses sit. Most people need a minute before they say what’s really going on.</p>
+    <ul class="qlist">
+      <li>What’s the last month been like for you?</li>
+      <li>What’s been the best part of your work lately?</li>
+      <li>What do you most want to keep about your job?</li>
+      <li>If you could change one thing about your work, what would it be?</li>
+      <li>Is anything getting in the way that I could help with?</li>
+    </ul>
+    <div class="tip"><p>Skip questions that sound like a verdict, like “Why aren’t you as involved anymore?” Ask what’s been happening instead.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="notice-title">
+    <h2 id="notice-title">What you might notice</h2>
+    <p>Things like these often come back before anyone says much. If you see one, a quick thank-you goes a long way.</p>
+    <ul class="chips" role="list">
+      <li>Sharing ideas in meetings again</li>
+      <li>Offering to take something on</li>
+      <li>Asking about what’s next for them</li>
+      <li>Spending time with teammates again</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three">
+      <div><h3>Describe the work, not the person</h3><p>Skip labels like “checked out.” Say what you’ve seen, like shorter replies in team chat, and stay curious about why.</p></div>
+      <div><h3>Not a performance conversation</h3><p>If the work has slipped below what’s expected and needs to change, that’s a different conversation. The <a href="../../tools/feedback-conversation-planner/">Feedback Conversation Planner</a> can help you plan it.</p></div>
+      <div><h3>If something personal comes up</h3><p>Listen, and point them to support such as an employee assistance program or HR. You don’t need to solve it.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Re-engagement Planner walks you through five short steps: what’s changed, what might be behind it, the first conversation, what you could offer, and when to check back. You leave with a plan just for you and a check-in page to print.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/re-engagement-planner/">Plan it with the Re-engagement Planner</a><a class="btn" href="notice-ask-check-back-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Re-engagement Planner. The three needs come from Richard M. Ryan and Edward L. Deci’s Self-Determination Theory, in our own plain words: having a say in how you work, feeling capable and stretched, and feeling connected to the people around you. Asking what keeps someone, before they’ve decided to go, draws on Beverly Kaye and Sharon Jordan-Evans’s stay interviews. Open questions, specific recognition and checking in over time are common practice. The steps, drawing, examples and wording are Pivot Labs’ own.</p>
+    <p class="small sources"><strong>Sources:</strong> Deci, E. L., &amp; Ryan, R. M. (1985). <cite>Intrinsic motivation and self-determination in human behavior.</cite> Plenum. · Kaye, B., &amp; Jordan-Evans, S. (2015). <cite>Hello stay interviews, goodbye talent loss.</cite> Berrett-Koehler. · Ryan, R. M., &amp; Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. <cite>American Psychologist, 55</cite>(1), 68–78.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Re-engagement Planner.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
