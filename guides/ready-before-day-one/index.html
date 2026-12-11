@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to planning for someone new on your team: the three things they need, their first three months one step at a time, who decides what for now, and the questions to ask at every check-in. From Pivot Labs."><title>Ready before day one | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Someone new joining your team? Plan their first three months"><meta property="og:description" content="A one-page visual guide to planning for someone new on your team: the three things they need, their first three months one step at a time, who decides what for now, and the questions to ask at every check-in. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/ready-before-day-one/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/ready-before-day-one/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/ready-before-day-one.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ready before day one, a free visual guide from Pivot Labs: Someone new joining your team? Plan their first three months"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.box ul.list{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box ul.list li+li{margin-top:4px}
+
+/* What they need: three boxes the same size. Teal, mocha and amber tints only tell them apart. */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.box.people{background:var(--teal-tint);border-color:var(--teal)}
+.box.work{background:var(--mocha-tint);border-color:var(--mocha)}
+.box.how{background:var(--amber-tint);border-color:var(--amber)}
+
+/* Three months: five stops in order. The fill deepens as the work becomes theirs (ivory, ivory, teal tint, mocha tint, navy). */
+.months{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none;counter-reset:stop}
+.months .box{position:relative;padding:16px 18px;border-color:var(--navy)}
+.months .box h3{font-size:20px}
+.box.d30{background:var(--teal-tint)}
+.box.d60{background:var(--mocha-tint)}
+.box.d90{background:var(--navy);color:#fff}
+.box.d90 h3,.box.d90 .kind{color:#fff}
+.box.d90 .end{border-top-color:rgba(255,255,255,.45)}
+.checkin{display:inline-block;margin-top:12px;padding:2px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box.d90 .checkin{background:#fff;color:var(--navy)}
+
+/* Who decides what: the Delegation Planner's colors. Navy They decide, teal tint They decide then tell you, amber tint Check with you first. */
+.box.decide{background:var(--navy);color:#fff;border-color:var(--navy)}
+.box.decide h3,.box.decide .kind{color:#fff}
+.box.tell{background:var(--teal-tint);border-color:var(--teal)}
+.box.check{background:var(--amber-tint);border-color:var(--amber)}
+
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;padding:14px 18px 14px 52px;position:relative;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.qs li::before{content:counter(q);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;line-height:26px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:1099px){
+  .months{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .qs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:899px){
+  /* Below 900 px the boxes stack in order, one per row. */
+  .three,.months,.qs,.cards.three-c{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .three,.months,.qs{gap:8px;margin-top:8px}
+  .box{padding:8px 10px}.box h3,.months .box h3{font-size:15px;margin-bottom:2px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:12px;margin-top:4px}
+  .box .end{margin-top:5px;padding-top:4px;font-size:11.5px}.box .end strong{font-size:9.5px;letter-spacing:.6px}
+  .box ul.list{margin-top:4px;padding-left:14px;font-size:12px}.box ul.list li+li{margin-top:1px}
+  .months .box{padding:6px 8px}.checkin{margin-top:5px;padding:0 7px;font-size:10px}
+  .qs li{padding:6px 10px 6px 34px;font-size:12px}.qs li::before{left:9px;top:6px;width:18px;height:18px;line-height:18px;font-size:11px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .three,.months,.qs,.box,.cards>div,.about,.tip{break-inside:avoid}
+  /* Two Letter pages: "Who decides what, for now" starts page 2. */
+  section[aria-labelledby="decide-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Ready before day one</h1>
+  <p class="lede">Someone new is joining your team. A first week that’s ready for them tells them they were expected. Then real work, a clear sense of what they can decide, and a set time to talk every 30 days help them do their best work sooner. Here’s the whole plan on one page.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/onboarding-plan-builder/">Build an onboarding plan</a><a class="btn" href="ready-before-day-one-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="need-title">
+    <h2 id="need-title">What someone new needs from you</h2>
+    <p>Onboarding goes beyond paperwork. Plan for three things.</p>
+    <ul class="three" role="list">
+      <li class="box people"><h3>People to know</h3><p class="kind">Who they meet, and when</p>
+        <p class="line">Who they know shapes how quickly they can do the job. Name a go-to person for everyday questions, someone other than you.</p></li>
+      <li class="box work"><h3>Work that’s clear</h3><p class="kind">Real work for each stretch</p>
+        <p class="line">Real work teaches the role faster than reading about it. Say what done looks like, so you both know.</p></li>
+      <li class="box how"><h3>How things work here</h3><p class="kind">What they can decide</p>
+        <p class="line">New people often don’t know what they’re allowed to decide, so they either ask about everything or guess.</p></li>
+    </ul>
+    <div class="tip"><p>Paperwork, benefits and policy training aren’t part of this plan. Your HR team usually covers those.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="months-title">
+    <h2 id="months-title">Three months, one stretch at a time</h2>
+    <p>Each stretch has its own kind of work, and each ends with a check-in. The example is a new customer support specialist.</p>
+    <ol class="months" role="list">
+      <li class="box"><h3>Before day one</h3><p class="kind">Get ready</p>
+        <p class="line">Equipment, logins, a note to the team, a message to them with where to go, and their first week’s calendar.</p></li>
+      <li class="box"><h3>The first week</h3><p class="kind">Welcome</p>
+        <p class="line">Meet the team, see the work up close, and keep some things off their plate for now.</p>
+        <span class="checkin">End-of-week check-in</span></li>
+      <li class="box d30"><h3>Day 30</h3><p class="kind">Mostly learning</p>
+        <p class="line">Start small. The first month is mostly for learning.</p>
+        <p class="end"><strong>Example</strong>Handled ten simple cases without help.</p>
+        <span class="checkin">Check-in</span></li>
+      <li class="box d60"><h3>Day 60</h3><p class="kind">Something they own</p>
+        <p class="line">Something they own, with you close by.</p>
+        <p class="end"><strong>Example</strong>Taken over the weekly status report.</p>
+        <span class="checkin">Check-in</span></li>
+      <li class="box d90"><h3>Day 90</h3><p class="kind">Up to speed</p>
+        <p class="line">Work that shows they’re up to speed.</p>
+        <p class="end"><strong>Example</strong>Run client calls independently.</p>
+        <span class="checkin">Check-in, then what’s next</span></li>
+    </ol>
+    <div class="tip"><p>Hiring someone senior? They often feel they need to make a mark fast. Say out loud that the first month is for learning, so they don’t have to prove themselves right away.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="decide-title">
+    <h2 id="decide-title">Who decides what, for now</h2>
+    <p>A starting point, the same for every hire. Move anything that doesn’t fit the role. At the day 60 check-in, move what you can toward “They decide.”</p>
+    <ul class="three" role="list">
+      <li class="box decide"><h3>They decide</h3><p class="kind">On their own</p>
+        <ul class="list"><li>How to do their own work: methods, tools, and order of steps</li><li>Asking others for help</li></ul></li>
+      <li class="box tell"><h3>They decide, then tell you</h3><p class="kind">Decide, then let you know</p>
+        <ul class="list"><li>Day-to-day priorities in their work</li><li>Saying yes to requests from other teams</li><li>Updates to senior leaders, clients, or other teams</li></ul></li>
+      <li class="box check"><h3>Check with you first</h3><p class="kind">Ask before they act</p>
+        <ul class="list"><li>Changing a deadline or a promise made to someone else</li><li>Changing how the team does something</li><li>Spending money</li></ul></li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ask-title">
+    <h2 id="ask-title">The same questions at every check-in</h2>
+    <p>Asking the same questions each time makes it easier to see what’s changing. Pick up to four.</p>
+    <ol class="qs" role="list">
+      <li>What’s been clearer than you expected, and what’s been less clear?</li>
+      <li>What’s getting in the way of your work?</li>
+      <li>What have you noticed that we might be too close to see?</li>
+      <li>Who else would it help you to meet?</li>
+      <li>How’s the workload: too much, too little, or about right?</li>
+      <li>What’s one thing I could do differently to help?</li>
+    </ol>
+    <div class="tip"><p>At each check-in, share one thing you’ve seen go well, too.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>The same plan for everyone</h3><p>Use the same steps and the same starting decisions for every hire. Don’t guess what someone needs from their background.</p></div>
+      <div><h3>Ask, don’t grade</h3><p>The check-in questions ask what they’ve noticed. They never judge the person, so small things come up before they grow.</p></div>
+      <div><h3>Asking is expected</h3><p>New people often hold back questions so they don’t seem slow. Tell them who to ask, and that asking is part of the job.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Onboarding Plan Builder walks you through six steps: who’s joining, people to meet, the first week, work at 30, 60 and 90 days, how decisions get made, and check-ins. You leave with a dated plan written to them, plus a page just for you. About 20 to 30 minutes. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/onboarding-plan-builder/">Build an onboarding plan</a><a class="btn" href="ready-before-day-one-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Onboarding Plan Builder. Planning onboarding from the hiring manager’s side, with people to meet, real work at 30, 60 and 90 days, written-down decision rules, a protected first week and regular check-ins, is common practice. The idea that onboarding goes beyond paperwork, to make the job clear, explain how things work, and connect new people with others, comes from Talya N. Bauer’s research for the SHRM Foundation. The three decision levels are the same as the Delegation Planner’s, a simpler version of the levels of initiative that William Oncken, Jr. and Donald L. Wass describe.</p>
+    <p>The structure, the drawing and the wording are Pivot Labs’ own. None of these authors is connected to Pivot Labs, and none has reviewed or endorsed this guide.</p>
+    <p class="small sources"><strong>Sources:</strong> Bauer, T. N. (2010). <cite>Onboarding new employees: Maximizing success.</cite> SHRM Foundation’s Effective Practice Guidelines Series. · Oncken, W., Jr., &amp; Wass, D. L. (1974). Management time: Who’s got the monkey? <cite>Harvard Business Review.</cite></p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Onboarding Plan Builder.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

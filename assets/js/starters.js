@@ -82,6 +82,7 @@ window.PivotStarters = (() => {
     },
     onboarding: {
       title: 'Onboarding Plan Builder', href: 'tools/onboarding-plan-builder/index.html',
+      guide: { title: 'Ready before day one', href: 'guides/ready-before-day-one/index.html' },
       // An extra line under "Why it fits" on the suggestion card.
       note: { before: 'New to the team yourself? The ', link: { title: '90-Day Leader Plan', href: 'tools/90-day-leader-plan/index.html' }, after: ' is made for that.' }
     },
