@@ -51,6 +51,7 @@ window.PivotStarters = (() => {
     },
     roleClarity: {
       title: 'Role Clarity Builder', href: 'tools/role-clarity-builder/index.html',
+      guide: { title: 'Runs, shares, or someone else’s', href: 'guides/runs-shares-or-someone-elses/index.html' },
       summary: 'Make one role clear. List what it runs, what it shares, and what belongs to someone else, agree on who decides what, and print a sheet to go through together.'
     },
     ninetyDay: {

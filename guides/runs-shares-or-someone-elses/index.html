@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to making one role clear: what it runs, what it shares and who has the last word, what belongs to someone else, who it works with, and how to go through it together. From Pivot Labs."><title>Runs, shares, or someone else’s | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Who owns what in this role? Sort it into three parts"><meta property="og:description" content="A one-page visual guide to making one role clear: what it runs, what it shares and who has the last word, what belongs to someone else, who it works with, and how to go through it together. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/runs-shares-or-someone-elses/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/runs-shares-or-someone-elses/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/runs-shares-or-someone-elses.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Runs, shares, or someone else’s, a free visual guide from Pivot Labs: Important work keep slipping? See where your week went"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.box ul.list{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box ul.list li+li{margin-top:4px}
+
+/* Three parts of a role, same size. Navy runs, teal tint shares, mocha tint someone else's. Each named in words. */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.box.runs{background:var(--navy);color:#fff;border-color:var(--navy)}
+.box.runs h3,.box.runs .kind,.box.runs .end strong{color:#fff}
+.box.runs .end{border-top-color:rgba(255,255,255,.45)!important}
+.box.shares{background:var(--teal-tint);border-color:var(--teal)}
+.box.else{background:var(--mocha-tint);border-color:var(--mocha)}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{padding:8px 14px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:16px}
+.chips li.open{border:2px dashed var(--navy);font-weight:700}
+.pair{margin:24px 0 0;border:1px solid var(--navy);border-radius:var(--radius);background:#fff;overflow:hidden}
+.pair-head{margin:0;padding:12px 20px;background:var(--navy);color:#fff;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair-row div{padding:14px 20px;font-size:17px}
+.pair-row div+div{border-left:1px solid var(--card-line)}
+.pair-row strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--navy)}
+.pair-cap{margin:0;padding:10px 20px;border-top:1px solid var(--card-line);font-size:14px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.checks li{position:relative;padding:14px 18px 14px 48px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.checks li::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border:2px solid var(--navy);border-radius:4px}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:899px){
+  .three,.checks,.cards.three-c,.pair-row{grid-template-columns:1fr}
+  .pair-row div+div{border-left:0;border-top:1px solid var(--card-line)}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .three,.checks{gap:8px;margin-top:8px}
+  .box{padding:8px 10px}.box h3{font-size:15px;margin-bottom:2px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:12px;margin-top:4px}
+  .box .end{margin-top:5px;padding-top:4px;font-size:11.5px}.box .end strong{font-size:9.5px}
+  .chips{margin-top:6px;gap:6px}.chips li{padding:3px 8px;font-size:11.5px}
+  .pair{margin-top:8px}.pair-head{padding:5px 12px;font-size:12px}.pair-row div{padding:6px 12px;font-size:12px}.pair-row strong{font-size:9.5px}.pair-cap{padding:4px 12px;font-size:11px}
+  .checks li{padding:6px 10px 6px 30px;font-size:12px}.checks li::before{left:10px;top:8px;width:10px;height:10px;border-width:1.5px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .three,.box,.pair,.checks,.cards>div,.tip,.about{break-inside:avoid}
+  section[aria-labelledby="ready-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Runs, shares, or someone else’s</h1>
+  <p class="lede">When a role isn’t clear, work falls through the cracks or gets done twice, and people end up guessing. Sorting the work into three parts, then going through it together, makes one role clear. It’s about the role, not the person in it.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/role-clarity-builder/">Make a role clear</a><a class="btn" href="runs-shares-or-someone-elses-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="parts-title">
+    <h2 id="parts-title">Three parts of a role</h2>
+    <p>The example is an operations supervisor.</p>
+    <ul class="three" role="list">
+      <li class="box runs"><h3>What it runs</h3><p class="kind">This role answers for it</p><p class="line">Results the role answers for, not tasks it does.</p><p class="end"><strong>Example</strong>The weekly plan for the team, not “update the spreadsheet.”</p></li>
+      <li class="box shares"><h3>What it shares</h3><p class="kind">Needs more than one person or team</p><p class="line">Name who it’s shared with, and who has the last word.</p><p class="end"><strong>Example</strong>The quarterly plan, shared with the finance team.</p></li>
+      <li class="box else"><h3>What’s someone else’s</h3><p class="kind">Belongs to another role</p><p class="line">Think about what people might assume this role handles. Naming it now saves a harder conversation later.</p><p class="end"><strong>Example</strong>Choosing the software vendor belongs to the IT director.</p></li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="last-title">
+    <h2 id="last-title">Shared work needs a last word</h2>
+    <p>For each piece of shared work, who has the last word?</p>
+    <ul class="chips" role="list"><li>This role</li><li>The other person or team</li><li>We decide together</li><li class="open">Not settled yet</li></ul>
+    <div class="tip"><p>If it isn’t clear, mark it “Not settled yet.” It goes on the list of what to agree on. That’s an open item for two people to settle, not a gap in anyone.</p></div>
+    <div class="pair">
+      <p class="pair-head">Who the role works with · Finance partner</p>
+      <div class="pair-row"><div><strong>What this role needs from them</strong>Budget numbers by the 5th</div><div><strong>What they need from this role</strong>Staffing changes, as soon as they’re known</div></div>
+      <p class="pair-cap">Describe the working relationship, not what you think of the person. Example only.</p>
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ready-title">
+    <h2 id="ready-title">Before you go through it together</h2>
+    <p>Go through the sheet with the person in the role, or with your manager if it’s your own. Check these first.</p>
+    <ul class="checks" role="list">
+      <li>I wrote results, not tasks.</li>
+      <li>Every shared item has a name beside it and a last word, or is marked not settled.</li>
+      <li>I named what belongs to someone else, including what people might assume is this role’s.</li>
+      <li>I’d describe this role the same way no matter who holds it.</li>
+      <li>I’m sending it a day ahead so there’s time to read.</li>
+    </ul>
+    <div class="tip"><p>The tool also sets who decides what in the role. The <a href="../who-decides-what/">Who decides what</a> guide shows those levels.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>The role, not the person</h3><p>Every line describes the role. No labels or types, and the sheet would read the same no matter who holds it.</p></div>
+      <div><h3>Not settled is fine</h3><p>Finding what isn’t settled is the point. Bring those items to the conversation and agree on them together.</p></div>
+      <div><h3>Some things go to HR</h3><p>Pay, hiring, and changes to someone’s job: check with HR before you decide.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Role Clarity Builder walks you through six steps: the role, what it runs, what it shares and what’s someone else’s, who it works with, decisions, and talking it through. You leave with a role clarity sheet, with a list of what you need to agree on. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/role-clarity-builder/">Make a role clear</a><a class="btn" href="runs-shares-or-someone-elses-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Role Clarity Builder. Splitting a role into what it runs, what it shares, and what belongs to someone else is a plain-language take on responsibility charts such as RACI, which are common practice. Research on role ambiguity, beginning with Kahn and colleagues (1964) and Rizzo, House, and Lirtzman (1970), links unclear expectations to strain at work.</p>
+    <p>The structure, the example and the wording are Pivot Labs’ own. None of these authors is connected to Pivot Labs, and none has reviewed or endorsed this guide.</p>
+    <p class="small sources"><strong>Sources:</strong> Kahn, R. L., Wolfe, D. M., Quinn, R. P., Snoek, J. D., &amp; Rosenthal, R. A. (1964). <cite>Organizational stress: Studies in role conflict and ambiguity.</cite> Wiley. · Rizzo, J. R., House, R. J., &amp; Lirtzman, S. I. (1970). Role conflict and ambiguity in complex organizations. <cite>Administrative Science Quarterly,</cite> 15(2), 150–163.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Role Clarity Builder.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
