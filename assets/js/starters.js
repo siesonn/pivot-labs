@@ -119,6 +119,7 @@ window.PivotStarters = (() => {
     },
     roleRisk: {
       title: 'Role Risk Map', href: 'tools/role-risk-map/index.html',
+      guide: { title: 'Cover before you need it', href: 'guides/cover-before-you-need-it/index.html' },
       summary: 'Map the key roles on your team. Place each by how much an empty seat would hurt and how hard the work is to cover, get a next step for each, and print your map.'
     }
   };

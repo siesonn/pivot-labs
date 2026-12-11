@@ -35,6 +35,7 @@
   "emotion-wheel": ["Emotion Wheel", "Find the word for what you’re feeling"],
   "johari-window": ["Johari Window", "What others see in you, and what you share"],
   "who-to-bring-along": ["Who to bring along", "Who has a say, and who cares most? Map them"],
-  "report-first-then-solve": ["Report first, then solve", "A weekly meeting that solves things, not just reports them"]
+  "report-first-then-solve": ["Report first, then solve", "A weekly meeting that solves things, not just reports them"],
+  "cover-before-you-need-it": ["Cover before you need it", "Which roles would leave a gap if the seat sat empty?"]
  }
 }
