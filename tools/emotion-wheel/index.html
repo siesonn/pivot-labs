@@ -5,7 +5,7 @@
 main{max-width:1200px;margin:auto;padding:40px 48px 48px}
 .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
 h1{margin:8px 0 16px}
-.intro p{margin:0;max-width:760px;font-size:18px;text-wrap:pretty}
+.intro p{margin:0;max-width:var(--intro-width);font-size:18px}
 .intro p.guide-link{margin-top:8px;font-size:15px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
 
@@ -119,7 +119,7 @@ h1{margin:8px 0 16px}
     </div>
     <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
   </section>
-  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> This is a quick check-in with yourself, not therapy or a diagnosis. If a feeling stays heavy, talk with someone you trust or a professional.</div></div>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> This is a quick <span class="nowrap">check-in</span> with yourself, not therapy or a diagnosis. If a feeling stays heavy, talk with someone you trust or a professional.</div></div>
   <div class="planner-layout">
     <nav class="planner-progress" aria-label="Steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
     <section class="planner-panel" aria-labelledby="planner-title">
@@ -137,7 +137,7 @@ h1{margin:8px 0 16px}
   </div>
   <section class="share" aria-labelledby="share-title">
     <h2 id="share-title">Share the wheel</h2>
-    <p>Two pictures you can save and post. The first helps someone name a feeling. The second says what that feeling might be telling them. To save one, open it, then press and hold the image (or use your device’s Share or right-click menu) and choose the save option.</p>
+    <p>Two pictures you can save and post. The first helps someone name a feeling. The second says what that feeling might be telling them. To save one, open it, then press and hold the image (or use your device’s Share or <span class="nowrap">right-click</span> menu) and choose the save option.</p>
     <div class="share-grid">
       <div class="share-item">
         <img src="emotion-wheel-share.png" width="1080" height="1350" loading="lazy" alt="The Pivot Labs Emotion Wheel. Six core feelings (Joy, Connection, Surprise, Fear, Sadness, Anger), each with six more exact words.">
@@ -153,7 +153,7 @@ h1{margin:8px 0 16px}
   </section>
   <section class="about" aria-labelledby="about-title">
     <h2 id="about-title">About this tool</h2>
-    <p>The Emotion Wheel helps you put a word to what you’re feeling, think about what might be behind it, and choose a next step. It follows the idea behind feeling wheels: a few basic feelings, with more exact words under each. Well-known versions include Robert Plutchik’s wheel of emotions (1980), Gloria Willcox’s Feeling Wheel (1982), and the Junto Institute’s Emotion &amp; Feeling Wheel. Research on how people group emotion words, such as the work of Shaver and colleagues (1987), points to a similar shape. The wheel, the word list, and the questions here are our own. This is a reflection tool, not therapy or a diagnosis.</p>
+    <p>The Emotion Wheel helps you put a word to what you’re feeling, think about what might be behind it, and choose a next step. It follows the idea behind feeling wheels: a few basic feelings, with more exact words under each. <span class="nowrap">Well-known</span> versions include Robert Plutchik’s wheel of emotions (1980), Gloria Willcox’s Feeling Wheel (1982), and the Junto Institute’s Emotion &amp; Feeling Wheel. Research on how people group emotion words, such as the work of Shaver and colleagues (1987), points to a similar shape. The wheel, the word list, and the questions here are our own. This is a reflection tool, not therapy or a diagnosis.</p>
     <p class="small sources"><strong>Sources:</strong> Plutchik, R. (1980). <cite>Emotion: A psychoevolutionary synthesis.</cite> Harper &amp; Row. · Willcox, G. (1982). The feeling wheel: A tool for expanding awareness of emotions and increasing spontaneity and intimacy. <cite>Transactional Analysis Journal, 12</cite>(4), 274–276. · Shaver, P., Schwartz, J., Kirson, D., &amp; O’Connor, C. (1987). Emotion knowledge: Further exploration of a prototype approach. <cite>Journal of Personality and Social Psychology, 52</cite>(6), 1061–1086. https://doi.org/10.1037/0022-3514.52.6.1061 · The Junto Institute for Entrepreneurial Leadership. Emotion &amp; Feeling Wheel (infographic).</p>
   </section>
 </main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../feedback-conversation-planner/index.html">Feedback Conversation Planner</a><span class="why">Prepare a conversation you have been putting off.</span></li><li><a href="../decision-approach-picker/index.html">Decision Approach Picker</a><span class="why">Choose how to decide what to do next.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>

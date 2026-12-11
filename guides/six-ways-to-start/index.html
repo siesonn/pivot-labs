@@ -8,7 +8,7 @@
 .site-footer em{font-family:var(--display)}
 main{max-width:1200px;margin:auto;padding:40px 48px 48px}
 h1{margin:8px 0 16px}
-.lede{margin:0;max-width:none;font-size:18px}
+.lede{margin:0;max-width:var(--intro-width);font-size:18px}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
 .guide-section h2{margin:0 0 8px}
@@ -37,6 +37,8 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
 .way h3,.way h4{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.25;margin:0 0 8px}
 .way p{margin:0}
 .way .best{margin-top:12px;padding-top:12px;border-top:1px solid currentColor;font-size:15px}
+/* Cards side by side: the title, text and "Best when" rows line up across a row, so the dividers sit at the same height (sitewide polish, December 11, 2026). */
+@supports (grid-template-rows:subgrid){.ways>.way:has(>.best){display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}}
 .way.well{background:var(--teal-tint);border-color:var(--teal)}
 .way.view{background:var(--ivory);border-color:var(--slate)}
 .way.describe{background:var(--slate-tint);border-color:var(--slate)}
@@ -85,8 +87,8 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
 <main id="main" tabindex="-1">
   <p class="eyebrow">Visual guide</p>
   <h1>Six ways to start the conversation</h1>
-  <p class="lede">You need to talk with someone about their work. Maybe it’s a thank-you that’s overdue, or something that keeps happening. Either way, the hardest part is often the first few sentences. This guide helps you choose how to start, based on what the feedback is about and what’s already been said.</p>
-  <div class="cta"><a class="btn primary" href="../../tools/feedback-conversation-planner/">Plan it with the Feedback Conversation Planner</a><a class="btn" href="six-ways-to-start-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  <p class="lede">You need to talk with someone about their work. Maybe it’s a <span class="nowrap">thank-you</span> that’s overdue, or something that keeps happening. Either way, the hardest part is often the first few sentences. This guide helps you choose how to start, based on what the feedback is about and what’s already been said.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/feedback-conversation-planner/">Plan it with the Feedback Conversation Planner</a><a class="btn" href="six-ways-to-start-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or <span class="nowrap">right-click</span> menu) and choose the save option.</p></div>
 
   <section class="guide-section" aria-labelledby="questions-title">
     <h2 id="questions-title">Three questions</h2>
@@ -139,12 +141,12 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
 
   <div class="cta-band">
     <p>The Feedback Conversation Planner walks you through one conversation in five short steps: the conversation, the situation, your approach, what you’ll say, and how you’ll say it. It ends with a plan you can print, including when to follow up. Your entries clear when you close the page.</p>
-    <div class="cta"><a class="btn primary" href="../../tools/feedback-conversation-planner/">Plan it with the Feedback Conversation Planner</a><a class="btn" href="six-ways-to-start-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+    <div class="cta"><a class="btn primary" href="../../tools/feedback-conversation-planner/">Plan it with the Feedback Conversation Planner</a><a class="btn" href="six-ways-to-start-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or <span class="nowrap">right-click</span> menu) and choose the save option.</p></div>
   </div>
 
   <section class="about" aria-labelledby="about-title">
     <h2 id="about-title">About this guide</h2>
-    <p>This guide is a one-page picture of the idea behind the Feedback Conversation Planner. Describing when and where something happened, what the person did, and its effect comes from the Situation-Behavior-Impact™ (SBI™) model by the Center for Creative Leadership. Opening with context and closing with an agreed next step come from Anna Carroll’s COIN conversation model. Look ahead draws on feedforward, Marshall Goldsmith’s term for offering ideas for the future instead of reviewing the past. The two approaches for a repeated issue are inspired by Jonathan Raymond’s Accountability Dial®, which raises an issue in gradual steps. The reminder to describe actions, not guesses about why, draws on Chris Argyris’s ladder of inference. The things to watch draw on the planner’s “Before you talk” checklist. The approach names, the drawing, and the wording are Pivot Labs’ own.</p>
+    <p>This guide is a <span class="nowrap">one-page</span> picture of the idea behind the Feedback Conversation Planner. Describing when and where something happened, what the person did, and its effect comes from the Situation-Behavior-Impact™ (SBI™) model by the Center for Creative Leadership. Opening with context and closing with an agreed next step come from Anna Carroll’s COIN conversation model. Look ahead draws on feedforward, Marshall Goldsmith’s term for offering ideas for the future instead of reviewing the past. The two approaches for a repeated issue are inspired by Jonathan Raymond’s Accountability Dial®, which raises an issue in gradual steps. The reminder to describe actions, not guesses about why, draws on Chris Argyris’s ladder of inference. The things to watch draw on the planner’s “Before you talk” checklist. The approach names, the drawing, and the wording are Pivot Labs’ own.</p>
     <p class="small">SBI and Situation-Behavior-Impact are trademarks of the Center for Creative Leadership. Accountability Dial is a trademark of Refound.</p>
     <p class="small sources"><strong>Sources:</strong> Argyris, C. (1990). <cite>Overcoming organizational defenses: Facilitating organizational learning.</cite> Allyn and Bacon. · Carroll, A. (2014). <cite>The feedback imperative: How to give everyday feedback to speed up your team’s success.</cite> River Grove Books. · Center for Creative Leadership. Situation-Behavior-Impact™ (SBI™) feedback model. · Goldsmith, M., with Reiter, M. (2007). <cite>What got you here won’t get you there.</cite> Hyperion. · Raymond, J. (2017). <cite>Good authority: How to become the leader your team is waiting for.</cite> Ideapress Publishing.</p>
   </section>

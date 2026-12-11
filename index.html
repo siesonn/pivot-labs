@@ -68,11 +68,13 @@ h1{margin:0 0 16px}
 .start-lead{margin:0 0 10px;max-width:none}.latest{margin:0 0 20px;font-size:16px}.start h2{margin-bottom:8px}
 .new{margin-top:56px}.new>h2{margin:0 0 16px;font-size:28px}.new .band{margin-top:0}
 @media(max-width:740px){.new{margin-top:40px}.new>h2{font-size:26px}}
+/* Narrow phones: the picture goes above the text so the paragraph gets the full card width (sitewide polish, December 11, 2026). */
+@media(max-width:500px){.new .band{grid-template-columns:minmax(0,1fr)}.new .band>a{display:block;max-width:160px}}
 @media print{.tile .go svg{display:none}}
 /* Intro infographic: three steps from a framework to a plan. Drawings are decorative; every word is live HTML text at 14 px or larger. Left out of print: it guides people on screen. */
 .intro{margin-top:48px;padding:32px 32px 28px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
 .intro h2{margin:0 0 8px;font-size:28px}
-.intro-hook{margin:0 0 28px;font-size:18px;max-width:65ch}
+.intro-hook{margin:0 0 28px;font-size:18px;max-width:var(--intro-width)}
 .intro-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;align-items:start}
 .intro-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .intro-pic{position:relative;width:168px;height:168px;border-radius:50%;display:grid;place-items:center;background:var(--navy-tint);margin-bottom:16px}
@@ -219,7 +221,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 </svg></div><div class="intro-txt"><h3>Leave with a plan</h3><p>Fill it in, then print it or save it as a PDF before you close the page.</p></div></li>
     </ol>
     <div class="intro-video">
-      <a class="intro-watch" id="intro-watch" href="assets/video/pivot-labs-intro.mp4" aria-haspopup="dialog"><span class="intro-thumb"><img src="assets/video/pivot-labs-intro-thumb.webp" width="480" height="270" alt="" loading="lazy"><span class="intro-play" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="23" fill="var(--ivory)"/><path d="M19 15.5v17l14-8.5z" fill="var(--navy)"/></svg></span></span><span class="intro-watch-txt"><strong>Watch how it works (51 seconds)</strong><span>One tile, one question and one tool, filled in with made-up answers. Captions included.</span></span></a>
+      <a class="intro-watch" id="intro-watch" href="assets/video/pivot-labs-intro.mp4" aria-haspopup="dialog"><span class="intro-thumb"><img src="assets/video/pivot-labs-intro-thumb.webp" width="480" height="270" alt="" loading="lazy"><span class="intro-play" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="23" fill="var(--ivory)"/><path d="M19 15.5v17l14-8.5z" fill="var(--navy)"/></svg></span></span><span class="intro-watch-txt"><strong>Watch how it works (51 seconds)</strong><span>One tile, one question and one tool, filled in with <span class="nowrap">made-up</span> answers. Captions included.</span></span></a>
       <details class="transcript">
         <summary>Read the transcript</summary>
         <div class="transcript-body">
@@ -228,7 +230,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
           <p>Fill it in with your own work, one plain question at a time. Then you leave with a plan. Print it, save a picture of it, or take it into your next conversation.</p>
           <p>There’s more to explore, and the list keeps growing. No account, no login, and it all runs in your browser.</p>
           <p>Pivot Labs. Navigating everyday leadership. Find it at pivotlabsleadership.com.</p>
-          <p class="transcript-screen"><strong>What the video shows:</strong> one path through the site. It picks “I have too much on my plate,” answers one question, and opens the Managing or Leading Check with the reason it fits. The check is filled in with made-up answers and ends with a snapshot and a picture you can save, then the video scrolls through All Tools and closes on the Pivot Labs seal.</p>
+          <p class="transcript-screen"><strong>What the video shows:</strong> one path through the site. It picks “I have too much on my plate,” answers one question, and opens the Managing or Leading Check with the reason it fits. The check is filled in with <span class="nowrap">made-up</span> answers and ends with a snapshot and a picture you can save, then the video scrolls through All Tools and closes on the Pivot Labs seal.</p>
         </div>
       </details>
     </div>

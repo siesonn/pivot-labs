@@ -731,7 +731,7 @@ const OnboardingPlanBuilder = (() => {
           hint: 'It goes at the top of the plan. Leave it blank if you’d rather.' },
         { id: 'role', type: 'text', maxlength: 100, label: 'Their role', hint: roleHint, error: 'Add the role, even a rough title.' },
         { id: 'start', type: 'date', optional: true, label: 'Start date',
-          hint: 'We’ll put dates on the first week and the check-ins at 30, 60 and 90 days. Leave it blank if you’d rather not.' }
+          hint: 'We’ll put dates on the first week and the check-\u2060ins at 30, 60 and 90 days. Leave it blank if you’d rather not.' }
       ]
     },
     {

@@ -2,7 +2,7 @@
 // Grid order: top row is more willing, right column is more skilled.
 const quadrants=[
   {id:'guide',title:'Guide',place:'Willing, still building skill',hint:'Build the skill with examples, practice, and quick feedback.'},
-  {id:'stretch',title:'Stretch',place:'Skilled and willing',hint:'Hand over ownership. Agree on the outcome and check-ins.'},
+  {id:'stretch',title:'Stretch',place:'Skilled and willing',hint:'Hand over ownership. Agree on the outcome and check-\u2060ins.'},
   {id:'direct',title:'Direct',place:'Building skill, hesitant',hint:'Give clear steps and short goals. Check in often.'},
   {id:'reengage',title:'Re-engage',place:'Skilled, hesitant',hint:'Find out what’s in the way before changing anything.'}
 ];

@@ -11,7 +11,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .site-footer em{font-family:var(--display)}
 main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:40px 48px 48px}
 h1{margin:8px 0 16px}
-.lede{margin:0;max-width:640px;font-size:18px}
+.lede{margin:0;max-width:var(--intro-width);font-size:18px}
 .picker-result-title{margin-top:40px}
 .more{margin:48px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
 @media screen and (max-width:740px){
@@ -28,7 +28,7 @@ h1{margin:8px 0 16px}
 <main id="main" tabindex="-1">
   <p class="eyebrow">Find a tool</p>
   <h1>I have a conversation to prepare for</h1>
-  <p class="lede">Get ready for a feedback conversation, an ask of your manager or senior leaders, or a follow-up on feedback you got. Answer one question and we’ll point you to a tool that fits, and tell you why.</p>
+  <p class="lede">Get ready for a feedback conversation, an ask of your manager or senior leaders, or a <span class="nowrap">follow-up</span> on feedback you got. Answer one question and we’ll point you to a tool that fits, and tell you why.</p>
   <div data-find="talk"></div>
   <noscript><p>This page needs JavaScript to ask its question. You can <a href="../../tools/index.html">browse every tool</a> instead.</p></noscript>
   <p class="more">Not quite your situation? <a href="../../start/index.html">Choose another starting point</a>, or <a href="../../tools/index.html">browse every tool</a>.</p>

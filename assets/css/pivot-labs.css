@@ -35,6 +35,8 @@
   --body:"Source Sans 3",Calibri,Arial,sans-serif;
   /* Shape */
   --radius:8px;
+  /* Intro width (sitewide polish, December 11, 2026): one width for the opening paragraph on the home, Find, tool and guide pages. About 85 characters a line at 18 px. */
+  --intro-width:760px;
 }
 
 /* Base page */
@@ -48,7 +50,10 @@ a{color:var(--navy);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px var(--ivory)}
 /* On Navy bands the Navy outline disappears, so the ring flips: Ivory outline with a thin Navy gap. */
 .hero :focus-visible,.page-hero :focus-visible{outline-color:var(--ivory);outline-offset:3px;box-shadow:0 0 0 2px var(--navy)}
-.nowrap{white-space:nowrap} /* keeps a hyphenated word like re-engage on one line */
+.nowrap{white-space:nowrap} /* keeps a short hyphenated word like re-engage or one-on-one on one line */
+/* Line breaks (sitewide polish, December 11, 2026): paragraphs and list items avoid ending on a single word, and headings and button labels split into even lines. Chrome, Edge and Safari 26+ follow these; other browsers ignore them with no harm. */
+p,li,dd,dt,label,legend,figcaption,blockquote,summary{text-wrap:pretty}
+h1,h2,h3,h4,.btn{text-wrap:balance}
 /* Skip link (UX review L2, December 7, 2026): first thing in every page, hidden until a keyboard user tabs to it. The first main on each page has id="main". */
 .skip-link{position:absolute;left:8px;top:-100px;z-index:1000;padding:10px 16px;background:var(--navy);color:var(--ivory);font-size:16px;font-weight:700;border-radius:var(--radius);text-decoration:none}
 .skip-link:focus{top:8px;outline:3px solid var(--ivory);outline-offset:0;box-shadow:0 0 0 6px var(--navy)}
@@ -359,6 +364,8 @@ cite{font-style:italic}
 .site-header .topbar{max-width:1200px;padding-inline:48px}
 footer.tool-footer.tool-footer{max-width:1200px;padding-inline:48px}
 footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
+/* The four wide map tools (Eisenhower Matrix, Team Development Map, Stakeholder Map, Role Risk Map) keep their 1440 px work area (settled December 7, 2026), so the header and footer widen with it and the left edges line up (sitewide polish, December 11, 2026). */
+.wide-page .site-header .topbar,.wide-page footer.tool-footer.tool-footer{max-width:1440px}
 @media(max-width:740px){.site-header .topbar,footer.tool-footer.tool-footer,footer.site-footer>div{padding-inline:16px}}
 
 /* Tablets and phones held sideways: no tagline, so the name and menu share one row */
