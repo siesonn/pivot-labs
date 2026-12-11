@@ -113,6 +113,7 @@ window.PivotStarters = (() => {
     },
     stakeholder: {
       title: 'Stakeholder Map', href: 'tools/stakeholder-map/index.html',
+      guide: { title: 'Who to bring along', href: 'guides/who-to-bring-along/index.html' },
       summary: 'Map the people around a project or change. Place each by how much say they have and how much the work matters to them, get a next step for each, and print your map.'
     },
     roleRisk: {

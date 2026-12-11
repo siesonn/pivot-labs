@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to the people around your work: two questions about say and interest, four ways to work with each person or group, and where they stand right now. From Pivot Labs."><title>Who to bring along | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Who has a say, and who cares most? Map them"><meta property="og:description" content="A one-page visual guide to the people around your work: two questions about say and interest, four ways to work with each person or group, and where they stand right now. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/who-to-bring-along/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/who-to-bring-along/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/who-to-bring-along.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Who to bring along, a free visual guide from Pivot Labs: Who has a say, and who cares most? Map them"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+.example-label{margin:24px 0 12px!important;font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal)}
+
+/* Cards used by Two questions, Where they stand, and Three things to watch */
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.after-cards{margin-top:16px!important}
+
+/* The grid. Colors and positions match the Stakeholder Map tool: Keep satisfied (Dusty Teal tint, top left), Work closely (solid Navy, top right),
+   Check in now and then (Mocha tint, bottom left), Keep informed (Slate Blue tint, bottom right). Interest increases left to right and say bottom to top.
+   Every box has its name and a tag in words, so meaning never depends on color or position. */
+.matrix{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr 1fr;gap:12px}
+.axis{font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;text-align:center;align-self:center}
+.axis.row{justify-self:center}
+.boxes{display:contents;margin:0;padding:0;list-style:none}
+.box{margin:0;padding:20px 24px;border:1px solid var(--card-line);border-radius:var(--radius);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:24px;margin:0 0 4px}
+.box p{margin:0}
+.box .box-tag{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .step{margin-top:12px;font-size:17px}
+.box .example{margin-top:12px;padding-top:12px;border-top:1px solid currentColor;font-size:15px}
+.box.satisfied{grid-area:2/2;background:var(--teal-tint);border-color:var(--teal)}
+.box.closely{grid-area:2/3;background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.box.checkin{grid-area:3/2;background:var(--mocha-tint);border-color:var(--mocha)}
+.box.informed{grid-area:3/3;background:var(--slate-tint);border-color:var(--slate)}
+
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:899px){
+  .cards.three{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .cards.two{grid-template-columns:1fr}
+  /* On phones the grid becomes four cards in reading order. The tag in each card carries what the axis labels did. */
+  .matrix{display:block}
+  .axis{display:none}
+  .boxes{display:grid;gap:12px}
+  .boxes .box{grid-area:auto;padding:16px 20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:14px;padding-top:10px}
+  .matrix{gap:8px}.box{padding:12px 16px}.box h3{font-size:20px}.box .step,.box .example{margin-top:8px}.box .example{padding-top:8px}
+  .cards{margin-top:12px;gap:10px}.cards>div{padding:10px 14px}.cards h3{font-size:16px;margin-bottom:4px}.cards p{font-size:14px}.example-label{margin:8px 0!important}
+  h1{font-size:30px;margin:4px 0 8px}.lede{font-size:16px}.guide-section>p{font-size:14px}
+  .box .step{font-size:15px}.box .example{font-size:13px}.box h3{margin-bottom:2px}.box .box-tag{font-size:12px}
+  .about{margin-top:20px;padding-top:12px}.about p{font-size:13px}
+  .guide-section,.about,.box{break-inside:avoid}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Who to bring along</h1>
+  <p class="lede">Every project or change touches people who can help it, slow it down, or just want to know what’s going on. Two questions about each person or group show how to work with them: closely, by keeping them satisfied, by keeping them informed, or with a check-in now and then.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/stakeholder-map/">Map your people with the Stakeholder Map</a><a class="btn" href="who-to-bring-along-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="questions-title">
+    <h2 id="questions-title">Two questions</h2>
+    <p>Ask them about one piece of work, for one person or group at a time.</p>
+    <div class="cards two">
+      <div><h3>How much say do they have over this work?</h3><p>Can they approve it, fund it, block it or change it? Think about what they can actually do here, not their title alone.</p></div>
+      <div><h3>How much does this work affect them or matter to them?</h3><p>Think about how their day-to-day work, goals or team would change. Interest can grow or fade as the work moves along.</p></div>
+    </div>
+    <p class="after-cards">Say and interest are separate. A senior leader can have the final say and little interest, and a team close to the work can care a lot and have little say.</p>
+  </section>
+
+  <section class="guide-section" aria-labelledby="groups-title">
+    <h2 id="groups-title">Four ways to work with them</h2>
+    <p>Put the two answers together and each person or group lands in one of four boxes. Each box is named for what you do, not for who they are. Move someone when things change.</p>
+    <p class="example-label">Example: launching a new onboarding program</p>
+    <div class="matrix">
+      <div class="axis" style="grid-area:1/2" aria-hidden="true">Less interest</div>
+      <div class="axis" style="grid-area:1/3" aria-hidden="true">Lots of interest</div>
+      <div class="axis row" style="grid-area:2/1" aria-hidden="true">Lots of say</div>
+      <div class="axis row" style="grid-area:3/1" aria-hidden="true">Less say</div>
+      <ul class="boxes" role="list">
+        <li class="box satisfied"><h3>Keep satisfied</h3><p class="box-tag">Lots of say, less interest</p><p class="step">Keep it short. Share what they need to decide, and check in before anything surprises them.</p><p class="example"><strong>Example:</strong> the finance lead who signs off on the budget.</p></li>
+        <li class="box closely"><h3>Work closely</h3><p class="box-tag">Lots of say, lots of interest</p><p class="step">Involve them early, ask for their input, and agree on how you’ll stay in touch.</p><p class="example"><strong>Example:</strong> the head of the department that asked for the program.</p></li>
+        <li class="box checkin"><h3>Check in now and then</h3><p class="box-tag">Less say, less interest</p><p class="step">A short update at key points is enough. Look again if their role or interest changes.</p><p class="example"><strong>Example:</strong> the facilities team that books rooms for the first day.</p></li>
+        <li class="box informed"><h3>Keep informed</h3><p class="box-tag">Less say, lots of interest</p><p class="step">Share updates often, and give them an easy way to ask questions and raise concerns.</p><p class="example"><strong>Example:</strong> the hiring managers whose new hires will go through it.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="stand-title">
+    <h2 id="stand-title">A third question: where do they stand right now?</h2>
+    <p>It doesn’t move anyone on the map. It shapes your next step. Go by what they’ve said or done, not a guess.</p>
+    <div class="cards two">
+      <div><h3>On board</h3><p>Ask if they’ll help bring others along.</p></div>
+      <div><h3>Undecided or waiting to see</h3><p>Ask what they’d need to see to feel good about it.</p></div>
+      <div><h3>Has concerns</h3><p>Ask about them early and listen before you answer. Concerns often point to real risks.</p></div>
+      <div><h3>I don’t know yet</h3><p>Ask where they stand before you assume.</p></div>
+    </div>
+    <p class="after-cards">Not sure how much say or interest someone has? Find out first. Ask someone who knows how decisions get made here, or ask them how the work might affect them.</p>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three">
+      <div><h3>This work, not the whole person</h3><p>A placement is about their part in this work right now, not a judgment of the person. Someone you work closely with on one project may only need a check-in on the next.</p></div>
+      <div><h3>Say isn’t the same as title</h3><p>People without a big title can still slow the work down or speed it up, and a senior title doesn’t always mean a say in this piece of it. Go by what they can actually do.</p></div>
+      <div><h3>The map changes as the work moves</h3><p>Say and interest shift when plans, roles or timelines change. Pick a date to look again, and move people when they move.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Stakeholder Map lets you name the work and add the people and groups involved. It asks about their say, their interest, and where they stand, then suggests a group and a next step for each. You can print your map.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/stakeholder-map/">Map your people with the Stakeholder Map</a><a class="btn" href="who-to-bring-along-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Stakeholder Map: the power and interest grid. The grid is usually credited to Aubrey L. Mendelow, who in 1981 suggested sorting stakeholders by how much power they hold, and Colin Eden and Fran Ackermann developed it further in <cite>Making Strategy</cite> (1998). Pivot Labs says “say” and “influence” instead of “power,” names each group for what you do rather than who the person is, and added the question about where each person stands. The drawing, example and wording are Pivot Labs’ own.</p>
+    <p class="small sources"><strong>Sources:</strong> Mendelow, A. L. (1981). Environmental scanning: The impact of the stakeholder concept. <cite>ICIS 1981 Proceedings</cite>, 20. · Eden, C., &amp; Ackermann, F. (1998). <cite>Making strategy: The journey of strategic management.</cite> SAGE.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Stakeholder Map.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
