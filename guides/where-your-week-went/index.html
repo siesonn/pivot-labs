@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to where your week went: name what matters most, count last week’s hours by kind, ask what really needed you, and pick one small change for next week. From Pivot Labs."><title>Where your week went | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Important work keeps slipping? See where your week went"><meta property="og:description" content="A one-page visual guide to where your week went: name what matters most, count last week’s hours by kind, ask what really needed you, and pick one small change for next week. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/where-your-week-went/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/where-your-week-went/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/where-your-week-went.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Where your week went, a free visual guide from Pivot Labs: Important work keep slipping? See where your week went"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.box ul.list{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box ul.list li+li{margin-top:4px}
+
+/* Four steps in order. Ivory, with the last one in navy because it is the change you leave with. */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps .box{border-color:var(--navy)}
+.steps .box .num{display:inline-block;width:28px;height:28px;margin-bottom:8px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;line-height:28px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box.last{background:var(--navy);color:#fff}
+.box.last h3,.box.last .kind{color:#fff}
+.box.last .num{background:#fff;color:var(--navy)}
+
+/* The example bar uses the tool's colors: navy what matters most, teal meetings, slate email and messages,
+   terracotta interruptions, amber other work. Every part is also named in words in the key. */
+.week{margin:24px 0 0;padding:16px 20px;background:#fff;border:1px solid var(--card-line);border-radius:var(--radius)}
+.week-title{margin:0;font-family:var(--display);font-size:20px;font-weight:700;color:var(--navy)}
+.bar{display:flex;height:28px;margin:12px 0 0;border:1px solid var(--card-line);border-radius:999px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar span{display:block;height:100%}
+.k-priority{background:var(--navy)}.k-meetings{background:var(--teal)}.k-messages{background:var(--slate)}.k-interrupt{background:var(--terracotta)}.k-other{background:var(--amber)}
+.key{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 16px;margin:14px 0 0;padding:0;list-style:none}
+.key li{display:flex;gap:8px;align-items:flex-start;font-size:16px}
+.key i{flex:none;width:16px;height:16px;margin-top:4px;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.key b{display:block}
+.week-caption{margin:12px 0 0;font-size:14px}
+
+.answers{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.answers li{padding:8px 14px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:16px}
+.ask-box{margin:24px 0 0;padding:20px 22px;border:1px solid var(--navy);border-radius:var(--radius);background:var(--ivory)}
+.ask-box p{margin:0;max-width:none;font-size:19px;font-family:var(--display);color:var(--navy)}
+.ask-box p+p{margin-top:8px}
+
+/* Moves, one box per kind of time, edged in the kind's color with its name in words. */
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.moves .box{border-top-width:6px;padding-top:16px}
+.moves .box h3{font-size:20px}
+.m-meetings{border-top-color:var(--teal)!important}.m-messages{border-top-color:var(--slate)!important}.m-interrupt{border-top-color:var(--terracotta)!important}.m-other{border-top-color:var(--amber)!important}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.qs li{padding:14px 18px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:1099px){
+  .key{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps,.moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:899px){
+  .steps,.moves,.qs,.cards.three-c{grid-template-columns:1fr}
+  .key{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+  .week{padding:12px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .steps,.moves,.qs{gap:8px;margin-top:8px}
+  .box{padding:8px 10px}.box h3,.moves .box h3{font-size:15px;margin-bottom:2px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:12px;margin-top:4px}
+  .steps .box .num{width:18px;height:18px;line-height:18px;font-size:11px;margin-bottom:3px}
+  .box ul.list{margin-top:4px;padding-left:14px;font-size:12px}
+  .moves .box{border-top-width:4px;padding-top:6px}
+  .week{margin-top:8px;padding:8px 12px;border-color:#a8a8a8}.week-title{font-size:14px}.bar{height:14pt;margin-top:6px}
+  .key{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 8px;margin-top:6px}.key li{font-size:11px}.key i{width:9pt;height:9pt;margin-top:2px}.week-caption{font-size:11px;margin-top:4px}
+  .answers{margin-top:6px;gap:6px}.answers li{padding:3px 8px;font-size:11.5px}
+  .ask-box{margin-top:8px;padding:8px 12px}.ask-box p{font-size:13.5px}
+  .qs li{padding:6px 10px;font-size:12px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .steps,.moves,.qs,.box,.week,.ask-box,.cards>div,.about,.tip{break-inside:avoid}
+  section[aria-labelledby="moves-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Where your week went</h1>
+  <p class="lede">Some weeks end and the important work still didn’t happen. Before you try to manage your time, look at where it actually went. Count last week roughly, ask which parts really needed you, and pick one small change for next week. One is plenty.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/strategic-time-audit/">Take the Strategic Time Audit</a><a class="btn" href="where-your-week-went-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="steps-title">
+    <h2 id="steps-title">Four steps, about 15 minutes</h2>
+    <p>Start with where you want your time to go. Without that, any week can look fine.</p>
+    <ol class="steps" role="list">
+      <li class="box"><span class="num" aria-hidden="true">1</span><h3>What matters most</h3><p class="kind">One to three things</p><p class="line">Work that moves something forward, like finishing a plan, helping someone grow or fixing a process.</p></li>
+      <li class="box"><span class="num" aria-hidden="true">2</span><h3>Last week</h3><p class="kind">Rough hours, by kind</p><p class="line">Skim last week’s calendar and your sent messages. Rough hours are fine.</p></li>
+      <li class="box"><span class="num" aria-hidden="true">3</span><h3>What needed you</h3><p class="kind">For each kind of time</p><p class="line">Some meetings and questions are the job. Ask whether each kind needed you in particular.</p></li>
+      <li class="box last"><span class="num" aria-hidden="true">4</span><h3>Next week</h3><p class="kind">One small change</p><p class="line">Set a target for what matters most, pick where the hours come from, and protect one block.</p></li>
+    </ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="week-title">
+    <h2 id="week-title">Five kinds of time</h2>
+    <p>Count each hour in one place only. Here is an example of one 45-hour week.</p>
+    <figure class="week" style="margin-left:0;margin-right:0">
+      <p class="week-title">Where the week went</p>
+      <p class="visually-hidden">Example week of 45 hours: what matters most 6 hours, meetings 16, email and messages 9, interruptions and quick questions 8, other work 6.</p>
+      <div class="bar" aria-hidden="true"><span class="k-priority" style="width:13.3%"></span><span class="k-meetings" style="width:35.6%"></span><span class="k-messages" style="width:20%"></span><span class="k-interrupt" style="width:17.8%"></span><span class="k-other" style="width:13.3%"></span></div>
+      <ul class="key" role="list" aria-hidden="true">
+        <li><i class="k-priority"></i><span><b>What matters most</b>6 hours</span></li>
+        <li><i class="k-meetings"></i><span><b>Meetings</b>16 hours</span></li>
+        <li><i class="k-messages"></i><span><b>Email and messages</b>9 hours</span></li>
+        <li><i class="k-interrupt"></i><span><b>Interruptions and quick questions</b>8 hours</span></li>
+        <li><i class="k-other"></i><span><b>Other work</b>6 hours</span></li>
+      </ul>
+      <p class="week-caption">Example only. There’s no ideal split. It depends on your role, your team and the season you’re in.</p>
+    </figure>
+    <div class="ask-box">
+      <p>Did it need you in particular? What would have happened if you hadn’t been there? Could someone else have handled it just as well?</p>
+    </div>
+    <ul class="answers" role="list" aria-label="The four answers"><li>Most of it</li><li>About half</li><li>Little of it</li><li>Not sure</li></ul>
+    <div class="tip"><p>Some meetings and questions are the job. Leading means being available. Where you said little of it needed you is a good place to look first.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="moves-title">
+    <h2 id="moves-title">One small move</h2>
+    <p>Pick where next week’s hours for what matters most will come from, then one move that fits.</p>
+    <ul class="moves" role="list">
+      <li class="box m-meetings"><h3>Meetings</h3><ul class="list"><li>Skip one I don’t need to be in</li><li>Make one shorter</li><li>Meet less often</li><li>Ask for notes instead of attending</li></ul></li>
+      <li class="box m-messages"><h3>Email and messages</h3><ul class="list"><li>Check at set times, not all day</li><li>Turn off alerts for one block</li><li>Handle one kind of message once a day</li></ul></li>
+      <li class="box m-interrupt"><h3>Interruptions and quick questions</h3><ul class="list"><li>Set a time for quick questions</li><li>Work somewhere else for one block</li><li>Ask what can wait until a set time</li></ul></li>
+      <li class="box m-other"><h3>Other work</h3><ul class="list"><li>Hand one piece off</li><li>Do it less often</li><li>Drop one</li></ul></li>
+    </ul>
+    <div class="tip"><p>Then protect one block for what matters most, for example Tuesday 9 to 11. A smaller step up from last week may be easier to keep.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="again-title">
+    <h2 id="again-title">Look again in a week</h2>
+    <p>Three questions to ask yourself when the week is done.</p>
+    <ol class="qs" role="list"><li>Did the protected block hold?</li><li>What moved into it?</li><li>What will you keep, change or drop?</li></ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>No ideal split</h3><p>There’s no right number of meeting hours and no benchmark by title. Your week is compared only with what matters most to you.</p></div>
+      <div><h3>It’s about time, not you</h3><p>The audit describes where the hours went. A heavy week of meetings doesn’t say anything about the kind of leader you are.</p></div>
+      <div><h3>“Not sure” is fine</h3><p>It never counts against you. Rough hours are fine too. The point is to see the shape of the week.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Strategic Time Audit walks you through four steps: what matters most, last week’s hours, what needed you, and next week. You leave with a one-page audit and one change for next week. About 15 minutes. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/strategic-time-audit/">Take the Strategic Time Audit</a><a class="btn" href="where-your-week-went-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Strategic Time Audit. Looking at where time actually went before trying to manage it, and asking whether each kind of time needed you in particular, draws on Peter F. Drucker’s chapter “Know Thy Time” in <cite>The Effective Executive</cite> (1967). Keeping a rough count of hours by kind of work is common practice, and so are the small moves.</p>
+    <p>The example, drawing and wording are Pivot Labs’ own. Pivot Labs has no connection to Drucker or his estate, and this guide is not endorsed by them.</p>
+    <p class="small sources"><strong>Source:</strong> Drucker, P. F. (1967). <cite>The effective executive.</cite> Harper &amp; Row.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Strategic Time Audit.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

@@ -73,6 +73,7 @@ window.PivotStarters = (() => {
     },
     timeAudit: {
       title: "Strategic Time Audit", href: "tools/strategic-time-audit/index.html",
+      guide: { title: 'Where your week went', href: 'guides/where-your-week-went/index.html' },
       summary: "See where last week went, which of it needed you, and one change to try next week. You leave with a one-page audit."
     },
     meeting: {
