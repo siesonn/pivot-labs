@@ -42,6 +42,7 @@ window.PivotStarters = (() => {
     },
     executiveAsk: {
       title: 'Executive Ask Builder', href: 'tools/executive-ask-builder/index.html',
+      guide: { title: 'Ask first, ask again', href: 'guides/ask-first-ask-again/index.html' },
       summary: 'Prepare one ask for a decision. Say the ask in one sentence, give just enough context, prepare for concerns, and print a one-page brief.'
     },
     coaching: {

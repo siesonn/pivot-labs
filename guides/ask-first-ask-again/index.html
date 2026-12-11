@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to asking your manager or senior leaders for a decision: lead with the ask, give only the context they need, spend most of the time on their concerns, then ask again. From Pivot Labs."><title>Ask first, ask again | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Need a decision from senior leaders? Lead with the ask"><meta property="og:description" content="A one-page visual guide to asking your manager or senior leaders for a decision: lead with the ask, give only the context they need, spend most of the time on their concerns, then ask again. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/ask-first-ask-again/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/ask-first-ask-again/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/ask-first-ask-again.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ask first, ask again, a free visual guide from Pivot Labs: Need a decision from senior leaders? Lead with the ask"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+
+/* Four parts, in order. The ask and asking again are solid navy (the same move, at the start and the end).
+   Context is ivory. Their concerns is teal tint and twice as wide, tagged "Most of the time" in words.
+   No minute figures: the order and "most of the time" are the point (owner's call, December 11, 2026). */
+.four{display:grid;grid-template-columns:1fr 1fr 2fr 1fr;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.four .num{display:inline-block;width:28px;height:28px;margin-bottom:10px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;line-height:28px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box.ask{background:var(--navy);color:#fff;border-color:var(--navy)}
+.box.ask h3,.box.ask .kind{color:#fff}
+.box.ask .num{background:#fff;color:var(--navy)}
+.box.ctx{border-color:var(--navy)}
+.box.con{background:var(--teal-tint);border-color:var(--teal)}
+.box.con ul{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box.con li+li{margin-top:4px}
+
+.say{margin:24px 0 0;padding:20px 24px;border:2px solid var(--navy);border-radius:var(--radius);background:var(--ivory);font-family:var(--display);font-size:24px;line-height:1.35}
+.say span{padding:0 6px;border-radius:6px;background:var(--amber-tint);font-family:var(--body);font-size:17px;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.pair li{padding:14px 18px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.pair li.good{border-color:var(--teal)}
+.pair strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.types .box{padding:16px 18px;border-color:var(--teal)}
+.types .box h3{font-size:20px}
+.room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.room li{padding:16px 18px;border:1px solid var(--navy);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.room strong{display:block;margin-bottom:6px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--navy)}
+.room q{display:block;font-family:var(--display);font-size:19px;line-height:1.35;quotes:"“" "”"}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.checks li{position:relative;padding:14px 18px 14px 48px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.checks li::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border:2px solid var(--navy);border-radius:4px}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:1099px){
+  .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .box.con{grid-column:1 / -1;grid-row:2}
+  .box.again{grid-row:3;grid-column:1 / -1}
+  .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:899px){
+  .four,.pair,.types,.room,.checks,.cards.three-c{grid-template-columns:1fr}
+  .box.con,.box.again{grid-row:auto}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+  .say{font-size:20px;padding:16px 18px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .four,.pair,.types,.room,.checks{gap:8px;margin-top:8px}
+  .box{padding:8px 10px}.box h3,.types .box h3{font-size:14.5px;margin-bottom:2px}
+  .four .num{width:18px;height:18px;line-height:18px;font-size:11px;margin-bottom:4px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:11.5px;margin-top:3px}
+  .box.con ul{margin-top:4px;padding-left:14px;font-size:11.5px}.box.con li+li{margin-top:1px}
+  .say{margin-top:8px;padding:8px 12px;font-size:15px}.say span{font-size:11.5px}
+  .pair li,.room li,.checks li{padding:6px 10px;font-size:12px}.pair strong,.room strong{font-size:9.5px;margin-bottom:2px}
+  .room q{font-size:13px}
+  .checks li{padding-left:30px}.checks li::before{left:10px;top:8px;width:10px;height:10px;border-width:1.5px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .four,.box,.say,.pair,.types,.room,.checks,.cards>div,.tip,.about{break-inside:avoid}
+  section[aria-labelledby="room-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Ask first, ask again</h1>
+  <p class="lede">When you need a decision from your manager or senior leaders, say what you need first. Give only the context they need to decide, spend most of the time on their concerns, and close by asking for the decision again.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/executive-ask-builder/">Prepare your ask</a><a class="btn" href="ask-first-ask-again-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="parts-title">
+    <h2 id="parts-title">Four parts, in this order</h2>
+    <p>Open and close with the ask. Most of the time goes to their concerns, so keep the parts before it short.</p>
+    <ol class="four" role="list">
+      <li class="box ask"><span class="num" aria-hidden="true">1</span><h3>The ask</h3><p class="kind">Open with it</p>
+        <p class="line">Say the decision you need in one sentence, before any background.</p></li>
+      <li class="box ctx"><span class="num" aria-hidden="true">2</span><h3>Context</h3><p class="kind">Only what they need</p>
+        <p class="line">The situation in a few lines, and only what changes the decision.</p></li>
+      <li class="box con"><span class="num" aria-hidden="true">3</span><h3>Their concerns</h3><p class="kind">Most of the time</p>
+        <p class="line">Let them ask. This is where the decision gets made, so come with an answer for each concern you expect.</p>
+        <ul><li>Answer concerns as they come up</li><li>Stop talking and let them respond</li><li>If it drifts, bring it back to the decision</li></ul></li>
+      <li class="box ask again"><span class="num" aria-hidden="true">4</span><h3>Ask again</h3><p class="kind">Before you leave</p>
+        <p class="line">Ask for the decision directly. Aim for a yes, a no, or a yes with a condition.</p></li>
+    </ol>
+    <div class="tip"><p>If your time gets cut short, the ask and asking again are the two parts to keep.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="say-title">
+    <h2 id="say-title">Say it in one sentence</h2>
+    <p>Put the ask in words you can say out loud. If you can’t say it in one sentence, it isn’t ready.</p>
+    <p class="say">“Here’s the decision I need from you: <span>the ask</span>. That lets us <span>what it makes possible</span> and keeps us from <span>the cost of not deciding</span>.”</p>
+    <ul class="pair" role="list">
+      <li class="good"><strong>Clear</strong>“Approve hiring three quality reviewers.” It starts with a verb and names the decision.</li>
+      <li><strong>Unclear</strong>“Update on quality progress.” They can listen to it, but there’s nothing to decide.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="types-title">
+    <h2 id="types-title">Concerns to prepare for</h2>
+    <p>Predictable concerns shouldn’t surprise you. Write an answer for each one you expect.</p>
+    <ul class="types" role="list">
+      <li class="box"><h3>Cost</h3><p class="kind">What it will take</p><p class="line">How will you show the return, or the cost of doing nothing?</p></li>
+      <li class="box"><h3>Timing</h3><p class="kind">Why now</p><p class="line">Why does it matter more now than later?</p></li>
+      <li class="box"><h3>Capacity</h3><p class="kind">Can the team take it on</p><p class="line">How will you manage the load on the team?</p></li>
+      <li class="box"><h3>Risk</h3><p class="kind">What could go wrong</p><p class="line">How will you reduce or manage the risk?</p></li>
+    </ul>
+    <div class="tip"><p>Not sure what they’ll ask? Ask someone who has presented to them what questions tend to come up.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="room-title">
+    <h2 id="room-title">Three lines to have ready</h2>
+    <p>Write these before you go in, then change them to sound like you.</p>
+    <ul class="room" role="list">
+      <li><strong>To close</strong><q>Can I get your decision on this today?</q></li>
+      <li><strong>If it drifts</strong><q>I want to make sure we cover that. Can we settle this first, then come back to it?</q></li>
+      <li><strong>If they stall</strong><q>What would you need to make a decision, and by when?</q></li>
+    </ul>
+    <div class="tip"><p>“Let’s come back to this” or “Can you send me more details?” usually means they aren’t ready to decide yet. Asking what they’d need keeps it moving.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="checks-title">
+    <h2 id="checks-title">Before you go in</h2>
+    <ul class="checks" role="list">
+      <li>I can state my ask in one sentence.</li>
+      <li>I’ll lead with the decision I need, then give context.</li>
+      <li>My context is only what they need to decide.</li>
+      <li>I’ve prepared for the concerns I’m likely to hear.</li>
+      <li>I’ll end by asking for the decision again.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>A data dump isn’t context</h3><p>Cut anything they don’t need for this decision. You can offer more if they ask.</p></div>
+      <div><h3>The concern, not the person</h3><p>Prepare for concerns by type, like cost or timing. Leave out guesses about what a leader is like.</p></div>
+      <div><h3>Describe the work</h3><p>If the ask involves people, such as headcount or a role change, describe the work and the need, not the people. Check with HR where it applies.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Executive Ask Builder walks you through the ask, the context, their likely concerns, and what you’ll say in the room. You leave with a one-page brief you can print. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/executive-ask-builder/">Prepare your ask</a><a class="btn" href="ask-first-ask-again-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Executive Ask Builder. Leading with the ask draws on bottom line up front (BLUF), the U.S. Army writing standard of putting the main point or request first. Keeping your opening short and leaving most of the time for discussion draws on Nancy Duarte’s advice on presenting to senior executives. Preparing for concerns by type and asking again at the end are common practice.</p>
+    <p>The structure, the drawing and the wording are Pivot Labs’ own.</p>
+    <p class="small sources"><strong>Sources:</strong> Department of the Army. (2020). <cite>Army Regulation 25-50: Preparing and managing correspondence.</cite> · Duarte, N. (2012, October). How to present to senior executives. <cite>Harvard Business Review.</cite></p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Executive Ask Builder.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
