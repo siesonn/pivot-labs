@@ -113,6 +113,7 @@ window.PivotStarters = (() => {
     },
     decisionApproach: {
       title: 'Decision Approach Picker', href: 'tools/decision-approach-picker/index.html',
+      guide: { title: 'Four ways to decide', href: 'guides/four-ways-to-decide/index.html' },
       summary: 'Make one decision. Describe the situation, get a suggested way to decide and why it fits, work it through, and print a short decision record to share.'
     },
     developmentOptions: {

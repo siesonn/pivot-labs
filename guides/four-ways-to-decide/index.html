@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to choosing how to make a decision: steady things first if something is going wrong, then follow the known way, compare the options, or try small and learn, depending on how much anyone can know ahead of time. From Pivot Labs."><title>Four ways to decide | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Not sure how to decide? Find the way that fits"><meta property="og:description" content="A one-page visual guide to choosing how to make a decision: steady things first if something is going wrong, then follow the known way, compare the options, or try small and learn, depending on how much anyone can know ahead of time. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/four-ways-to-decide/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/four-ways-to-decide/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/four-ways-to-decide.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Four ways to decide, a free visual guide from Pivot Labs: Not sure how to decide? Find the way that fits"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .best{margin-top:8px;font-size:16px;font-style:italic}
+.box .end{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.box .end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.box ul.list{margin:12px 0 0;padding-left:20px;font-size:17px}
+.box ul.list li+li{margin-top:4px}
+
+/* Steady things first: solid navy, set apart above the three, because it comes before the question about how much anyone can know. */
+.box.steady{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;margin-top:24px;background:var(--navy);border-color:var(--navy);color:#fff}
+.box.steady h3,.box.steady .kind,.box.steady ul.list,.box.steady .end strong{color:#fff}
+.box.steady .end{border-top-color:rgba(255,255,255,.45)}
+.box.steady>div+div ul.list{margin-top:0}
+
+/* The three ways in a row, from most known ahead of time to least: teal tint, mocha tint, amber tint.
+   A plain row of three boxes along one line, never a grid of four or a drawing of the source framework. Every box is named in words. */
+.scale{display:flex;justify-content:space-between;gap:16px;margin:20px 0 0;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.scale span{display:flex;align-items:center;gap:8px}
+.scale-note{display:none}
+.scale-line{flex:1;align-self:center;height:0;border-top:2px solid var(--navy)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
+.box.w1{background:var(--teal-tint);border-color:var(--teal)}
+.box.w2{background:var(--mocha-tint);border-color:var(--mocha)}
+.box.w3{background:var(--amber-tint);border-color:var(--amber)}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.two-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.three-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cards p+p{margin-top:8px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.checks li{position:relative;padding:14px 18px 14px 48px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:17px}
+.checks li::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border:2px solid var(--navy);border-radius:4px}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:899px){
+  .three,.checks,.cards.two-c,.cards.three-c,.box.steady{grid-template-columns:1fr}
+  .box.steady>div+div ul.list{margin-top:4px}
+  .scale{display:none}
+  .guide-section>p.scale-note{display:block;margin-top:16px;font-weight:700}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+  .scale{font-size:13px;letter-spacing:.6px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:10px;padding-top:6px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.guide-section>p{font-size:12.5px}
+  .guide-section h2{font-size:19px;margin-bottom:4px;break-after:avoid}
+  .three,.checks{gap:8px;margin-top:6px}
+  .scale{margin-top:8px;font-size:10px}
+  .box{padding:8px 10px}.box h3{font-size:14.5px;margin-bottom:2px}
+  .box .kind{font-size:10.5px;letter-spacing:.7px}.box .line{font-size:11.5px;margin-top:3px}.box .best{font-size:11px;margin-top:3px}
+  .box ul.list{margin-top:4px;padding-left:14px;font-size:11.5px}.box ul.list li+li{margin-top:1px}
+  .box .end{margin-top:4px;padding-top:3px;font-size:11px}.box .end strong{font-size:9.5px}
+  .box.steady{margin-top:8px;gap:2px 16px}
+  .checks li{padding:6px 10px 6px 30px;font-size:12px}.checks li::before{left:10px;top:8px;width:10px;height:10px;border-width:1.5px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:6px 10px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}.cards p+p{margin-top:3px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .three,.box,.checks,.cards>div,.tip,.about{break-inside:avoid}
+  section[aria-labelledby="shape-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Four ways to decide</h1>
+  <p class="lede">Not every decision needs a spreadsheet, and not every decision can be worked out ahead of time. Before you decide, decide how. If something is going wrong right now, steady things first. Otherwise, go by how much anyone can know ahead of time, not by how big it feels.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/decision-approach-picker/">Pick a way to decide</a><a class="btn" href="four-ways-to-decide-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="first-title">
+    <h2 id="first-title">First: is something going wrong right now?</h2>
+    <p>If waiting will make it worse, the first job is to stop the harm. The bigger decision can wait until things are calmer.</p>
+    <div class="box steady">
+      <div><p class="kind">Going wrong right now</p><h3>Steady things first</h3>
+        <p class="line">Take the action that stops the harm now. Decide the rest once things are calmer.</p>
+        <p class="end"><strong>Example</strong>Pause the automated reminder emails until the error is fixed.</p></div>
+      <div><ul class="list"><li>What will you do right now to stop the harm?</li><li>Who needs to know right now?</li><li>When will you stop and review?</li><li>What will you decide once things are calmer?</li></ul></div>
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ways-title">
+    <h2 id="ways-title">Then: how much can anyone know ahead of time?</h2>
+    <p>The clearer it is what will happen, the more you can lean on what’s known. The less anyone can know, the more you learn by trying.</p>
+    <p class="scale" aria-hidden="true"><span>More known</span><span class="scale-line"></span><span>Less known</span></p>
+    <p class="scale-note small" aria-hidden="true">From more known ahead of time, at the top, to less known.</p>
+    <ol class="three" role="list" aria-label="From most known ahead of time to least">
+      <li class="box w1"><p class="kind">You’ve decided this before</p><h3>Follow the known way</h3>
+        <p class="line">Use the policy, standard, or approach that worked before, after checking nothing is different this time.</p>
+        <ul class="list"><li>What’s the known way, and where is it written down?</li><li>Is anything different this time?</li><li>Who can confirm it?</li></ul>
+        <p class="end"><strong>Example</strong>The travel policy caps hotel costs. This trip includes a client dinner it doesn’t cover, so check with Finance.</p></li>
+      <li class="box w2"><p class="kind">There’s a good answer to find</p><h3>Compare the options</h3>
+        <p class="line">Agree on what matters, weigh it, and score every option against the same criteria.</p>
+        <ul class="list"><li>Name any must-haves first</li><li>Mark each criterion essential, important, or nice to have</li><li>Score every option the same way</li><li>Does the top score match your judgment?</li></ul>
+        <p class="end"><strong>Example</strong>Which scheduling tool should the team use when the current contract ends?</p></li>
+      <li class="box w3"><p class="kind">No one can know yet</p><h3>Try small and learn</h3>
+        <p class="line">Run one to three small tests you can stop or undo, see what happens, then decide.</p>
+        <ul class="list"><li>How will you know it’s helping?</li><li>What would tell you to stop?</li><li>How would you undo it, and for how long will you try?</li></ul>
+        <p class="end"><strong>Example</strong>Shift leads use a five-line handoff note for two weeks.</p></li>
+    </ol>
+    <div class="tip"><p><strong>Not sure which it is?</strong> If parts of it feel familiar and parts feel new, split it and decide each part its own way. If a wrong call would be costly, comparing the options is the safer start.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="shape-title">
+    <h2 id="shape-title">Two more questions shape it</h2>
+    <p>They don’t change what kind of decision it is. They change how carefully you go.</p>
+    <div class="cards two-c">
+      <div><h3>How hard is it to change course?</h3><p><strong>Easy to undo:</strong> keep it light. Two or three criteria and a date to decide, or a small test, will tell you more than more debate.</p><p><strong>Costly or hard to undo:</strong> hear from the people it affects, and ask what could go wrong before you commit.</p></div>
+      <div><h3>Does it choose between people, or change someone’s work?</h3><p>Hiring, promotion, or who gets an assignment: set the criteria before you look at the options, and use the same ones for everyone. Use initials, and keep your notes private.</p><p>Pay, discipline, or ending someone’s employment follow your organization’s process. Talk with HR first.</p></div>
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="hold-title">
+    <h2 id="hold-title">Make it hold</h2>
+    <p>A decision holds when people can say what was decided and why. Before you share it, check:</p>
+    <ul class="checks" role="list">
+      <li>I can say the decision in one sentence.</li>
+      <li>I can explain why in a sentence or two.</li>
+      <li>I’ve named what would reopen it, and what wouldn’t.</li>
+      <li>Everyone it affects has been asked, or will be told.</li>
+      <li>I’d make this call the same way whoever it affects.</li>
+      <li>It’s clear whose call it is.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three-c">
+      <div><h3>Big isn’t the same as known</h3><p>A big decision can still have a known way. A small one can be new to everyone. Go by what anyone can know, not by the size.</p></div>
+      <div><h3>Don’t study what you could test</h3><p>When no one can know ahead of time, more analysis won’t settle it. A small test you can undo will teach you more.</p></div>
+      <div><h3>Say whose call it is</h3><p>A decision stalls or gets reopened when no one knows who makes the final call. Name it before you start.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Decision Approach Picker asks three questions about your decision, suggests one of these four ways and why it fits, walks you through it, and leaves you with a short decision record you can share. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/decision-approach-picker/">Pick a way to decide</a><a class="btn" href="four-ways-to-decide-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Decision Approach Picker. Matching how you decide to how much anyone can know ahead of time draws on the work of Dave Snowden, described with Mary E. Boone in “A Leader’s Framework for Decision Making” (2007). Comparing options against the same criteria draws on Stuart Pugh’s concept selection method, and must-haves and weighted wants draw on Charles Kepner and Benjamin Tregoe. How hard a decision is to undo draws on Jeff Bezos’s one-way and two-way doors, and “what could go wrong” draws on Gary Klein’s project premortem.</p>
+    <p>The four ways, their names, the drawing and the wording are Pivot Labs’ own. Snowden, Boone and the other authors are not connected to Pivot Labs and have not reviewed or endorsed this guide.</p>
+    <p class="small sources"><strong>Sources:</strong> Bezos, J. (2016). <cite>2015 letter to shareholders.</cite> Amazon.com, Inc. · Kepner, C. H., &amp; Tregoe, B. B. (1965). <cite>The rational manager: A systematic approach to problem solving and decision making.</cite> McGraw-Hill. · Klein, G. (2007). Performing a project premortem. <cite>Harvard Business Review, 85</cite>(9). · Pugh, S. (1981). Concept selection: A method that works. In V. Hubka (Ed.), <cite>Review of design methodology: Proceedings of the International Conference on Engineering Design.</cite> Heurista. · Snowden, D. J., &amp; Boone, M. E. (2007). A leader’s framework for decision making. <cite>Harvard Business Review, 85</cite>(11).</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Decision Approach Picker.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
