@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to feedback that’s still on your mind: pull apart what was said from how it landed, sort what fits from what doesn’t, then take a question back and try one thing. From Pivot Labs."><title>Sort what fits | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Feedback still on your mind? Sort what fits from what doesn’t"><meta property="og:description" content="A one-page visual guide to feedback that’s still on your mind: pull apart what was said from how it landed, sort what fits from what doesn’t, then take a question back and try one thing. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/sort-what-fits/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/sort-what-fits/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/sort-what-fits.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sort what fits, a free visual guide from Pivot Labs: Feedback still on your mind? Sort what fits from what doesn’t"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card with a tag in words, so meaning never depends on color. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:24px;margin:0 0 4px}
+.box p{margin:0}
+.box .kind{font-size:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.box .line{margin-top:12px;font-size:17px}
+.box .example{margin-top:12px;padding-top:12px;border-top:1px solid currentColor;font-size:15px}
+
+/* Two things that get tangled. What was said: solid Navy (the part you work with). How it landed: Amber tint (your reaction). */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.box.said{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.box.landed{background:var(--amber-tint);border-color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{padding:6px 12px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);font-size:15px}
+
+/* Sort what was said. Rings true: Dusty Teal tint; Doesn't fit: Slate tint; Unclear: Mocha tint. */
+.sort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.box.true{background:var(--teal-tint);border-color:var(--teal)}
+.box.nofit{background:var(--slate-tint);border-color:var(--slate)}
+.box.unclear{background:var(--mocha-tint);border-color:var(--mocha)}
+
+/* Where you land. All four are the same ivory on purpose: no answer is the right one. */
+.land{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.land .box{border-color:var(--navy)}
+.land .box h3{font-size:20px}
+.land .box .line{margin-top:8px;font-size:16px}
+.subhead{margin:32px 0 0!important;font-size:20px;font-weight:700}
+
+/* Try one thing, then circle back: three steps in order. */
+.after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none;counter-reset:step}
+.after .box h3::before{counter-increment:step;content:counter(step) ". "}
+.after .box.circle{background:var(--teal-tint);border-color:var(--teal)}
+
+.qlist{margin:16px 0 0;padding-left:22px;font-size:17px}
+.qlist li+li{margin-top:8px}
+.qlist .when{display:block;font-size:15px;color:var(--espresso)}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.tip p+p{margin-top:8px}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:1000px){
+  .land{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:899px){
+  /* Below 900 px the boxes stack in order, one per row. */
+  .pair,.sort,.after,.cards.three{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+}
+@media screen and (max-width:560px){
+  .land{grid-template-columns:1fr}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  .guide-section{margin-top:12px;padding-top:8px}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:14px}.guide-section>p{font-size:13.5px}
+  .pair,.sort,.land,.after{gap:8px;margin-top:10px}.box{padding:10px 12px}.box h3{font-size:17px;margin-bottom:2px}.land .box h3{font-size:15px}
+  .box .kind{font-size:11px;letter-spacing:.8px}.box .line,.land .box .line{font-size:13px;margin-top:6px}
+  .box .example{margin-top:6px;padding-top:6px;font-size:12px}
+  .chips{margin-top:6px;gap:6px}.chips li{padding:3px 8px;font-size:12px}
+  .subhead{margin-top:10px!important;font-size:15px}
+  .qlist{margin-top:8px;font-size:13px}.qlist li+li{margin-top:3px}.qlist .when{font-size:12px}
+  .tip{margin-top:8px;padding:6px 12px}.tip p{font-size:13px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:8px 12px}.cards h3{font-size:15px;margin-bottom:2px}.cards p{font-size:13px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:12px}.about h2{font-size:18px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  /* Page 2 is the fuller page, so its boxes are a little tighter. */
+  section[aria-labelledby="try-title"] .box .line,section[aria-labelledby="watch-title"] .cards p,.about p{font-size:12px}
+  section[aria-labelledby="ask-title"] .tip,section[aria-labelledby="ask-title"] .qlist{margin-top:6px}
+  .about{margin-top:6px;padding-top:6px}
+  section[aria-labelledby="try-title"] .box .example{font-size:11.5px}
+  .qlist .when{display:inline;margin-left:6px}
+  .guide-section h2{font-size:20px;margin-bottom:4px;break-after:avoid}
+  .pair,.sort,.land,.after,.box,.cards>div,.about,.tip,.qlist{break-inside:avoid}
+  /* Two Letter pages: the question to take back starts page 2 so the heading stays with its list. */
+  section[aria-labelledby="ask-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Sort what fits</h1>
+  <p class="lede">Someone told you something about your work, and it’s still on your mind. Feedback is rarely all right or all wrong. Pull apart what was said from how it landed, sort what fits from what doesn’t, then take a question back and try one thing. You decide what to do with it.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/receiving-feedback-reflection/">Reflect on it with the Receiving Feedback Reflection</a><a class="btn" href="sort-what-fits-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="pair-title">
+    <h2 id="pair-title">Two things that get tangled</h2>
+    <p>What someone said and how it landed are easy to blur together. Write them down separately. Naming your reaction can make it easier to set aside while you look at what was actually said.</p>
+    <ul class="pair" role="list">
+      <li class="box said"><h3>What was said</h3><p class="kind">Their words</p><p class="line">Write it down while it’s fresh, as close to their words as you can. A hard conversation blurs quickly into a general feeling, and the details are what you’ll need later.</p><p class="example"><strong>Example:</strong> “Your updates in the team meeting run long, and people tune out before you get to the ask.”</p></li>
+      <li class="box landed"><h3>How it landed</h3><p class="kind">Your first reaction</p><p class="line">Your first reaction is information, not a verdict. Name it, then set it to one side.</p>
+        <ul class="chips" role="list"><li>It stung.</li><li>It surprised me.</li><li>It felt unfair.</li><li>It made sense.</li><li>It confused me.</li><li>I’m not sure yet.</li></ul></li>
+    </ul>
+    <div class="tip">
+      <p><strong>Two reactions are easy to miss.</strong> It’s hard to separate from who said it, or how. Or it felt like it was about you, not your work. Both are worth noticing. Feedback should be about what you do, not who you are, so look for the work part.</p>
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="sort-title">
+    <h2 id="sort-title">Sort what was said</h2>
+    <p>Before you decide, look for the part that might be true, even if it’s small, and be honest about the part that doesn’t fit.</p>
+    <ul class="sort" role="list">
+      <li class="box true"><h3>Rings true</h3><p class="kind">Even a little</p><p class="line">The part you can see, once you look for it.</p><p class="example"><strong>Example:</strong> “My updates have gotten longer since the project grew.”</p></li>
+      <li class="box nofit"><h3>Doesn’t fit</h3><p class="kind">And why</p><p class="line">Stick to what you’ve seen.</p><p class="example"><strong>Example:</strong> “The last two updates were short, and people still asked questions after.”</p></li>
+      <li class="box unclear"><h3>Unclear</h3><p class="kind">Worth flagging</p><p class="line">Vague words, like “take more ownership” or “be more visible.”</p><p class="example">Ask yourself what it would look like if you were already doing it.</p></li>
+    </ul>
+    <p class="subhead">Where do you land right now?</p>
+    <p>Any answer is fine. Each one has a next step.</p>
+    <ul class="land" role="list">
+      <li class="box"><h3>I mostly agree</h3><p class="line">Take a question back, and pick one thing to try.</p></li>
+      <li class="box"><h3>Some of it fits</h3><p class="line">You don’t have to take all of it. Act on the part that fits, and use the conversation to understand the rest.</p></li>
+      <li class="box"><h3>I mostly disagree</h3><p class="line">Hear them out and share your view. Trying something is optional. What you do with it is your call.</p></li>
+      <li class="box"><h3>I’m not sure yet</h3><p class="line">You don’t have to decide yet. The follow-up conversation is how you’ll find out.</p></li>
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ask-title">
+    <h2 id="ask-title">Take a question back</h2>
+    <p>Going back with a question shows you took it seriously, and it’s often how vague feedback becomes specific. Wait until you’re calm. A day or two later is fine.</p>
+    <div class="tip"><p><strong>Open with something like:</strong> “Thanks for the feedback the other day. I’ve been thinking about it, and I’d like to understand it better.”</p></div>
+    <ul class="qlist">
+      <li>Can you give me an example of when you saw this?<span class="when">If they didn’t give a specific one.</span></li>
+      <li>When you said ___, what would that look like?<span class="when">If something was unclear. Fill in their words.</span></li>
+      <li>I see some of it a little differently. Can I share what I’ve noticed, and you tell me what I’m missing?<span class="when">If some of it doesn’t fit.</span></li>
+      <li>What would it look like if I were doing this well?</li>
+      <li>If I changed one thing, what would make the biggest difference?</li>
+    </ul>
+    <div class="tip"><p>Then listen. Hold off on explaining yourself until you’ve heard the whole answer, and let a pause sit if they need a moment.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="try-title">
+    <h2 id="try-title">Try one thing, then circle back</h2>
+    <p>Pick one change that’s small enough to start this week. One change you actually make does more than five you mean to make.</p>
+    <ol class="after" role="list">
+      <li class="box"><h3>Try one thing</h3><p class="kind">This week</p><p class="line">Make it something you’d actually notice yourself doing.</p><p class="example"><strong>Example:</strong> “Open my updates with the ask, and keep them to five minutes.”</p></li>
+      <li class="box"><h3>Watch for a sign</h3><p class="kind">As you go</p><p class="line">Something you or they could notice.</p><p class="example"><strong>Example:</strong> “Fewer follow-up questions after my updates.”</p></li>
+      <li class="box circle"><h3>Circle back</h3><p class="kind">About two weeks later</p><p class="line">A short note works: what you’ve tried and how it’s going. It shows you took the feedback seriously.</p><p class="example"><strong>Example:</strong> “I’ve been working on what you mentioned about my updates. So far I’ve tried opening with the ask. Is that what you had in mind?”</p></li>
+    </ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three">
+      <div><h3>You decide what fits</h3><p>Sorting feedback doesn’t mean you have to agree with it. If you still disagree after the conversation, that’s OK. You’ve heard them out and shared your view.</p></div>
+      <div><h3>If it came in writing</h3><p>You can reply in writing, but a short conversation usually gets you a clearer answer.</p></div>
+      <div><h3>If something crossed a line</h3><p>Comments about your identity, health or personal life aren’t feedback to work on. Talk to HR, or someone you trust where you work.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Receiving Feedback Reflection walks you through five short steps: what was said, how it landed, what rings true, a question to take back, and one thing to try. You leave with a one-page reflection just for you. About 10 minutes. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/receiving-feedback-reflection/">Reflect on it with the Receiving Feedback Reflection</a><a class="btn" href="sort-what-fits-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or right-click menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a one-page picture of the idea behind the Receiving Feedback Reflection. Separating what was said from how it landed, and noticing when feedback gets tangled up with who gave it or with how you see yourself, draws on Douglas Stone and Sheila Heen’s <cite>Thanks for the Feedback</cite>. Writing feedback down, asking for a specific example and circling back after you’ve tried something are common practice. The steps, drawing, examples and wording are Pivot Labs’ own.</p>
+    <p class="small sources"><strong>Source:</strong> Stone, D., &amp; Heen, S. (2014). <cite>Thanks for the feedback: The science and art of receiving feedback well.</cite> Viking.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Receiving Feedback Reflection.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

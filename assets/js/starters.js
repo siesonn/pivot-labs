@@ -99,6 +99,7 @@ window.PivotStarters = (() => {
     },
     receivingFeedback: {
       title: 'Receiving Feedback Reflection', href: 'tools/receiving-feedback-reflection/index.html',
+      guide: { title: 'Sort what fits', href: 'guides/sort-what-fits/index.html' },
       summary: 'Make sense of feedback you got, then plan a follow-up question and one thing to try. You leave with a one-page reflection.'
     },
     decisionApproach: {

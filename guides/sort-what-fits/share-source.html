@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex"><meta name="viewport" content="width=1080"><title>Source for the Sort what fits shareable image | Pivot Labs</title><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<!--
+  This file is the source for sort-what-fits-share.png (1080 x 1350 px). It is not a page for visitors.
+  To change the image: edit this file, then remake the PNG. The README section "Visual guides" has the command.
+  Keep the wording here in step with index.html in this folder and with the Receiving Feedback Reflection tool.
+-->
+<style>
+/* Fonts and colors come from assets/css/pivot-labs.css. Sizes are fixed in px because the output is a fixed-size picture. */
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{display:flex;flex-direction:column;border-top:14px solid var(--navy);box-sizing:border-box;background:var(--ivory);color:var(--navy);font-family:var(--body)}
+main{flex:1;display:flex;flex-direction:column;padding:34px 60px 0}
+.eyebrow{margin:0;font-size:18px;font-weight:700;letter-spacing:3.6px;text-transform:uppercase;color:var(--navy)}
+h1{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:78px;line-height:1.1;letter-spacing:-1px}
+.sub{margin:10px 0 0;font-size:25px;line-height:1.3;color:var(--espresso)}
+
+.block{margin-top:30px;padding-top:18px;border-top:3px solid var(--teal)}
+.block h2{margin:0;font-family:var(--display);font-weight:600;font-size:34px;line-height:1.2}
+.row{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.row.two{grid-template-columns:repeat(2,1fr)}
+.row.three{grid-template-columns:repeat(3,1fr)}
+.box{padding:16px 20px;border:2px solid var(--card-line);border-radius:10px;background:var(--ivory)}
+.box strong{display:block;font-family:var(--display);font-weight:600;font-size:30px;line-height:1.15}
+.box .when{display:block;margin-top:4px;font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.box span.say{display:block;margin-top:8px;font-size:21px;line-height:1.3}
+.box.said{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.box.landed{background:var(--amber-tint);border-color:var(--amber)}
+.box.true{background:var(--teal-tint);border-color:var(--teal)}
+.box.nofit{background:var(--slate-tint);border-color:var(--slate)}
+.box.unclear{background:var(--mocha-tint);border-color:var(--mocha)}
+.box.circle{background:var(--teal-tint);border-color:var(--teal)}
+.row.three .box strong{font-size:27px}
+.land-q{margin:18px 0 0;font-size:22px;font-weight:700}
+.chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:8px 16px;border:2px solid var(--navy);border-radius:8px;background:#fff;font-size:21px;font-weight:600;line-height:1.2}
+.note{margin:10px 0 0;font-size:21px;line-height:1.3;color:var(--espresso)}
+.last{margin-bottom:auto}
+footer{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:22px 60px 24px;background:var(--navy);color:var(--ivory)}
+footer .credit{margin:0;max-width:690px;font-size:17px;line-height:1.4}
+footer .brand{text-align:right;white-space:nowrap}
+footer .brand strong{display:block;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2}
+footer .brand span{font-size:20px}
+</style></head>
+<body>
+<main>
+  <p class="eyebrow">Visual guide</p>
+  <h1>Sort what fits</h1>
+  <p class="sub">Still thinking about some feedback? Pull it apart before you decide.</p>
+
+  <div class="block">
+    <h2>Two things that get tangled</h2>
+    <ul class="row two">
+      <li class="box said"><strong>What was said</strong><span class="when">Their words</span><span class="say">Write it down while it’s fresh, as close to their words as you can.</span></li>
+      <li class="box landed"><strong>How it landed</strong><span class="when">Your first reaction</span><span class="say">Information, not a verdict. Name it, then set it to one side.</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>Sort what was said</h2>
+    <ul class="row three">
+      <li class="box true"><strong>Rings true</strong><span class="when">Even a little</span><span class="say">The part you can see, once you look for it.</span></li>
+      <li class="box nofit"><strong>Doesn’t fit</strong><span class="when">And why</span><span class="say">Stick to what you’ve seen.</span></li>
+      <li class="box unclear"><strong>Unclear</strong><span class="when">Worth flagging</span><span class="say">Vague words, like “be more visible.”</span></li>
+    </ul>
+    <p class="land-q">Where do you land right now?</p>
+    <ul class="chips"><li>I mostly agree</li><li>Some of it fits</li><li>I mostly disagree</li><li>I’m not sure yet</li></ul>
+    <p class="note">Any answer is fine. Each one has a next step.</p>
+  </div>
+
+  <div class="block last">
+    <h2>Then take it back</h2>
+    <ul class="row three">
+      <li class="box"><strong>Ask a question</strong><span class="when">Once you’re calm</span><span class="say">“Can you give me an example?”</span></li>
+      <li class="box"><strong>Try one thing</strong><span class="when">This week</span><span class="say">Small enough to start now.</span></li>
+      <li class="box circle"><strong>Circle back</strong><span class="when">About two weeks</span><span class="say">What you’ve tried, and how it’s going.</span></li>
+    </ul>
+  </div>
+</main>
+<footer>
+  <p class="credit">Separating what was said from how it landed: Douglas Stone and Sheila Heen, Thanks for the Feedback. The steps, drawing and wording are Pivot Labs’ own.</p>
+  <p class="brand"><strong>Pivot Labs</strong><span>pivotlabsleadership.com</span></p>
+</footer>
+</body></html>
