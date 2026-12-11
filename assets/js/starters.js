@@ -59,6 +59,7 @@ window.PivotStarters = (() => {
     },
     managingLeading: {
       title: 'Managing or Leading Check', href: 'tools/managing-or-leading-check/index.html',
+      guide: { title: 'Through you, or without you', href: 'guides/through-you-or-without-you/index.html' },
       summary: 'Check where your work runs through you and where it runs without you. Answer ten quick statements about your last two weeks, then print a snapshot with one small thing to try.'
     },
     johari: {
