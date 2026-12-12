@@ -391,3 +391,45 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 @media screen and (min-width:741px) and (max-width:1000px){
   main#main:has(+footer.tool-footer){padding-inline:48px}
 }
+
+/* Motion (D-MOTION, owner chose "lift and respond" plus "settle in as you scroll", December 12, 2026).
+   Things you can click lift a little on hover and keyboard focus and press down when clicked; tool steps,
+   answers and results ease in; cards on the browse pages fade up the first time they scroll into view
+   (assets/js/motion.js, loaded on browse pages only). Shadows and color changes show for everyone.
+   All movement is off under prefers-reduced-motion. Print is unchanged. Durations 60 to 520 ms, nothing loops. */
+.guide-card,.tile a,.tool-group a,.band,.picker-card,.picker-others li,.guide-options label{transition:box-shadow 180ms ease-out,background-color 150ms ease}
+.btn{transition:box-shadow 150ms ease-out,background-color 150ms ease}
+@media (hover:hover){
+  .guide-card:hover,.tile a:hover,.tool-group a:hover,.band:hover,.picker-card:hover,.picker-others li:hover{box-shadow:0 10px 24px rgba(26,43,71,.14)}
+  .guide-options label:hover{box-shadow:0 4px 10px rgba(26,43,71,.10)}
+  .btn:not(:disabled):hover{box-shadow:0 4px 10px rgba(26,43,71,.16)}
+}
+.guide-card:focus-within{box-shadow:0 10px 24px rgba(26,43,71,.14)}
+.tile a:focus-visible,.tool-group a:focus-visible{box-shadow:0 0 0 2px var(--ivory),0 10px 24px rgba(26,43,71,.14)}
+.tile a:active,.tool-group a:active{box-shadow:0 3px 8px rgba(26,43,71,.12)}
+.btn:not(:disabled):active{box-shadow:none}
+.guide-options label:has(input:checked){box-shadow:inset 0 0 0 1px var(--navy),0 4px 12px rgba(26,43,71,.12)}
+@media (prefers-reduced-motion:no-preference){
+  .guide-card,.tile a,.tool-group a,.band,.picker-card,.picker-others li,.guide-options label{transition:transform 180ms ease-out,box-shadow 180ms ease-out,background-color 150ms ease}
+  .btn{transition:transform 120ms ease-out,box-shadow 150ms ease-out,background-color 150ms ease}
+  @media (hover:hover){
+    .guide-card:hover,.tile a:hover,.tool-group a:hover,.band:hover,.picker-card:hover,.picker-others li:hover{transform:translateY(-3px)}
+    .guide-options label:hover{transform:translateY(-1px)}
+  }
+  .guide-card:focus-within,.tile a:focus-visible,.tool-group a:focus-visible{transform:translateY(-3px)}
+  .tile a:active,.tool-group a:active{transform:translateY(-1px);transition-duration:80ms}
+  .btn:not(:disabled):active{transform:translateY(1px) scale(.98);transition-duration:60ms}
+  /* Picking an answer: the chosen card settles in */
+  .guide-options label:has(input:checked){animation:mv-pick 260ms ease-out}
+  /* A new step, question, result or status message fades up */
+  [data-field],#planner-result,.picker-result,.picker-card,#status{animation:mv-up 260ms ease-out backwards}
+  /* Settle in as you scroll (classes set by assets/js/motion.js) */
+  .mv-pre{opacity:0;transform:translateY(18px)}
+  .mv-in{transition:opacity 520ms ease-out,transform 520ms cubic-bezier(.2,.7,.2,1),box-shadow 180ms ease-out,background-color 150ms ease;transition-delay:var(--mv-delay,0ms)}
+}
+@keyframes mv-pick{0%{transform:scale(.985)}60%{transform:scale(1.008)}100%{transform:none}}
+@keyframes mv-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media print{
+  .mv-pre,.mv-in{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition:none!important}
+}
