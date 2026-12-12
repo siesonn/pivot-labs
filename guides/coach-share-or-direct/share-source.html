@@ -12,14 +12,14 @@
    solid Navy for direction. */
 html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
 body{display:flex;flex-direction:column;border-top:14px solid var(--navy);box-sizing:border-box;background:var(--ivory);color:var(--navy);font-family:var(--body)}
-main{flex:1;display:flex;flex-direction:column;padding:32px 60px 0}
+main{flex:1;display:flex;flex-direction:column;padding:26px 60px 0}
 .eyebrow{margin:0;font-size:18px;font-weight:700;letter-spacing:3.6px;text-transform:uppercase;color:var(--navy)}
 h1{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:70px;line-height:1.08;letter-spacing:-1px}
 .sub{margin:10px 0 0;font-size:25px;line-height:1.3;color:var(--espresso)}
 
-.label{display:flex;justify-content:space-between;align-items:baseline;margin:32px 0 12px;font-size:16px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}
+.label{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;font-size:16px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}
 .label .arrow{letter-spacing:1.6px;font-size:14px}
-.box{padding:22px 26px;border:2px solid var(--card-line);border-radius:10px}
+.box{padding:16px 24px;border:2px solid var(--card-line);border-radius:10px}
 .box h2{margin:0;font-family:var(--display);font-weight:600;font-size:32px;line-height:1.15}
 .box p{margin:8px 0 0;font-size:21px;line-height:1.3}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -31,12 +31,17 @@ h1{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:70px;line
 .box.share{background:var(--mocha-tint);border-color:var(--mocha)}
 .box.direct{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
 
-.watch{margin-top:auto;margin-bottom:auto;padding-bottom:4px;padding-top:18px;border-top:3px solid var(--teal)}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dial{padding:12px 20px;border:2px solid var(--card-line);border-radius:10px;background:var(--ivory)}
+.dial h2{margin:0;font-family:var(--display);font-weight:600;font-size:28px;line-height:1.15}
+.dial-bar{height:14px;margin-top:12px;border-radius:7px;border:2px solid var(--navy);background:linear-gradient(90deg,var(--navy),var(--navy-tint))}
+.dial-stops{display:flex;justify-content:space-between;margin:6px 0 0;font-size:18px;font-weight:700}
+.watch{margin-top:auto;margin-bottom:auto;padding-bottom:4px;padding-top:12px;border-top:3px solid var(--teal)}
 .watch h2{margin:0;font-family:var(--display);font-weight:600;font-size:32px;line-height:1.2}
 .watch p{margin:6px 0 0;font-size:22px;line-height:1.3}
 
-footer{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:20px 60px 22px;background:var(--navy);color:var(--ivory)}
-footer .credit{margin:0;max-width:700px;font-size:16px;line-height:1.4}
+footer{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:16px 60px 18px;background:var(--navy);color:var(--ivory)}
+footer .credit{margin:0;max-width:720px;font-size:15px;line-height:1.4}
 footer .brand{text-align:right;white-space:nowrap}
 footer .brand strong{display:block;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2}
 footer .brand span{font-size:20px}
@@ -56,7 +61,7 @@ footer .brand span{font-size:20px}
 
   <p class="label"><span>When they need room to think: four ways to coach</span></p>
   <div class="grid">
-    <div class="box coach"><h2>Find the goal</h2><p>Work out what they want to grow toward, then pick one first step.</p></div>
+    <div class="box coach"><h2>Find the goal</h2><p>Start from their best, work out what they want to grow toward, then pick one first step.</p></div>
     <div class="box coach"><h2>Build on what’s working</h2><p>Look at times it went a little better, and build from there.</p></div>
     <div class="box coach"><h2>Weigh the options</h2><p>Lay out the choices, what each gains and costs, and what matters most.</p></div>
     <div class="box coach"><h2>Turn it into action</h2><p>Agree on a first step, a date, and how they’ll know it’s done.</p></div>
@@ -65,13 +70,19 @@ footer .brand span{font-size:20px}
   <p class="label"><span>When something seems off</span></p>
   <div class="box reconnect"><h2>Reconnect with the work</h2><p>Say what you’ve noticed, ask what’s changed, and listen before you suggest anything.</p></div>
 
+  <p class="label"><span>Two dials for this task</span><span class="arrow">They move separately</span></p>
+  <div class="dials">
+    <div class="dial"><h2>Direction</h2><div class="dial-bar"></div><p class="dial-stops"><span>A lot</span><span>Some</span><span>Very little</span></p></div>
+    <div class="dial"><h2>Encouragement and backup</h2><div class="dial-bar"></div><p class="dial-stops"><span>A lot</span><span>Some</span><span>Very little</span></p></div>
+  </div>
+
   <div class="watch">
-    <h2>Ask one question, then wait.</h2>
+    <h2>Notice your default.</h2>
     <p>The approach fits the moment, not the person.</p>
   </div>
 </main>
 <footer>
-  <p class="credit">Ideas: the GROW model (Whitmore and colleagues), solution-focused coaching (de Shazer, Berg), Myles Downey’s coaching spectrum. Names, drawing and wording are Pivot Labs’ own.</p>
+  <p class="credit">Ideas: the GROW model (Whitmore and colleagues), solution-focused coaching (de Shazer, Berg), Downey’s coaching spectrum, Hersey and Blanchard (direction and support), SOAR (Stavros and colleagues). Names, drawing and wording are Pivot Labs’ own.</p>
   <p class="brand"><strong>Pivot Labs</strong><span>pivotlabsleadership.com</span></p>
 </footer>
 </body></html>

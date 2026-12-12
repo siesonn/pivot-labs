@@ -5,9 +5,12 @@
   Shared engines: assets/js/guided-planner.js (the steps) and
   assets/js/situation-picker.js (the situation questions and the suggested approach).
 
-  Answers describe the situation, never the person. Only questions 1 and 2 decide the
+  Answers describe the situation, never the person. Questions 1 and 2 decide the
   approach, so the same answers always suggest the same approach, whoever the person is.
-  Question 3 changes wording only. The plan is written for the leader, not to hand to the person.
+  The direction and support questions (for this task) decide only when question 2 is
+  "I'm not sure": a lot of direction suggests Start with clear direction. Otherwise they add a
+  note when answers point two ways, a support line in the plan, and a sooner check-in.
+  They are our own wording; no model names or style labels. "Whose idea" changes wording only. The plan is written for the leader, not to hand to the person.
 */
 const CoachingPlanner = (() => {
   const el = GuidedPlanner.el;
@@ -21,7 +24,7 @@ const CoachingPlanner = (() => {
   // The seven approaches, from most asking to most telling.
   const approaches = [
     { id: 'goal', title: 'Find the goal',
-      summary: 'Help them work out what they want to grow toward, then pick one first step.',
+      summary: 'Help them work out what they want to grow toward, starting from when they’re at their best, then pick one first step.',
       bestFor: 'Best when they want to grow and the goal isn’t clear yet.' },
     { id: 'working', title: 'Build on what’s working',
       summary: 'Look at times it went a little better, and build the next step from there.',
@@ -53,12 +56,13 @@ const CoachingPlanner = (() => {
     if (!byFocus[a.focus] || !a.need) return null;
     if (a.need === 'experience') return 'share';
     if (a.need === 'direction') return 'direct';
+    if (a.need === 'unsure' && a.direction === 'lot') return 'direct';
     return byFocus[a.focus];
   }
 
   function suggest(a) {
     const id = route(a);
-    if (!id || (id !== 'reconnect' && !a.whose)) return null;
+    if (!id || (id !== 'reconnect' && (!a.whose || !a.direction || !a.support))) return null;
     const name = who(a);
     const Name = Who(a);
     const base = {
@@ -72,11 +76,18 @@ const CoachingPlanner = (() => {
       share: Name + ' asked for your experience. Share it as what happened to you, not what they should do, and let them decide what fits. If you haven’t faced this yourself, help them find someone who has.',
       direct: 'Questions can feel like a test when the work is new or time is short. Be clear about what good looks like, then ask more as they find their feet.'
     }[id];
+    const fromDials = a.need === 'unsure' && id === 'direct'
+      ? ' You said this task needs a lot of direction, so this starts there.' : '';
+    const twoWays = a.need === 'think' && a.direction === 'lot'
+      ? ' You said ' + name + ' wants room to think, and that this task needs a lot of direction. You could coach on what they want and be clear about the how, or choose Start with clear direction.'
+      : a.need === 'direction' && a.direction === 'little'
+        ? ' You said ' + name + ' needs clear direction, and also that they know how to do this. If the direction is about a deadline or a change in plans, say that plainly. If not, coaching may fit better.'
+        : '';
     const askFirst = a.need === 'unsure' && id !== 'reconnect'
       ? ' Start by asking what would help most: room to think, your experience, or clear direction. Be ready to switch if they want something else.' : '';
     const invite = a.whose === 'mine' && id !== 'direct' && id !== 'reconnect'
       ? ' Since this is your idea, ask whether they’d like to talk it through, and accept a no.' : '';
-    return { id, reason: base + askFirst + invite };
+    return { id, reason: base + fromDials + twoWays + askFirst + invite };
   }
 
   const picker = SituationPicker.create({
@@ -98,6 +109,22 @@ const CoachingPlanner = (() => {
           { value: 'think', label: 'Room to think it through and reach their own answer.' },
           { value: 'experience', label: 'Your experience. They’ve asked how you, or others, handled something like this.' },
           { value: 'direction', label: 'Clear direction. The work is new to them, or something needs to change soon.' },
+          { value: 'unsure', label: 'I’m not sure. I’ll ask them.' }
+        ] },
+      { id: 'direction', type: 'choice', label: a => 'How much direction does ' + who(a) + ' need on how to do this?',
+        hint: 'For this task only. Someone very skilled can need a lot of direction on something new.',
+        showIf: a => a.focus !== 'reengage', options: [
+          { value: 'lot', label: 'A lot. It’s new to them, or there’s little room for mistakes.' },
+          { value: 'some', label: 'Some. They know the basics and want a check on the details.' },
+          { value: 'little', label: 'Very little. They know how to do this.' },
+          { value: 'unsure', label: 'I’m not sure. I’ll ask them.' }
+        ] },
+      { id: 'support', type: 'choice', label: a => 'How much encouragement and backup does ' + who(a) + ' need right now?',
+        hint: 'Go by what they’ve said or how things have gone lately, not a guess about them.',
+        showIf: a => a.focus !== 'reengage', options: [
+          { value: 'lot', label: 'A lot. They’re unsure about it, or it’s been a hard stretch.' },
+          { value: 'some', label: 'Some. A check-in now and then.' },
+          { value: 'little', label: 'Very little. They’re confident and want room.' },
           { value: 'unsure', label: 'I’m not sure. I’ll ask them.' }
         ] },
       { id: 'whose', type: 'choice', label: 'Whose idea is this conversation?',
@@ -135,8 +162,8 @@ const CoachingPlanner = (() => {
   const starterQuestions = {
     goal: {
       want: 'What would you like to be able to do a year from now?\nWhy does that matter to you?',
-      now: 'What are you already doing that moves you toward it?',
-      options: 'What are two or three ways you could start?',
+      now: 'When have you been at your best at work lately? What were you doing?\nWhat strengths could you build on?',
+      options: 'Where could you use those strengths more?\nWhat are two or three ways you could start?',
       next: 'What’s one thing you’ll try before we talk again?'
     },
     working: {
@@ -264,8 +291,23 @@ const CoachingPlanner = (() => {
     direct: 'after the first step, then less often as they find their feet'
   };
   const shareCheckIn = 'Ask if they’d like to talk again. They set the pace.';
+  // A lot of backup: check in sooner on the coaching and direction routes.
+  const soonerIds = coachingIds.concat(['direct']);
+  const checkInFor = a => (a.support === 'lot' && soonerIds.includes(a.approach) ? 'within a week' : checkIn[a.approach]);
+  // The support answer becomes one line in the plan. Not on the re-engage route, which doesn't ask it.
+  function supportLine(a) {
+    if (a.approach === 'reconnect') return '';
+    const name = who(a);
+    return {
+      lot: a.approach === 'share' ? 'Say what’s going well, and offer to talk again soon.' : 'Check in sooner than usual, and say what’s going well.',
+      some: 'A check-in now and then.',
+      little: 'Keep check-ins light, and agree how ' + name + ' will tell you if they want help.',
+      unsure: 'Ask ' + name + ' how much backup would help.'
+    }[a.support] || '';
+  }
+  const reflection = a => 'What does ' + who(a) + ' need right now, and is it different from what you usually do?';
   const followNote = a => (a.approach === 'share' ? 'Suggested: ' + shareCheckIn.charAt(0).toLowerCase() + shareCheckIn.slice(1)
-    : checkIn[a.approach] ? 'Suggested: check in ' + checkIn[a.approach] + '.' : '');
+    : checkInFor(a) ? 'Suggested: check in ' + checkInFor(a) + '.' : '');
 
   // Before you talk: common coaching traps, plus a fairness check.
   const coachChecks = [
@@ -337,7 +379,7 @@ const CoachingPlanner = (() => {
   }
 
   const credit = {
-    goal: 'The four parts draw on the GROW model, Sir John Whitmore and colleagues.',
+    goal: 'The four parts draw on the GROW model, Sir John Whitmore and colleagues; starting from strengths draws on SOAR (Stavros, Cooperrider and Kelley).',
     working: 'The four parts draw on the GROW model; the questions draw on the solution-focused approach of Steve de Shazer and Insoo Kim Berg.',
     weigh: 'The four parts draw on the GROW model; weighing gains and costs draws on Irving Janis and Leon Mann’s decisional balance sheet.',
     action: 'The four parts draw on the GROW model and Peter Hawkins’s CLEAR model.',
@@ -457,6 +499,11 @@ const CoachingPlanner = (() => {
       const p = el('p');
       p.append(el('strong', null, ap.title + '. '), ap.summary);
       s.append(p);
+      if (supportLine(a)) {
+        const sp = el('p');
+        sp.append(el('strong', null, 'Support: '), supportLine(a));
+        s.append(sp);
+      }
       plan.append(s);
     }
 
@@ -477,7 +524,7 @@ const CoachingPlanner = (() => {
     const after = section('After the conversation', 4, api, 'your check-in');
     const planned = text(a.followUp);
     if (a.approach === 'share') after.append(el('p', null, planned ? 'Check in: ' + planned + '.' : shareCheckIn));
-    else after.append(el('p', null, 'Check in: ' + (planned || checkIn[a.approach] || 'when you agree') + '.'));
+    else after.append(el('p', null, 'Check in: ' + (planned || checkInFor(a) || 'when you agree') + '.'));
     if (a.approach === 'direct') after.append(el('p', null, 'Before you finish, ask ' + name + ' to say the plan back in their own words.'));
     else if (a.approach !== 'share') after.append(el('p', null, 'Before you finish, ask ' + name + ' to say their next step in their own words.'));
     plan.append(after);
@@ -490,6 +537,7 @@ const CoachingPlanner = (() => {
       ul.append(li);
     });
     before.append(ul);
+    if (a.approach !== 'reconnect') before.append(el('p', 'brief-text', reflection(a)));
     plan.append(before);
 
     const notes = el('section', 'brief-section');
@@ -583,7 +631,7 @@ const CoachingPlanner = (() => {
   function initialAnswers() {
     const answers = {
       person: '', topic: '', when: '',
-      focus: '', need: '', whose: '', approach: '', approachPicked: false,
+      focus: '', need: '', direction: '', support: '', whose: '', approach: '', approachPicked: false,
       open: '',
       noticed: '', askReconnect: '', causes: [], offer: '', agree: '',
       askShare: '', story: '', others: '', askEnd: '',
