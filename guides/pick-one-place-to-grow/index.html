@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to growing as a leader one step at a time: notice what’s been true lately, pick one of seven places to grow, and try one small thing for a month. From Pivot Labs."><title>Pick one place to grow | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Can’t work on everything? Pick one place to grow"><meta property="og:description" content="A one-page visual guide to growing as a leader one step at a time: notice what’s been true lately, pick one of seven places to grow, and try one small thing for a month. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/pick-one-place-to-grow/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/pick-one-place-to-grow/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/pick-one-place-to-grow.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pick one place to grow, a free visual guide from Pivot Labs: Can’t work on everything? Pick one place to grow"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:var(--intro-width);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* Shared box: a named card. Meaning is always in words, never in color alone. */
+.box{margin:0;padding:20px 22px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box h3{font-size:22px;margin:0 0 4px}
+.box p{margin:0}
+.box .line{margin-top:10px;font-size:17px}
+.box a{font-weight:600}
+
+/* Three steps, in order: numbered, the same size. */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none;counter-reset:step}
+.steps3 .box{position:relative;padding-top:56px;border-color:var(--navy)}
+.steps3 .box::before{counter-increment:step;content:counter(step);position:absolute;top:16px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.steps3 .box:nth-child(1){background:var(--teal-tint)}
+.steps3 .box:nth-child(2){background:var(--amber-tint)}
+.steps3 .box:nth-child(3){background:var(--navy-tint)}
+
+/* Seven places to grow: ivory cards with a navy edge, in All Tools order. Never ranked. */
+.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.places .box{border-color:var(--navy);border-left-width:6px}
+.places .box:last-child{grid-column:1/-1}
+.places .kind{margin-top:2px;font-size:16px;color:var(--espresso)}
+.end{margin-top:12px!important;padding-top:10px;border-top:1px solid var(--card-line);font-size:16px}
+.end strong{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+
+@media screen and (max-width:899px){
+  /* Below 900 px the boxes stack in order, one per row. */
+  .steps3,.places,.cards.three{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .box{padding:16px 20px}
+  .steps3 .box{padding-top:52px}
+  .steps3 .box::before{left:20px}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band{display:none!important}
+  main{max-width:none;padding:0}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}
+  .guide-section{margin-top:10px;padding-top:6px}
+  .guide-section h2{font-size:18px;margin-bottom:4px;break-after:avoid}
+  .guide-section>p{font-size:12.5px}
+  .steps3,.places{gap:8px;margin-top:8px}
+  .box{padding:8px 10px}.box h3{font-size:15px;margin-bottom:2px}.box .line{font-size:12px;margin-top:4px}
+  .steps3 .box{padding-top:8px;padding-left:40px}.steps3 .box::before{top:8px;left:10px;width:22px;height:22px;font-size:12px}
+  .places .kind{font-size:11.5px}
+  .end{margin-top:4px!important;padding-top:4px;font-size:11.5px;line-height:1.3}.end strong{font-size:9.5px;letter-spacing:.6px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div{padding:8px 12px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .steps3,.box,.cards>div,.about,.tip{break-inside:avoid}
+  /* Two Letter pages: "Three things to watch" starts page 2. */
+  section[aria-labelledby="watch-title"]{break-before:page;margin-top:0;padding-top:0;border-top:0}
+  .site-footer{break-before:avoid}
+}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Pick one place to grow</h1>
+  <p class="lede">You can’t work on everything at once. Notice what’s been true lately, pick one place to grow, and try one small thing for a month. Then look again.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/where-to-grow-next/">Try Where to Grow Next</a><a class="btn" href="pick-one-place-to-grow-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or <span class="nowrap">right-click</span> menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="steps-title">
+    <h2 id="steps-title">Three steps</h2>
+    <p>A month is long enough to try something and short enough to stay honest about it.</p>
+    <ol class="steps3" role="list">
+      <li class="box"><h3>Notice</h3><p class="line">Look at the last month. Go by what happened, not how you see yourself.</p></li>
+      <li class="box"><h3>Pick one</h3><p class="line">Choose the place that matters most to you now, not the one with the longest list.</p></li>
+      <li class="box"><h3>Try it, then look again</h3><p class="line">One small thing this week, and a date about four weeks out to look back.</p></li>
+    </ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="places-title">
+    <h2 id="places-title">Seven places to grow</h2>
+    <p>Each place has a sign to watch for and a question to ask yourself. None is more important than the others.</p>
+    <ul class="places" role="list">
+      <li class="box"><h3>Your time</h3><p class="kind">Making room for what matters, not just what’s due.</p>
+        <p class="end"><strong>A sign</strong>Something important kept getting pushed to next week.</p>
+        <p class="end"><strong>Ask yourself</strong>What’s one thing that matters a lot but never feels urgent?</p></li>
+      <li class="box"><h3>Roles and handoffs</h3><p class="kind">Who owns what, and who decides.</p>
+        <p class="end"><strong>A sign</strong>People checked with you on things they could have decided.</p>
+        <p class="end"><strong>Ask yourself</strong>Which decisions come to you that someone else could make?</p></li>
+      <li class="box"><h3>Conversations</h3><p class="kind">Saying what needs saying, and hearing it back.</p>
+        <p class="end"><strong>A sign</strong>You put off a conversation you knew you needed to have.</p>
+        <p class="end"><strong>Ask yourself</strong>Which conversation have you been putting off, and what’s waiting costing?</p></li>
+      <li class="box"><h3>Growing your people</h3><p class="kind">Helping each person grow and stay engaged.</p>
+        <p class="end"><strong>A sign</strong>You haven’t talked with someone about how they want to grow.</p>
+        <p class="end"><strong>Ask yourself</strong>When did you last ask someone what they want to get better at?</p></li>
+      <li class="box"><h3>Deciding and solving</h3><p class="kind">Fixing causes, and bringing the right people in.</p>
+        <p class="end"><strong>A sign</strong>The same problem came back after you thought it was fixed.</p>
+        <p class="end"><strong>Ask yourself</strong>What problem keeps coming back, and what’s underneath it?</p></li>
+      <li class="box"><h3>Leading through change</h3><p class="kind">Helping people through what’s new.</p>
+        <p class="end"><strong>A sign</strong>Something changed, and you’re not sure everyone’s on board.</p>
+        <p class="end"><strong>Ask yourself</strong>What does your team need to hear from you about what’s changing?</p></li>
+      <li class="box"><h3>Yourself</h3><p class="kind">How you’re doing, and how you come across.</p>
+        <p class="end"><strong>A sign</strong>Work has been weighing on you more days than not.</p>
+        <p class="end"><strong>Ask yourself</strong>What’s been taking the most out of you lately?</p></li>
+    </ul>
+    <div class="tip"><p>Each place points to tools on this site. <a href="../../tools/where-to-grow-next/">Where to Grow Next</a> gives you three questions, one small thing to try, and the tools that fit the place you pick.</p></div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three">
+      <div><h3>A busy stretch isn’t a verdict</h3><p>A crunch, a new role or a short-staffed month changes what normal looks like. Name what’s going on before you judge yourself.</p></div>
+      <div><h3>Ask someone who sees your work</h3><p>Your view is one view. Ask one person, “What’s one thing I could do differently here?” Then just listen.</p></div>
+      <div><h3>Growth isn’t a score</h3><p>There’s no number to hit. One small step you keep beats a long list you don’t.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <p>Where to Grow Next asks what’s been true in the last month, lets you pick one of seven places to grow, and gives you questions to sit with, one small thing to try, and a date to look again. About 5 minutes. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/where-to-grow-next/">Try Where to Grow Next</a><a class="btn" href="pick-one-place-to-grow-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or <span class="nowrap">right-click</span> menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a <span class="nowrap">one-page</span> picture of the idea behind Where to Grow Next. The seven places match the groups on our All Tools page. The signs, questions, drawing and wording are Pivot Labs’ own. Noticing, picking one thing and looking back are common practice.</p>
+    <p class="small sources"><strong>Source:</strong> common practice.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to Where to Grow Next.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

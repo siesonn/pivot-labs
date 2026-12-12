@@ -23,7 +23,8 @@
   "onboarding-plan-builder": ["Onboarding Plan Builder", "Plan the first three months for a new hire"],
   "readiness-matrix-builder": ["Readiness Matrix Builder", "Map what ready looks like for a role"],
   "johari-window": ["Johari Window", "What do others see in you?"],
-  "emotion-wheel": ["Emotion Wheel", "Name what you’re feeling, then decide what’s next"]
+  "emotion-wheel": ["Emotion Wheel", "Name what you’re feeling, then decide what’s next"],
+  "where-to-grow-next": ["Where to Grow Next", "Where do you want to grow next as a leader?"]
  },
  "guides": {
   "urgent-vs-important": ["Urgent vs important", "Sort urgent from important in two questions"],
@@ -49,6 +50,7 @@
   "runs-shares-or-someone-elses": ["Runs, shares, or someone else’s", "Who owns what in this role? Sort it into three parts"],
   "listen-make-sense-then-act": ["Listen, make sense, then act", "New role or a big change? Plan your first three months"],
   "ask-first-ask-again": ["Ask first, ask again", "Need a decision from senior leaders? Lead with the ask"],
-  "four-ways-to-decide": ["Four ways to decide", "Not sure how to decide? Find the way that fits"]
+  "four-ways-to-decide": ["Four ways to decide", "Not sure how to decide? Find the way that fits"],
+  "pick-one-place-to-grow": ["Pick one place to grow", "Can’t work on everything? Pick one place to grow"]
  }
 }
