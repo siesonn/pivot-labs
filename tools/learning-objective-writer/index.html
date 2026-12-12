@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Write learning objectives that say what people will be able to do, so you can plan for it and check it. A free Pivot Labs tool for anyone putting together a training, a workshop, or teaching a skill."><title>Learning Objective Writer | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Write learning objectives you can check"><meta property="og:description" content="Write learning objectives that say what people will be able to do, so you can plan for it and check it. A free Pivot Labs tool for anyone putting together a training, a workshop, or teaching a skill."><meta property="og:url" content="https://pivotlabsleadership.com/tools/learning-objective-writer/"><link rel="canonical" href="https://pivotlabsleadership.com/tools/learning-objective-writer/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/learning-objective-writer.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learning Objective Writer, a free tool from Pivot Labs: What will people be able to do?"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, and the guided planner layout come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1200px}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:var(--intro-width);font-size:18px}
+.intro p.small{margin-top:8px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+.planner-field+.planner-field{margin-top:28px}
+
+/* Objectives: one card per objective */
+.row-list{display:grid;gap:20px}
+.row-card{border:1px solid var(--card-line);border-radius:var(--radius);padding:16px 20px 20px}
+.row-card>fieldset{margin:0}
+.row-legend{font-size:19px;font-weight:700;margin-bottom:8px}
+.row-card .field{margin-top:20px}
+.row-card .field label{display:block;font-weight:600}
+.row-card .field input{width:100%}
+.level-set{margin:0}
+.level-set>legend{font-weight:600}
+.level-options{grid-template-columns:1fr 1fr}
+.level-options label{align-items:flex-start;padding:10px 12px}
+.level-words{margin:10px 0 0;font-size:15px}
+.objective-note:empty{display:none}
+.objective-preview{margin-top:20px;padding:12px 16px;border-left:4px solid var(--navy,#24395C);background:rgba(36,57,92,.05);border-radius:0 var(--radius) var(--radius) 0}
+.objective-preview-label{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.objective-preview-text{margin:4px 0 0;font-size:17px}
+.row-remove,.row-add{margin-top:16px}
+p.row-add{margin-top:16px}
+
+/* The result */
+.ican-switch{margin:16px 0 0}
+.ican-switch label{display:inline-flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.ican-switch input{width:20px;height:20px}
+.ican-switch .field-hint{margin:4px 0 0}
+.copy-fallback{margin-top:12px}
+.copy-fallback label{display:block;font-weight:600}
+.copy-fallback textarea{width:100%;margin-top:6px}
+.brief dd{white-space:normal}
+.objective-list{margin:8px 0 0;padding-left:1.4em}
+.objective-list>li+li{margin-top:14px}
+.objective-sentence{margin:0;font-weight:600}
+.objective-ican,.objective-check,.objective-tip{margin:4px 0 0}
+.objective-tip{font-style:italic;font-size:15px}
+.objective-nudge{margin:12px 0 0}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .planner-page .brief-title{font-size:17pt;margin-bottom:4pt}
+  .planner-page .brief-brand{margin-bottom:8pt}
+  .planner-page .brief-section{margin-top:6pt;padding-top:4pt}
+  .planner-page .brief ul{margin-top:2pt}
+  .planner-page .brief li+li{margin-top:1pt}
+  .planner-page .brief-foot{margin-top:10pt;padding-top:6pt}
+  .planner-page .brief-foot p{margin-top:2pt}
+  .planner-page .brief-section h3{font-size:13pt}
+  .planner-page .brief-section-head{break-after:avoid}
+  .planner-page .brief dt{margin-top:4pt;break-after:avoid}
+  .planner-page .brief dd{break-inside:avoid}
+  .planner-page .brief-lines div{height:18pt}
+  .planner-page .brief-lines div:nth-child(3){display:none}
+  .planner-page .objective-list>li{break-inside:avoid}
+  .planner-page .objective-list>li+li{margin-top:6pt}
+  .planner-page .objective-ican,.planner-page .objective-check,.planner-page .objective-tip{margin-top:1pt}
+  .planner-page .objective-tip{font-size:9.5pt}
+  .planner-page .objective-nudge{margin-top:4pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .level-options{grid-template-columns:1fr}
+  .row-card{padding:14px 14px 16px}
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript><script src="../../assets/js/share-tool.js" defer></script></head><body class="planner-page"><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Learning Objective Writer</p>
+      <h1>What will people be able to do?</h1>
+      <p>Write learning objectives for a training, a workshop, or a skill you’re teaching. Each one says what people will be able to do when you’re done, so you can plan for it and check it. Nothing you type is stored. It takes about 5 minutes.</p><p class="small guide-link">Want the picture first? <a href="../../guides/name-what-theyll-do/index.html" target="_blank" rel="noopener">See the visual guide<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> To keep your result, print it or save it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>The Learning Objective Writer helps you say what people will be able to do after a training, in a way you could see and check. No one way of writing objectives is proven best. This tool uses the parts most of them share, so your objectives are clear and easy to check.</p>
+    <p>The sentence follows the ABCD format, usually credited to Robert Heinich, Michael Molenda and James Russell, which builds on Robert F. Mager’s work. The six levels follow Lorin Anderson and David Krathwohl’s revision of Bloom’s taxonomy, in our own plain words. The “I can” version follows Connie Moss and Susan Brookhart’s learning targets. Starting from what should change at work comes from backward design, described by Grant Wiggins and Jay McTighe. This tool isn’t connected to or endorsed by any of them or their publishers. The check on whether training is the answer is common practice. The wording is our own. Nothing you type is stored, and the same answers always give the same result.</p>
+    <p class="small sources"><strong>Sources:</strong> Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman. Bloom, B. S. (Ed.). (1956). <cite>Taxonomy of educational objectives, Handbook I: Cognitive domain</cite>. David McKay. Heinich, R., Molenda, M., &amp; Russell, J. D. <cite>Instructional media and the new technologies of instruction</cite>. Wiley (first edition 1982). Mager, R. F. (1997). <cite>Preparing instructional objectives</cite> (3rd ed.). Center for Effective Performance. Moss, C. M., &amp; Brookhart, S. M. (2012). <cite>Learning targets</cite>. ASCD. Wiggins, G., &amp; McTighe, J. (1998). <cite>Understanding by design</cite>. ASCD.</p>
+  </section>
+</main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../development-options-finder/index.html?for=team">Development Options Finder</a><span class="why">Find low-cost ways to build learning into your team’s week.</span></li><li><a href="../root-cause-finder/index.html">Root Cause Finder</a><span class="why">Find out why something keeps happening before you plan training for it.</span></li><li><a href="../onboarding-plan-builder/index.html">Onboarding Plan Builder</a><span class="why">Plan someone’s first weeks, with what they’ll learn and when.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your result. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script src="start.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
