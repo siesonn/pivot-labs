@@ -28,7 +28,7 @@ const EmotionWheel = (() => {
       move: 'Notice what made it happen, and say so to the people involved.' },
     { id: 'connection', name: 'Connection', words: ['Appreciated', 'Valued', 'Trusted', 'Supported', 'Included', 'Grateful'],
       points: 'Trust or belonging is building.',
-      move: 'Thank someone specifically, and protect what is building it.' },
+      move: 'Thank someone specifically, and protect what’s helping it grow.' },
     { id: 'surprise', name: 'Surprise', words: ['Caught off guard', 'Blindsided', 'Confused', 'Stunned', 'Curious', 'Impressed'],
       points: 'A gap between what you expected and what happened.',
       move: 'Get the facts and ask a question before you react.' },

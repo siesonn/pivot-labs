@@ -21,7 +21,7 @@ const FeedbackPlanner = (() => {
       summary: 'Name what they did and the difference it made, so they know what to keep doing.',
       bestFor: 'Best when they did something you want to see more of.' },
     { id: 'ahead', title: 'Look ahead',
-      summary: 'Agree on one thing to work toward, and trade ideas for the next chance to try it.',
+      summary: 'Agree on one thing to work toward, and talk through ideas they can try next time.',
       bestFor: 'Best for growth, when nothing needs fixing.' },
     { id: 'view', title: 'Get their view first',
       summary: 'Share what you’ve heard in neutral terms, ask what happened, and listen before you decide on any feedback.',
@@ -375,7 +375,7 @@ const FeedbackPlanner = (() => {
     brand.append(el('span', null, 'Navigating Everyday Leadership'));
     const top = el('div', 'brief-top');
     const titleWrap = el('div');
-    const meta = ['With ' + name, text(a.when) || 'Time to set', ap ? ap.title : ''].filter(Boolean);
+    const meta = ['With ' + name, text(a.when) || 'Time not set yet', ap ? ap.title : ''].filter(Boolean);
     titleWrap.append(el('p', 'eyebrow', 'Conversation plan'), el('h3', 'brief-title', text(a.topic)), el('p', 'brief-meta', meta.join(' · ')));
     const editTop = el('button', 'btn brief-edit no-print', 'Edit');
     editTop.type = 'button';
@@ -416,7 +416,7 @@ const FeedbackPlanner = (() => {
       const q = section('Questions to ask', 3, api, 'your questions');
       if (question) q.append(list([question]));
       if (a.approach === 'view') {
-        q.append(el('p', null, 'After you listen: if it matches what you heard, describe the effect and agree on a next step. If it doesn’t, thank them, and decide who else needs to hear back.'));
+        q.append(el('p', null, 'After you listen: if it matches what you heard, describe the effect and agree on a next step. If it doesn’t, thank them, and decide whether to follow up with whoever told you.'));
       }
       // For a repeated issue, the answer to "what's getting in the way?" may be a process or tool.
       // On screen only. Opens in a new tab and carries no names or text.

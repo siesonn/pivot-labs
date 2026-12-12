@@ -64,8 +64,8 @@ const DecisionPicker = (() => {
       else base = 'There’s a good answer to find, and it takes some analysis. Scoring every option against the same few criteria shows the trade-offs and makes the reasons easy to share.';
     } else {
       base = a.kind === 'new'
-        ? 'No one can know ahead of time what will work. Small tests you can stop or undo will teach you more than more analysis.'
-        : 'It’s easy to undo, so a small test will tell you more than more debate.';
+        ? 'No one can know ahead of time what will work. Small tests you can stop or undo will teach you more than more digging.'
+        : 'It’s easy to undo, so a small test will tell you more than another round of debate.';
     }
     const extra = [];
     if (id === 'try' && undo === 'hard') extra.push('The decision itself is hard to undo, so test the parts you can before you commit to the whole, and hear from the people it affects.');
@@ -99,7 +99,7 @@ const DecisionPicker = (() => {
           { value: 'hard', label: 'Hard or impossible to undo.' }
         ] },
       { id: 'people', type: 'choice', label: 'Does the decision choose between people, or change someone’s work?',
-        hint: 'For example, hiring, promotion, or who gets an assignment or opportunity. Decisions about pay, discipline, or ending someone’s employment follow your organization’s process, so talk with HR first.',
+        hint: 'For example, hiring, promotion, or who gets an assignment or opportunity. For pay, discipline, or ending someone’s employment, follow your organization’s process, and talk with HR first.',
         note: a => (isPeople(a) ? 'The tool will ask you to treat everyone the same way and to use initials or letters instead of names. Keep your record private.' : ''),
         options: [
           { value: 'no', label: 'No.' },

@@ -76,7 +76,7 @@ const RootCauseFinder = (() => {
       reason = 'Start with the simpler method. If your answers branch into several causes, switch to the fishbone diagram.';
     }
     const extra = [];
-    if (a.fix === 'confident') extra.push('You have a fix in mind. Use this method to check that it reaches the cause, not just this one time.');
+    if (a.fix === 'confident') extra.push('You have a fix in mind. Use this method to check that it fixes the cause, not just this one case.');
     if (a.fix === 'guess') extra.push('Treat your guess as one possible cause, and test it as you go.');
     if (a.history === 'unsure') extra.push('Find out whether it has happened before. Records and the people who do the work can tell you.');
     if (a.impact === 'serious') extra.push('Serious problems bring pressure to find someone to blame. Looking at how the work is set up is what keeps it from happening again.');
@@ -322,7 +322,7 @@ const RootCauseFinder = (() => {
   const checks = [
     { value: 'changeable', label: 'The root cause names something we can change, not a person.',
       reminder: 'Reword the root cause so it names a step, tool, handoff, or condition you can change.' },
-    { value: 'facts', label: 'What I’ve written is fact I’ve checked, or I’ve noted what still needs checking.',
+    { value: 'facts', label: 'Everything here is checked, or marked as still to check.',
       reminder: 'Check your answers against records or with the people who do the work, and note anything still unconfirmed.' },
     { value: 'seen', label: 'The people closest to the work have seen this, or will.',
       reminder: 'Share your draft with the people who do the work. They’ll spot what you missed.' },

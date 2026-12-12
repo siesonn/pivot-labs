@@ -60,19 +60,19 @@ const OnboardingPlanBuilder = (() => {
   const stretches = [
     {
       day: 30, from: 1, above: 'Start small. The first month is mostly for learning.',
-      what: a => 'Example: ' + by(a, 'Met everyone on the people list and shared what they heard', 'Handled ten simple cases without help'),
+      what: a => 'Example: ' + by(a, 'Met everyone on the people list and shared what they heard', 'Handles ten simple cases without help'),
       how: a => 'Example: ' + by(a, 'A short summary we go over together', 'The cases are closed without a second check'),
       help: 'Example: Daily questions to Sam, and a weekly hour with me.'
     },
     {
       day: 60, from: 31, above: 'Something they own, with you close by.',
-      what: a => 'Example: ' + by(a, 'A plan for the team’s top priority, agreed with me', 'Taken over the weekly status report'),
+      what: a => 'Example: ' + by(a, 'A plan for the team’s top priority, agreed with me', 'Owns the weekly status report'),
       how: a => 'Example: ' + by(a, 'The plan is shared with the team', 'The report goes out on time for three weeks in a row'),
       help: 'Example: A weekly hour with me.'
     },
     {
       day: 90, from: 61, above: 'Work that shows they’re up to speed.',
-      what: a => 'Example: ' + by(a, 'Led the quarterly review with the team', 'Run client calls independently'),
+      what: a => 'Example: ' + by(a, 'Led the quarterly review with the team', 'Runs client calls on their own'),
       how: a => 'Example: ' + by(a, 'The team leaves the review with clear next steps', 'Clients get answers without being passed along'),
       help: 'Example: Time with me every other week, and help any time it’s needed.'
     }
@@ -762,7 +762,7 @@ const OnboardingPlanBuilder = (() => {
           hint: a => 'Example: ' + by(a, 'Meetings from the people list, reading the last two quarters’ reports, and one small piece of real work.',
             'Shadow Jordan, learn the case system, and handle a first simple case with help.') },
         { id: 'notYet', type: 'textarea', maxlength: 400, optional: true, label: 'What will you keep off their plate for now?',
-          hint: a => 'Example: ' + by(a, 'Budget planning and new projects, until meeting everyone on the people list.',
+          hint: a => 'Example: ' + by(a, 'Budget planning and new projects, until they’ve met everyone on the people list.',
             'Phone shifts and after-hours coverage, until week three.') },
         { id: 'endCheck', type: 'choice', label: 'Will you check in at the end of the week?',
           options: [{ value: 'yes', label: 'Yes, a short check-in' }, { value: 'no', label: 'Not this week' }] }

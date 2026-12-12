@@ -37,7 +37,7 @@ const ReceivingFeedbackReflection = (() => {
     { value: 'unfair', label: 'It felt unfair.' },
     { value: 'sense', label: 'It made sense.' },
     { value: 'confused', label: 'It confused me.' },
-    { value: 'tangled', label: 'It’s hard to separate from who said it, or how.' },
+    { value: 'tangled', label: 'It’s hard to hear it apart from who said it, or how they said it.' },
     { value: 'personal', label: 'It felt like it was about me, not my work.' },
     { value: 'unsure', label: 'I’m not sure yet.' }
   ];

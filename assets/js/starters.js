@@ -63,7 +63,7 @@ window.PivotStarters = (() => {
     managingLeading: {
       title: 'Managing or Leading Check', href: 'tools/managing-or-leading-check/index.html',
       guide: { title: 'Through you, or without you', href: 'guides/through-you-or-without-you/index.html' },
-      summary: 'Check where your work runs through you and where it runs without you. Answer ten quick statements about your last two weeks, then print a snapshot with one small thing to try.'
+      summary: 'Check where your work runs through you and where it runs without you. Respond to ten quick statements about your last two weeks, then print a snapshot with one small thing to try.'
     },
     johari: {
       title: 'Johari Window', href: 'tools/johari-window/index.html',
@@ -104,7 +104,7 @@ window.PivotStarters = (() => {
     teamCulture: {
       title: 'Team Culture Check', href: 'tools/team-culture-check/index.html',
       guide: { title: 'Open and clear', href: 'guides/open-and-clear/index.html' },
-      summary: 'Answer 12 short statements about the last four weeks. See whether people feel safe to speak up and know what good work looks like, then get questions to ask your team.'
+      summary: 'Respond to 12 short statements about the last four weeks. See whether people feel safe to speak up and know what good work looks like, then get questions to ask your team.'
     },
     receivingFeedback: {
       title: 'Receiving Feedback Reflection', href: 'tools/receiving-feedback-reflection/index.html',
@@ -145,7 +145,7 @@ window.PivotStarters = (() => {
   const WHY = {
     matrix: 'Get everything in one place first. The Eisenhower Matrix helps you sort each task by urgency and importance, then decide what to do now, schedule, delegate, or reconsider.',
     handoff: 'You already know what to hand off. The Delegation Planner helps you agree on what done looks like, who decides what, and when you’ll check in.',
-    meeting: "A weekly meeting works best when everyone knows what it's for. The Weekly Team Meeting Builder asks about the meeting you run, what is not working, how long it runs and what each part is for, then gives you a one-page plan with ground rules and a date to check how it's going. Set aside about 10 minutes.",
+    meeting: "A weekly meeting works best when everyone knows what it’s for. The Weekly Team Meeting Builder asks about the meeting you run, what isn’t working, how long it runs and what each part is for, then gives you a one-page plan with ground rules and a date to check how it’s going. Set aside about 10 minutes.",
     onboarding: 'Someone new can do their best work sooner when their first weeks are planned. The Onboarding Plan Builder helps you plan who they’ll meet, their first week, real work at 30, 60 and 90 days, and how decisions get made, then print a plan to go over with them. Set aside about 20 to 30 minutes.',
     method: 'Most time methods are good at one thing. The Time Method Picker asks a question or two about what’s going on, then suggests one method to try for a week, with a simple plan.',
     audit: "Before you pick a fix, it helps to see where last week went. The Strategic Time Audit asks for rough hours in a few kinds of work, checks which of it needed you, and helps you pick one change for next week. Set aside about 15 minutes.",
@@ -169,7 +169,7 @@ window.PivotStarters = (() => {
         tool('delegation', 'When you already know what you want to hand off.'),
         tool('managingLeading', 'When the work keeps coming back to you.'),
         tool('timeMethod', 'When you want a new way to run your day or week.'),
-        tool('timeAudit', "When your week doesn't match what matters.")
+        tool('timeAudit', "When your week doesn’t match what matters.")
       ],
       suggest(a) {
         if (a.time === 'list') return pick('eisenhower', WHY.matrix);
@@ -235,7 +235,7 @@ window.PivotStarters = (() => {
         tool('johari', 'When you want to see how others see you.'),
         tool('readiness', 'When you want to map what ready looks like in a role.'),
         tool('teamCulture', 'When you want a read on how the team is doing.'),
-        tool('meeting', "When your team meeting isn't working."),
+        tool('meeting', "When your team meeting isn’t working."),
         tool('developmentOptions', 'When you want ideas for how someone could learn.'),
         tool('developmentOptionsTeam', 'When you want to build learning into your team’s week.')
       ],
@@ -263,7 +263,7 @@ window.PivotStarters = (() => {
             return null;
           case 'grow':
             if (a.growTask === 'task') return pick('development', 'Real work is a good place to grow. The Team Development Map helps you decide how far to stretch them and how much support to give.');
-            if (a.growTask === 'ideas') return pick('feedback', 'The Feedback Conversation Planner helps you agree on one thing to work toward and trade ideas for the next chance to try it.');
+            if (a.growTask === 'ideas') return pick('feedback', 'The Feedback Conversation Planner helps you agree on one thing to work toward and talk through ideas they can try next time.');
             if (a.growTask === 'learnIdeas') return pick('developmentOptions', 'Growth doesn’t have to mean a course. The Development Options Finder asks what they want to grow, how much time there is and who’s around to learn from, then suggests one option to try, two more ideas, and a short plan. Set aside about 5 minutes.');
             if (a.growTask === 'notTalked') return pick('coaching', 'Start with a conversation about where they want to go. The Coaching Approach Picker suggests an approach and helps you plan the questions you’ll ask.');
             if (a.growTask === 'unsure') return pick('coaching', 'The Coaching Approach Picker asks a few questions about the situation, then suggests whether to coach, share your experience, or give direction.');

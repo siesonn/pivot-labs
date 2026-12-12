@@ -206,19 +206,19 @@ const WeeklyTeamMeetingBuilder = (() => {
     {
       id: 'agenda',
       title: 'The agenda',
-      intro: 'Five parts, in this order. If you change the length on the rhythm step later, these minutes go back to the suggestion.',
+      intro: 'Five parts, in this order. If you go back and change the meeting length, these minutes go back to the suggestion.',
       fields: [agendaField]
     },
     {
       id: 'rules',
       title: 'Ground rules',
-      intro: 'Pick the rules you want the team to hold. Some are checked to start. Change any of them.',
+      intro: 'Pick the rules you want the team to agree to. Some are checked to start. Change any of them.',
       fields: [
         { id: 'rules', type: 'multi', optional: true, label: 'Which rules fit?',
           default: a => defaultRules(a), keepEmpty: true,
           options: RULES.map(r => ({ value: r.value, label: r.label })) },
         { id: 'rating', type: 'choice', optional: true, label: 'Rate the meeting at the end?',
-          hint: 'A quick 1 to 5 from everyone on how useful it was. Look at the pattern over weeks, not one number.',
+          hint: 'Everyone rates how useful the meeting was, from 1 to 5. Look at the pattern over weeks, not one number.',
           default: () => 'yes',
           options: [{ value: 'yes', label: 'Yes, include it.' }, { value: 'no', label: 'No, leave it out.' }] }
       ]

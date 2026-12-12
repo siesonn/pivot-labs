@@ -615,7 +615,7 @@ const ManagingLeadingCheck = (() => {
         { id: 'timeBack', type: 'textarea', maxlength: 400, optional: true, label: 'What would you do with the time you get back?',
           hint: 'Example: Plan next quarter with the team, or finally get to the project I keep pushing back.' },
         { id: 'again', type: 'date', optional: true, label: 'When will you look at this again?',
-          hint: 'Four weeks out is filled in. Leave it blank if you’d rather not.', default: () => inFourWeeks() }
+          hint: 'We’ve filled in a date four weeks from today. Change it, or clear it if you’d rather not set one.', default: () => inFourWeeks() }
       ]
     }
   ];

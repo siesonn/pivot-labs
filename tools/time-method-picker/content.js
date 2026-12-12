@@ -289,7 +289,7 @@ const TimeMethodPicker = (() => {
     {
       id: 'week',
       title: 'Your week',
-      intro: 'All optional. A few words make the plan yours.',
+      intro: 'All optional. Jot a few words to make the plan your own.',
       fields: [
         { id: 'tryOn', type: 'text', optional: true, maxlength: 120, label: 'What will you try it on?',
           hint: 'A task, a project, or your whole week.' },

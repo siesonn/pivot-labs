@@ -79,9 +79,9 @@ const CoachingPlanner = (() => {
     const fromDials = a.need === 'unsure' && id === 'direct'
       ? ' You said this task needs a lot of direction, so this starts there.' : '';
     const twoWays = a.need === 'think' && a.direction === 'lot'
-      ? ' You said ' + name + ' wants room to think, and that this task needs a lot of direction. You could coach on what they want and be clear about the how, or choose Start with clear direction.'
+      ? ' You said ' + name + ' wants room to think, but also that this task needs a lot of direction. You could coach on the goal and be clear about how to do the work, or choose Start with clear direction.'
       : a.need === 'direction' && a.direction === 'little'
-        ? ' You said ' + name + ' needs clear direction, and also that they know how to do this. If the direction is about a deadline or a change in plans, say that plainly. If not, coaching may fit better.'
+        ? ' You said ' + name + ' needs clear direction, but also that they already know how to do this. If the direction is about a deadline or a change in plans, say that plainly. If not, coaching may fit better.'
         : '';
     const askFirst = a.need === 'unsure' && id !== 'reconnect'
       ? ' Start by asking what would help most: room to think, your experience, or clear direction. Be ready to switch if they want something else.' : '';
@@ -485,7 +485,7 @@ const CoachingPlanner = (() => {
     brand.append(el('span', null, 'Navigating Everyday Leadership'));
     const top = el('div', 'brief-top');
     const titleWrap = el('div');
-    const meta = ['With ' + name, text(a.when) || 'Time to set', ap ? ap.title : ''].filter(Boolean);
+    const meta = ['With ' + name, text(a.when) || 'Time not set yet', ap ? ap.title : ''].filter(Boolean);
     titleWrap.append(el('p', 'eyebrow', 'Coaching plan'), el('h3', 'brief-title', text(a.topic)), el('p', 'brief-meta', meta.join(' · ')));
     const editTop = el('button', 'btn brief-edit no-print', 'Edit');
     editTop.type = 'button';

@@ -384,7 +384,7 @@ const GuidedPlanner = (() => {
       dom.title.tabIndex = -1;
       dom.title.focus({ preventScroll: true });
       showTop();
-      announce('Answers cleared. Undo is available.');
+      announce('Answers cleared. You can undo this.');
     });
     dom.undo.addEventListener('click', () => {
       if (!undoState) return;

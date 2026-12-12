@@ -590,7 +590,7 @@ const DelegationPlanner = (() => {
     brand.append(el('span', null, 'Navigating Everyday Leadership'));
     const top = el('div', 'brief-top');
     const titleWrap = el('div');
-    const meta = ['For ' + who(a), a.start ? 'Starts ' + formatDate(a.start) : 'Start date to agree',
+    const meta = ['For ' + who(a), a.start ? 'Starts ' + formatDate(a.start) : 'Start date not set yet',
       a.kind === 'oneoff' ? 'One-time project' : 'Ongoing responsibility'];
     titleWrap.append(el('p', 'eyebrow', 'Handoff brief'), el('h3', 'brief-title', a.task.trim()), el('p', 'brief-meta', meta.join(' · ')));
     const editTop = el('button', 'btn brief-edit no-print', 'Edit');

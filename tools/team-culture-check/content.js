@@ -302,7 +302,7 @@ const TeamCultureCheck = (() => {
     where.classList.add('snap-start');
     where.append(el('p', null, place.unplaced.length
       ? 'It’s the area you were least sure about, so it’s a good place to learn more.'
-      : 'It’s the area with the most room to grow, in the half of the picture that needs the most work.'));
+      : 'It’s the area with the most room to grow, on the line that needs the most work.'));
     where.append(el('h4', null, 'One thing to try this week'), el('p', null, start.tryThis));
     where.append(el('h4', null, 'Questions to ask your team'),
       el('p', null, 'Ask these in a team meeting or one-on-one. Then listen more than you talk, and thank people for what they tell you, even when it’s hard to hear.'));

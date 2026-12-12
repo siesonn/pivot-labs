@@ -273,7 +273,7 @@ const StrategicTimeAudit = (() => {
       // A bigger block marked "most of it" was passed over, so don't call this one the biggest of all.
       const passed = withHours(a).some(k => a['need_' + k.id] === 'most' && hoursOf(a, k.id) > hoursOf(a, s.id));
       return "We’ll look at " + s.name.toLowerCase() + (littleKinds(a).length ? ', where you said little of it needed you.'
-        : passed ? ', your biggest block apart from what mostly needed you.' : ', your biggest block.');
+        : passed ? ', your biggest block of time that didn’t mostly need you.' : ', your biggest block.');
     }
   };
 

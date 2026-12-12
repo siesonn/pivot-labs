@@ -500,7 +500,7 @@ const DevelopmentOptionsFinder = (() => {
     },
     {
       id: 'plan', title: 'Your first steps',
-      intro: 'All optional. A few words make the plan yours.',
+      intro: 'All optional. Jot a few words to make the plan your own.',
       fields: [
         { id: 'name', type: 'text', optional: true, maxlength: 60,
           label: a => (isTeam(a) ? 'Team name' : 'Whose growth?'),

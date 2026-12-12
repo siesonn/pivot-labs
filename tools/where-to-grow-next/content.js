@@ -42,7 +42,7 @@ const WhereToGrowNext = (() => {
     { value: 'new', label: 'I’m new to this role',
       line: 'When you’re new, a lot will feel unfinished. Start with what matters most in your first few months.', tool: 'ninetyDay' },
     { value: 'change', label: 'My team is going through a change',
-      line: 'Change stretches everyone, you included. Notice what’s new and what’s been true for a while.' },
+      line: 'Change stretches everyone, you included. Notice what’s new since the change and what was true before it.' },
     { value: 'short', label: 'We’re short on people',
       line: 'When you’re short on people, you’ll cover gaps yourself. Note what you’d hand back once you’re fully staffed.' },
     { value: 'none', label: 'Nothing unusual' }
@@ -81,7 +81,7 @@ const WhereToGrowNext = (() => {
         'What would help you trust someone else to handle it?'],
       tryThis: 'Next time someone checks with you, ask “What would you do?” before you answer.',
       toolsFor: () => ['delegation', 'roleClarity'] },
-    { id: 'talk', name: 'Conversations', line: 'Saying what needs saying, and hearing it back.',
+    { id: 'talk', name: 'Conversations', line: 'Saying what needs saying, and hearing what others need to tell you.',
       questions: ['Which conversation have you been putting off, and what’s it costing you to wait?',
         'What’s the one thing you need them to hear?',
         'What feedback have you heard more than once?'],
@@ -346,13 +346,13 @@ const WhereToGrowNext = (() => {
       title: 'Pick one place to grow',
       nextLabel: 'See my focus',
       intro: a => (tickedPlaces(a).length
-        ? 'The places where you ticked something come first, in the same order as always. You can pick any of the seven.'
+        ? 'Places where you ticked something are listed first. You can pick any of the seven.'
         : 'You didn’t tick anything, and that’s fine. Pick the place you’d most like to grow.'),
       fields: [
         { id: 'focus', type: 'custom', render: placePicker,
           validate: a => (a.focus ? [] : [{ errorId: 'err-focus', focusId: 'focus-0', message: 'Pick one place to grow.' }]) },
         { id: 'again', type: 'date', optional: true, label: 'When will you look at this again?',
-          hint: 'Four weeks out is filled in. Leave it blank if you’d rather not.', default: () => inFourWeeks() }
+          hint: 'We’ve filled in a date four weeks from today. Change it, or clear it if you’d rather not set one.', default: () => inFourWeeks() }
       ]
     }
   ];
