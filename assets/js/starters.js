@@ -140,6 +140,11 @@ window.PivotStarters = (() => {
       title: 'Learning Approach Picker', href: 'tools/learning-approach-picker/index.html',
       guide: { title: 'Check before you train', href: 'guides/check-before-you-train/index.html' },
       summary: 'Check whether training will fix it. Answer a few questions about the work, get the approach most likely to help and why, and print a short plan.'
+    },
+    conflict: {
+      title: 'Conflict Conversation Planner', href: 'tools/conflict-conversation-planner/index.html',
+      guide: { title: 'How much to step in', href: 'guides/how-much-to-step-in/index.html' },
+      summary: 'Plan how to help when two people you lead aren’t getting along. Get a suggested way to step in and why, plan what to say, and print a short plan.'
     }
   };
 
@@ -284,6 +289,7 @@ window.PivotStarters = (() => {
       questions: [
         { id: 'talk', type: 'choice', label: 'Who’s the conversation with?', options: [
           { value: 'team', label: 'Someone I lead.' },
+          { value: 'conflict', label: 'Two people I lead who aren’t getting along.' },
           { value: 'senior', label: 'My manager or senior leaders.' },
           { value: 'gotFeedback', label: 'Someone who gave me feedback.' },
           { value: 'unsure', label: 'I’m not sure.' }
@@ -292,11 +298,13 @@ window.PivotStarters = (() => {
       options: [
         tool('feedback', 'When you need to talk with someone about their work.'),
         tool('executiveAsk', 'When you need a decision from a manager or senior leaders.'),
-        tool('receivingFeedback', 'When someone gave you feedback and it’s still on your mind.')
+        tool('receivingFeedback', 'When someone gave you feedback and it’s still on your mind.'),
+        tool('conflict', 'When two people you lead aren’t getting along.')
       ],
       suggest(a) {
         switch (a.talk) {
           case 'team': return pick('feedback', 'Whether it’s praise, a concern, or a nudge to grow, the Feedback Conversation Planner suggests an approach and helps you plan what to say, what to ask, and how to follow up.');
+          case 'conflict': return pick('conflict', 'You don’t have to pick a side to help. The Conflict Conversation Planner asks a few questions, suggests how much to step in, and helps you plan what to say.');
           case 'senior': return pick('executiveAsk', 'You need a decision. The Executive Ask Builder helps you say the ask in one sentence, give just enough context, prepare for concerns, and close by asking again.');
           case 'gotFeedback': return pick('receivingFeedback', 'Before you go back to them, sort out what was said and what fits. The Receiving Feedback Reflection helps you plan a follow-up question and one thing to try. About 10 minutes.');
           case 'unsure': return pick('feedback', 'Start here. If the conversation is a request for a decision from senior leaders, use the Executive Ask Builder instead.');

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Two people you lead aren't getting along? Get a suggested way to step in, plan what to say, and pick a date to check back. A free Pivot Labs tool."><title>Conflict Conversation Planner | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="When two people you lead aren't getting along, plan how to help"><meta property="og:description" content="Two people you lead aren't getting along? Get a suggested way to step in, plan what to say, and pick a date to check back. A free Pivot Labs tool."><meta property="og:url" content="https://pivotlabsleadership.com/tools/conflict-conversation-planner/"><link rel="canonical" href="https://pivotlabsleadership.com/tools/conflict-conversation-planner/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/conflict-conversation-planner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Conflict Conversation Planner, a free tool from Pivot Labs: When two people you lead aren't getting along"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, the guided planner layout and the situation picker come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1200px}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:var(--intro-width);font-size:18px}
+.intro p.small{margin-top:8px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+.planner-field+.planner-field{margin-top:28px}
+
+/* The result */
+.copy-fallback{margin-top:12px}
+.copy-fallback label{display:block;font-weight:600}
+.copy-fallback textarea{width:100%;margin-top:6px}
+.plan-line{margin:6px 0 0}
+.plan-why{margin:6px 0 0}
+.brief ul{margin:8px 0 0;padding-left:22px}
+.brief li+li{margin-top:4px}
+.plan-link{margin:10px 0 0}
+.plan-say{margin:6px 0 0;padding:12px 16px;border-left:4px solid var(--teal);background:var(--teal-tint);border-radius:0 var(--radius) var(--radius) 0}
+
+.plan-label{margin:14px 0 0;font-weight:600}
+.plan-hr{margin:16px 0 0;padding:12px 16px;background:var(--amber-tint);border-left:4px solid var(--amber);border-radius:0 var(--radius) var(--radius) 0}
+.stop-box{margin-top:16px;padding:16px 24px;background:var(--amber-tint);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:var(--radius)}
+.stop-box h3{font-size:20px;margin:0 0 8px}
+.stop-box p{margin:0 0 12px}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .planner-page .brief-section-head{break-after:avoid}
+  .planner-page .plan-say{background:none;padding:4pt 0 4pt 10pt}
+  .planner-page .plan-hr{background:none;padding:4pt 0 4pt 10pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript><script src="../../assets/js/share-tool.js" defer></script></head><body class="planner-page"><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Conflict Conversation Planner</p>
+      <h1>When two people you lead aren’t getting along</h1>
+      <p>You don’t have to pick a side to help. Answer a few questions, and you’ll get a suggested way to step in, from light to hands-on. Then plan what to say and when to check back. Nothing you type is stored. It takes about 10 minutes.</p><p class="small guide-link">Want the picture first? <a href="../../guides/how-much-to-step-in/index.html" target="_blank" rel="noopener">See the visual guide<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> You don’t need names, and it’s best to leave out sensitive details. To keep your plan, print it or save it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>The Conflict Conversation Planner helps you plan how to help when two people you lead aren’t getting along. Your answers suggest one of five ways to step in, from light to hands-on, and you can choose another. It never asks you to judge either person, and it doesn’t ask for names.</p>
+    <p>There’s no single proven way to help two people who aren’t getting along. This tool draws on research about managers who step into disagreements at work. You can guide how a conversation goes, decide how it ends, or both, and the right amount depends on the situation. That idea comes from Blair Sheppard’s work, and A. R. Elangovan built on it with a way for managers to choose. Telling apart conflict about the work, about who does what, and about how people treat each other comes from Karen Jehn’s research. Describing the problem the way someone outside it would comes from Douglas Stone, Bruce Patton and Sheila Heen. Asking what matters to each person comes from Roger Fisher and William Ury. The rest is common practice. The wording is our own. Nothing you type is stored, and the same answers always give the same suggestion.</p>
+    <p class="small sources"><strong>Sources:</strong> de Wit, F. R. C., Greer, L. L., &amp; Jehn, K. A. (2012). The paradox of intragroup conflict: A meta-analysis. <cite>Journal of Applied Psychology, 97</cite>(2), 360–390. Elangovan, A. R. (1995). Managerial third-party dispute intervention: A prescriptive model of strategy selection. <cite>Academy of Management Review, 20</cite>(4), 800–830. Fisher, R., &amp; Ury, W. (1981). <cite>Getting to yes: Negotiating agreement without giving in</cite>. Houghton Mifflin. Jehn, K. A. (1995). A multimethod examination of the benefits and detriments of intragroup conflict. <cite>Administrative Science Quarterly, 40</cite>(2), 256–282. Jehn, K. A. (1997). A qualitative analysis of conflict types and dimensions in organizational groups. <cite>Administrative Science Quarterly, 42</cite>(3), 530–557. Jehn, K. A., Rispens, S., &amp; Thatcher, S. M. B. (2010). The effects of conflict asymmetry on work group and individual outcomes. <cite>Academy of Management Journal, 53</cite>(3), 596–616. Sheppard, B. H. (1984). Third party conflict intervention: A procedural framework. In B. M. Staw &amp; L. L. Cummings (Eds.), <cite>Research in organizational behavior</cite> (Vol. 6, pp. 141–190). JAI Press. Stone, D., Patton, B., &amp; Heen, S. (1999). <cite>Difficult conversations: How to discuss what matters most</cite>. Viking.</p>
+  </section>
+</main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../feedback-conversation-planner/index.html">Feedback Conversation Planner</a><span class="why">Plan a conversation with one person about their work.</span></li><li><a href="../role-clarity-builder/index.html">Role Clarity Builder</a><span class="why">Sort out who owns what, when roles overlap.</span></li><li><a href="../team-culture-check/index.html">Team Culture Check</a><span class="why">See whether the whole team feels safe to speak up.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your result. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="../../assets/js/situation-picker.js"></script><script src="content.js"></script><script src="start.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
