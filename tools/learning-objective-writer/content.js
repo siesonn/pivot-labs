@@ -430,6 +430,12 @@ const LearningObjectiveWriter = (() => {
 
       const before = section('Before you use them', null, api, '', 'before-use');
       before.append(list(beforeYouUse));
+      // Points to the next tool in the "Design learning that works" group. Screen only.
+      const next = el('p', 'objective-next no-print');
+      const link = el('a', null, 'Training Evaluation Planner');
+      link.href = '../training-evaluation-planner/index.html';
+      next.append(document.createTextNode('Next, plan how you’ll check them with the '), link, document.createTextNode('.'));
+      before.append(next);
       brief.append(before);
 
       const notes = el('section', 'brief-section');

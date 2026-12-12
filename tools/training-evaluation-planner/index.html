@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Plan how you’ll check a training, a workshop, or a skill you’re teaching, starting from what should change at work. A free Pivot Labs tool."><title>Training Evaluation Planner | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Plan how you’ll know the training worked"><meta property="og:description" content="Plan how you’ll check a training, a workshop, or a skill you’re teaching, starting from what should change at work. A free Pivot Labs tool."><meta property="og:url" content="https://pivotlabsleadership.com/tools/training-evaluation-planner/"><link rel="canonical" href="https://pivotlabsleadership.com/tools/training-evaluation-planner/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/training-evaluation-planner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Training Evaluation Planner, a free tool from Pivot Labs: How will you know the training worked?"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, and the guided planner layout come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1200px}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:var(--intro-width);font-size:18px}
+.intro p.small{margin-top:8px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+.planner-field+.planner-field{margin-top:28px}
+
+/* Rows: one card per thing people do at work, and per objective */
+.row-list{display:grid;gap:20px}
+.row-card{border:1px solid var(--card-line);border-radius:var(--radius);padding:16px 20px 20px}
+.row-card>fieldset{margin:0}
+.row-legend{font-size:19px;font-weight:700;margin-bottom:8px}
+.row-card .field{margin-top:16px}
+.row-card .field:first-of-type{margin-top:0}
+.row-card .field label{display:block;font-weight:600}
+.row-card .field input,.row-card .field select{width:100%}
+.who-set{margin:20px 0 0}
+.who-set>legend{font-weight:600}
+.who-options{grid-template-columns:1fr 1fr}
+.who-options label{padding:10px 12px}
+.row-remove,.row-add{margin-top:16px}
+p.row-add{margin-top:16px}
+.paste-wrap{margin-bottom:16px}
+.link-button{background:none;border:0;padding:4px 0;min-height:44px;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
+.link-button:hover{text-decoration-thickness:2px}
+.paste-box{margin-top:8px;padding:16px;border:1px solid var(--card-line);border-radius:var(--radius)}
+.paste-box label{display:block;font-weight:600}
+.paste-box textarea{margin:6px 0 12px}
+.paste-note:empty{display:none}
+.paste-note{margin:8px 0 0}
+.ask-status:empty{display:none}
+.ask-status{margin:8px 0 0;font-weight:600}
+.guide-options label:has(input:disabled){opacity:.55;cursor:not-allowed}
+
+/* The result */
+.copy-fallback{margin-top:12px}
+.copy-fallback label{display:block;font-weight:600}
+.copy-fallback textarea{width:100%;margin-top:6px}
+.plan-list{margin:8px 0 0;padding-left:1.4em}
+.plan-list>li+li{margin-top:12px}
+.plan-item{margin:0;font-weight:600}
+.plan-sub{margin:4px 0 0}
+.plan-label{margin:14px 0 0;font-weight:600}
+.plan-tip{margin:12px 0 0;font-style:italic}
+.plan-change{margin:8px 0 0}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .planner-page .brief-title{font-size:17pt;margin-bottom:4pt}
+  .planner-page .brief-brand{margin-bottom:8pt}
+  .planner-page .brief-section{margin-top:6pt;padding-top:4pt}
+  .planner-page .brief ul{margin-top:2pt}
+  .planner-page .brief li+li{margin-top:1pt}
+  .planner-page .brief-foot{margin-top:10pt;padding-top:6pt}
+  .planner-page .brief-foot p{margin-top:2pt}
+  .planner-page .brief-section h3{font-size:13pt}
+  .planner-page .brief-section-head{break-after:avoid}
+  .planner-page .plan-list>li{break-inside:avoid}
+  .planner-page .plan-list>li+li{margin-top:4pt}
+  .planner-page .plan-sub{margin-top:1pt}
+  .planner-page .plan-label{margin-top:5pt;break-after:avoid}
+  .planner-page .plan-tip{margin-top:4pt;font-size:9.5pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .who-options{grid-template-columns:1fr}
+  .row-card{padding:14px 14px 16px}
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript><script src="../../assets/js/share-tool.js" defer></script></head><body class="planner-page"><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Training Evaluation Planner</p>
+      <h1>How will you know the training worked?</h1>
+      <p>Plan how you’ll check a training, a workshop, or a skill you’re teaching. You’ll start with what should change at work, then work back to the session. It’s easiest to do before the training, but it helps after, too. Nothing you type is stored. It takes about 10 minutes.</p><p class="small guide-link">Want the picture first? <a href="../../guides/plan-the-check-first/index.html" target="_blank" rel="noopener">See the visual guide<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> To keep your result, print it or save it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>The Training Evaluation Planner helps you plan how you’ll know whether a training worked, before you run it. No one way of checking training is proven best. This tool uses four questions that most methods share, and plans them from the result back.</p>
+    <p>The four questions come from Donald Kirkpatrick’s work on evaluating training. Starting from the result, and planning support after the session, come from James and Wendy Kirkpatrick’s update of that work. The question about what success looks like to the people who asked draws on their idea of Return On Expectations. Return On Expectations is a service mark of Kirkpatrick Partners. This tool isn’t connected to or endorsed by Kirkpatrick Partners. Asking about use instead of enjoyment follows the training research listed in Sources. The “now and before” rating comes from George Howard’s work on how self-ratings shift. Looking for stories of what worked comes from Robert Brinkerhoff. The rest is common practice. This tool doesn’t put a dollar value on training. The wording is our own. Nothing you type is stored, and the same answers always give the same result.</p>
+    <p class="small sources"><strong>Sources:</strong> Blume, B. D., Ford, J. K., Baldwin, T. T., &amp; Huang, J. L. (2010). Transfer of training: A meta-analytic review. <cite>Journal of Management, 36</cite>(4), 1065–1105. Brinkerhoff, R. O. (2003). <cite>The success case method: Find out quickly what’s working and what’s not</cite>. Berrett-Koehler. Howard, G. S. (1980). Response-shift bias: A problem in evaluating interventions with pre/post self-reports. <cite>Evaluation Review, 4</cite>(1), 93–106. Kirkpatrick, D. L. (1959). Techniques for evaluating training programs. <cite>Journal of the American Society of Training Directors</cite>, article series, 1959 to 1960. Kirkpatrick, J. D., &amp; Kirkpatrick, W. K. (2010, August). ROE’s rising star. <cite>T+D</cite>, 34–38. Kirkpatrick, J. D., &amp; Kirkpatrick, W. K. (2016). <cite>Kirkpatrick’s four levels of training evaluation</cite>. ATD Press. Sitzmann, T., Brown, K. G., Casper, W. J., Ely, K., &amp; Zimmerman, R. D. (2008). A review and meta-analysis of the nomological network of trainee reactions. <cite>Journal of Applied Psychology, 93</cite>(2), 280–295.</p>
+  </section>
+</main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../learning-objective-writer/index.html">Learning Objective Writer</a><span class="why">Write what people will be able to do by the end, then paste it in here.</span></li><li><a href="../stakeholder-map/index.html">Stakeholder Map</a><span class="why">Map who cares about the results, and how to keep them in the loop.</span></li><li><a href="../development-options-finder/index.html?for=team">Development Options Finder</a><span class="why">Find low-cost ways to keep learning going after the session.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your result. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script src="start.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
