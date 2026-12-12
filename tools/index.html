@@ -37,7 +37,15 @@ h1{margin:8px 0 16px}
   h1{font-size:32px}
   .tool-index{grid-template-columns:minmax(0,1fr);gap:16px}
 }
-</style></head><body><a class="skip-link" href="#main">Skip to main content</a>
+/* Top-menu pages on the page tint (December 12, 2026, owner's call, UX option A): each group is an ivory panel with a faint shadow and a navy bar on its heading, same as Visual Guides and About. Screen only; print keeps the tan line on white. */
+@media screen{
+  .tool-index{gap:24px}
+  .tool-group{padding:22px 24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(36,57,92,.08)}
+  .tool-group h2{border-left:6px solid var(--navy);padding-left:12px;margin-bottom:10px;font-size:20px}
+  .tool-icon{background:var(--page-tint)}
+}
+@media screen and (max-width:740px){.tool-index{gap:16px}.tool-group{padding:18px 16px 12px}}
+</style></head><body class="tinted"><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="topbar"><a class="brand-name" href="../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../start/index.html">Start Here</a><a href="index.html" aria-current="page">All Tools</a><a href="../guides/index.html">Visual Guides</a><a href="../about/index.html">About</a></nav></div></header>
 <section class="page-hero" aria-labelledby="page-title"><div class="page-hero-inner"><div><h1 id="page-title">All Tools</h1><p class="lede">Already know what you need? Every tool, grouped by what you’re working on. Free, no account, and each one runs in your browser.</p></div><img class="page-hero-art" src="../assets/img/tools-header-spread.webp" alt="" width="1374" height="731"></div></section>
 <main id="main" tabindex="-1">

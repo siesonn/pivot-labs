@@ -28,6 +28,8 @@
   /* Surface tints: palette color mixed with Ivory. Navy text passes 8:1 or better on each. */
   --navy-tint:#E5E5E4;--slate-tint:#DCE0E1;--teal-tint:#D8E0DF;--mocha-tint:#ECE5DD;--amber-tint:#F1E6D8;--terracotta-tint:#EEE4DB;
   --hover-tint:#F0F1EE;--selected-tint:#EAECEA;
+  /* Page tint (December 12, 2026, owner's call, UX option A): the soft gray-blue behind the top-menu pages (Start Here, All Tools, Visual Guides, About) and home's "First time here?" band. Navy text on it is 9.92:1. */
+  --page-tint:#ECEEEB;
   /* Lines: decorative borders use Mocha tints; form controls use Slate (3.81:1 on Ivory) */
   --line:#E0D7CE;--card-line:#CABCB1;--control:#6C849C;
   /* Type */
@@ -44,6 +46,8 @@
 [hidden]{display:none!important}
 html{background:var(--ivory)}
 body{margin:0;background:var(--ivory);color:var(--navy);font:16px/1.5 var(--body)}
+/* Rule: pages you browse (the top menu) sit on the page tint with ivory panels; pages you work or read on (tools, guides, Find, 404) stay ivory. Opt in with class="tinted" on <body>. Screen only; print stays on white paper. */
+@media screen{body.tinted{background:var(--page-tint)}}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--navy);text-underline-offset:3px}
