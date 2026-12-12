@@ -369,6 +369,14 @@ const ReadinessMatrixBuilder = (() => {
     const ul = el('ul');
     USING.forEach(t => ul.append(el('li', null, t)));
     use.append(ul);
+    // On screen only: the next tool for a growth talk with one person (it scores no one here).
+    if (editable) {
+      const next = el('p', 'no-print');
+      const link = el('a', null, 'Readiness Conversation Planner');
+      link.href = '../readiness-conversation-planner/index.html';
+      next.append('Ready to talk with someone? The ', link, ' helps you prepare.');
+      use.append(next);
+    }
     brief.append(use);
 
     const foot = el('footer', 'brief-foot');

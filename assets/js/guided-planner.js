@@ -8,9 +8,11 @@
     GuidedPlanner.create(config)
 
   config
-    steps            [{ id, title, heading, intro, nextLabel, fields }]
+    steps            [{ id, title, heading, intro, nextLabel, showIf, fields }]
                      heading (optional) replaces the title above the step; the step list keeps the title.
                      nextLabel (optional) replaces "Continue" on that step's button.
+                     showIf(answers) (optional) leaves the step out of the list and the count unless it returns true.
+                     Its answers are kept, so the step comes back as it was if it's shown again.
     initialAnswers() the starting answers object (a fresh copy each time)
     resultTitle      label for the last item in the step list, for example "Your brief"
     finishLabel      text of the last step's button (optional, default "Review my brief")
@@ -74,14 +76,23 @@ const GuidedPlanner = (() => {
       undoLabel: $('undo-label'), undo: $('undo'), restart: $('restart'),
       dialog: $('restart-dialog'), confirm: $('confirm-restart'), cancel: $('cancel-restart')
     };
-    const total = cfg.steps.length;
+    // The steps shown right now. A step with showIf is left out until its answers call for it.
+    const shown = () => cfg.steps.filter(s => !s.showIf || s.showIf(answers));
+    let total = cfg.steps.length;
     let answers = cfg.initialAnswers();
     let current = 0;   // step index; total means the finished brief
     let furthest = 0;  // furthest step reached, so the step list can jump back to it
     let undoState = null;
     let statusTimer;
     let stepTitles = '';  // the step list as last drawn, so it is redrawn only when a title changes
-    const titles = () => cfg.steps.map(s => resolve(s.title, answers)).concat(cfg.resultTitle);
+    let steps = cfg.steps;
+    // Called before anything reads the steps, so the list, the count and the buttons follow the answers.
+    function sync() {
+      steps = shown();
+      total = steps.length;
+      if (current > total) current = total;
+    }
+    const titles = () => { sync(); return steps.map(s => resolve(s.title, answers)).concat(cfg.resultTitle); };
 
     function announce(message) {
       dom.status.textContent = message;
@@ -106,7 +117,7 @@ const GuidedPlanner = (() => {
       errorSlot,
       el,
       announce,
-      goTo: index => go(typeof index === 'string' ? cfg.steps.findIndex(s => s.id === index) : index),
+      goTo: index => { sync(); go(typeof index === 'string' ? steps.findIndex(s => s.id === index) : index); },
       restart: () => dom.dialog.showModal(),
       refresh: () => refresh()
     };
@@ -125,14 +136,15 @@ const GuidedPlanner = (() => {
       stepTitles = items.join('\n');
       items.forEach((title, i) => {
         const li = el('li');
-        const reached = i <= furthest;
+        // furthest can be past the end while steps are hidden; it comes back into range if they're shown again.
+        const reached = i <= Math.min(furthest, total);
         const node = el(reached ? 'button' : 'span', reached ? null : 'step-locked');
         if (reached) {
           node.type = 'button';
           node.addEventListener('click', () => go(i));
         }
         if (i === current) node.setAttribute('aria-current', 'step');
-        else if (reached && i < furthest) node.classList.add('step-done');
+        else if (reached && i < Math.min(furthest, total)) node.classList.add('step-done');
         const num = el('span', 'step-num', i < total ? String(i + 1) : '✓');
         num.setAttribute('aria-hidden', 'true');
         const label = el('span', 'step-title', title);
@@ -202,7 +214,7 @@ const GuidedPlanner = (() => {
     }
 
     function renderStep() {
-      const step = cfg.steps[current];
+      const step = steps[current];
       step.fields.forEach(f => {
         // keepEmpty: fill only before the first visit (answer is null), so clearing every box stays cleared.
         const unset = f.keepEmpty ? answers[f.id] === null : isEmpty(answers[f.id]);
@@ -233,7 +245,7 @@ const GuidedPlanner = (() => {
     }
 
     function nextLabel() {
-      const step = cfg.steps[current];
+      const step = steps[current];
       if (step.nextLabel) return resolve(step.nextLabel, answers);
       return current === total - 1 ? (cfg.finishLabel || 'Review my brief') : 'Continue';
     }
@@ -244,10 +256,13 @@ const GuidedPlanner = (() => {
       showRestart();
       if (titles().join('\n') !== stepTitles) renderSteps();
       if (current >= total) return;
+      // The step count can change as answers show or hide steps.
+      const count = 'Step ' + (current + 1) + ' of ' + total;
+      if (dom.count.textContent !== count) dom.count.textContent = count;
       // The button label can depend on answers (for example a stage name typed on this step).
       const label = nextLabel();
       if (dom.next.textContent !== label) dom.next.textContent = label;
-      cfg.steps[current].fields.forEach(f => {
+      steps[current].fields.forEach(f => {
         const wrap = dom.fields.querySelector('[data-field="' + f.id + '"]');
         if (!wrap) return;
         if (f.showIf) wrap.hidden = !f.showIf(answers);
@@ -258,7 +273,7 @@ const GuidedPlanner = (() => {
 
     function stepErrors(index) {
       const errors = [];
-      cfg.steps[index].fields.forEach(f => {
+      steps[index].fields.forEach(f => {
         if (f.showIf && !f.showIf(answers)) return;
         if (f.type === 'custom') {
           if (f.validate) errors.push(...f.validate(answers));
@@ -299,6 +314,7 @@ const GuidedPlanner = (() => {
     }
 
     function go(index, focus = true) {
+      sync();
       if (index < 0 || index > total) return;
       dom.status.textContent = '';
       if (index === total) {
@@ -331,6 +347,7 @@ const GuidedPlanner = (() => {
     }
 
     function render() {
+      sync();
       const done = current === total;
       dom.head.hidden = done;
       dom.form.hidden = done;
@@ -348,7 +365,7 @@ const GuidedPlanner = (() => {
     function readInput(e) {
       const key = e.target.dataset.answer;
       if (!key) return;
-      const field = cfg.steps[current].fields.find(f => f.id === key);
+      const field = steps[current].fields.find(f => f.id === key);
       if (field.type === 'multi') {
         answers[key] = [...dom.fields.querySelectorAll('[data-answer="' + key + '"]:checked')].map(n => n.value);
       } else answers[key] = e.target.value;
@@ -363,6 +380,7 @@ const GuidedPlanner = (() => {
     dom.form.addEventListener('change', e => { if (e.target.type === 'radio' || e.target.type === 'checkbox') readInput(e); });
     dom.form.addEventListener('submit', e => {
       e.preventDefault();
+      sync();
       const errors = stepErrors(current);
       if (errors.length) { showErrors(errors); return; }
       go(current + 1);

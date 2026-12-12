@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Get ready to talk with someone you lead about how they’re growing, using their role’s readiness matrix. Note what you’ve seen and what you haven’t seen yet, plan what to ask, and print a page for them too."><title>Readiness Conversation Planner | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Get ready for a growth talk with someone you lead"><meta property="og:description" content="Get ready to talk with someone you lead about how they’re growing, using their role’s readiness matrix. Note what you’ve seen and what you haven’t seen yet, plan what to ask, and print a page for them too."><meta property="og:url" content="https://pivotlabsleadership.com/tools/readiness-conversation-planner/"><link rel="canonical" href="https://pivotlabsleadership.com/tools/readiness-conversation-planner/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/readiness-conversation-planner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Readiness Conversation Planner, a free tool from Pivot Labs: Get ready for a growth talk with someone you lead"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, and the guided planner layout come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1200px}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:var(--intro-width);font-size:18px}
+.intro p.guide-link{margin-top:8px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+
+/* Step 1: before you start */
+.prep{max-width:680px}
+.prep section{margin-top:24px}
+.prep h3{margin:0 0 4px;font-family:var(--body);font-size:18px;font-weight:700}
+.prep p{margin:0}
+.prep ul{margin:4px 0 0;padding-left:22px}
+.prep li+li{margin-top:4px}
+
+
+/* Stage steps */
+.behavior-list{display:grid;gap:8px;margin-top:8px}
+.behavior-row{display:flex;gap:8px;align-items:center}
+.behavior-row input{flex:1 1 auto}
+.behavior-remove{flex:0 0 auto}
+.behavior-add{margin-top:12px}
+p.behavior-add{margin-top:12px}
+.partial-print{margin:16px 0 0}
+.link-button{min-height:44px;padding:0;border:0;background:none;color:var(--navy);font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link-button:hover{text-decoration-thickness:2px}
+
+/* The plan and their page */
+.matrix-remind{margin:24px 0 0;font-size:17px}
+.brief dd ul{margin:2px 0 0}
+.name-role{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:4px}
+.name-line{display:none}
+.name-line:not(.print-inline){display:inline}
+.write-line{display:inline-block;width:2.4in;max-width:60vw;margin-left:6px;border-bottom:1px solid var(--card-line);vertical-align:baseline;height:1em}
+.role-line .write-line{display:none}
+.role-line .write-line.always{display:inline-block}
+.check-line{margin-top:16px!important;padding:8px 12px;background:var(--selected-tint);border-left:4px solid var(--navy);border-radius:var(--radius)}
+.view-label{margin:40px 0 0}
+.view-page{margin-top:8px}
+.view-intro{font-size:17px}
+.view-questions{margin:16px 0 0;padding-left:24px}
+.view-questions li+li{margin-top:16px}
+.view-q{margin:0!important;font-weight:700}
+.view-lines div{height:32px}
+.not-filled{color:var(--slate);font-style:italic}
+#partial-brief{display:none}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .screen-only{display:none!important}
+  .name-line.print-inline{display:inline}
+  .write-line{width:2.4in;max-width:none;border-bottom-color:#a8a8a8}
+  .role-line .write-line{display:inline-block}
+  /* Two stages with three notes each fit one Letter page; four stages run to two */
+  .planner-page .plan-page{font-size:10.5pt;line-height:1.25}
+  .planner-page .plan-page .brief-title{font-size:18pt;margin:2pt 0 4pt}
+  .planner-page .plan-page .brief-brand{margin-bottom:8pt}
+  .planner-page .plan-page .brief-section{margin-top:8pt;padding-top:5pt}
+  .planner-page .plan-page .brief-section h3{font-size:13pt}
+  .planner-page .plan-page dl{margin-top:2pt}
+  .planner-page .plan-page dt{margin-top:4pt}
+  .planner-page .plan-page li+li{margin-top:1pt}
+  .planner-page .plan-page .brief-lines{margin-top:2pt}
+  .planner-page .plan-page .brief-lines div{height:18pt}
+  .planner-page .plan-page .brief-foot{margin-top:8pt;padding-top:4pt}
+  .check-line{background:#fff;border:1px solid #a8a8a8;border-left:3pt solid var(--navy);padding:4pt 8pt}
+  /* Their page always starts on a new sheet and fits on one */
+  .view-page{break-before:page;margin-top:0}
+  .planner-page .view-page{font-size:11pt}
+  .planner-page .view-page .brief-brand{margin-bottom:8pt}
+  .planner-page .view-page .brief-title{font-size:20pt;margin:2pt 0 4pt}
+  .planner-page .view-page p.view-intro{margin-top:8pt;font-size:11pt}
+  .view-questions{margin-top:8pt}
+  .view-questions li{break-inside:avoid}
+  .view-questions li+li{margin-top:6pt}
+  .planner-page .view-page .brief-lines{margin-top:0}
+  .planner-page .view-page .brief-lines div{height:21pt}
+  .planner-page .view-page .brief-foot{margin-top:10pt;padding-top:6pt}
+  /* The three print buttons: both pages, the plan only, or their page only */
+  body.print-plan-only .view-page{display:none!important}
+  body.print-view-only .plan-page{display:none!important}
+  body.print-view-only .view-page{break-before:auto}
+  /* "Print what you have so far" prints the plan in place of the step */
+  body.print-partial #planner-step-head,body.print-partial #planner-form,body.print-partial #planner-result{display:none!important}
+  body.print-partial #partial-brief{display:block}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript><script src="../../assets/js/share-tool.js" defer></script></head><body class="planner-page"><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Readiness Conversation Planner</p>
+      <h1>Get ready to talk with someone about how they’re growing</h1>
+      <p>Bring the readiness matrix for their role. You’ll note what you’ve seen them do, what you haven’t seen yet, and what to ask. Then print your plan and a page for them. Nothing here rates anyone, and nothing you type is stored.</p><p class="small guide-link">Want the picture first? <a href="../../guides/compare-notes-on-growth/index.html" target="_blank" rel="noopener">See the visual guide<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>This takes about 20 minutes.</strong> Nothing is saved, so keep this tab open until you’ve printed your plan or saved it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+        <p class="partial-print no-print" id="partial-print" hidden><button class="link-button" type="button" id="partial-print-button">Print what you have so far</button></p>
+      </form>
+      <div id="planner-result" hidden></div>
+      <div id="partial-brief"></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>This planner builds on Pivot Labs’ own readiness framework, the same one behind the Readiness Matrix Builder. It helps you get ready to talk with someone about how they’re growing in their role, based on what you’ve seen them do.</p>
+    <p>It draws on the idea of Return on Expectations from Jim and Wendy Kirkpatrick: judge growth by whether it meets what people expected, not only by a dollar figure. Return on Expectations is a service mark of Kirkpatrick Partners. This tool isn’t connected to or endorsed by them.</p>
+    <p>Asking for the other person’s view first is common practice. Nothing you type is stored.</p>
+  </section>
+</main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../readiness-matrix-builder/index.html">Readiness Matrix Builder</a><span class="why">Build the matrix for their role first.</span></li><li><a href="../development-options-finder/index.html">Development Options Finder</a><span class="why">Find ways someone could learn and grow.</span></li><li><a href="../feedback-conversation-planner/index.html">Feedback Conversation Planner</a><span class="why">Plan a conversation with one person about their work.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears everything you typed.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Cancel</button><button class="btn primary" type="button" id="confirm-restart">Yes, start over</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script src="start.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

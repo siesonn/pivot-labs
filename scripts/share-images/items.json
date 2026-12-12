@@ -29,7 +29,8 @@
   "learning-objective-writer": ["Learning Objective Writer", "Write learning objectives you can check"],
   "training-evaluation-planner": ["Training Evaluation Planner", "Plan how you’ll know the training worked"],
   "learning-approach-picker": ["Learning Approach Picker", "Is training the answer? Check before you build it"],
-  "conflict-conversation-planner": ["Conflict Conversation Planner", "Two people you lead not getting along? Plan how to help"]
+  "conflict-conversation-planner": ["Conflict Conversation Planner", "Two people you lead not getting along? Plan how to help"],
+  "readiness-conversation-planner": ["Readiness Conversation Planner", "Get ready for a growth talk with someone you lead"]
  },
  "guides": {
   "urgent-vs-important": ["Urgent vs important", "Sort urgent from important in two questions"],
@@ -61,6 +62,7 @@
   "name-what-theyll-do": ["Name what they’ll do", "Write learning objectives you can see and check"],
   "plan-the-check-first": ["Plan the check first", "Plan how you’ll know the training worked"],
   "check-before-you-train": ["Check before you train", "Is training the answer? Check before you build it"],
-  "how-much-to-step-in": ["How much to step in", "When two people you lead aren’t getting along"]
+  "how-much-to-step-in": ["How much to step in", "When two people you lead aren’t getting along"],
+  "compare-notes-on-growth": ["Compare notes on growth", "Talk about growth from what you’ve both seen"]
  }
 }

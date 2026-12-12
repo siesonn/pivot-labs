@@ -145,6 +145,12 @@ window.PivotStarters = (() => {
       title: 'Conflict Conversation Planner', href: 'tools/conflict-conversation-planner/index.html',
       guide: { title: 'How much to step in', href: 'guides/how-much-to-step-in/index.html' },
       summary: 'Plan how to help when two people you lead aren’t getting along. Get a suggested way to step in and why, plan what to say, and print a short plan.'
+    },
+    // On All Tools only for now (owner's call, December 12, 2026): no Find page answer yet.
+    readinessTalk: {
+      title: 'Readiness Conversation Planner', href: 'tools/readiness-conversation-planner/index.html',
+      guide: { title: 'Compare notes on growth', href: 'guides/compare-notes-on-growth/index.html' },
+      summary: 'Plan a growth talk with someone you lead, using their role’s readiness matrix. Note what you’ve seen and what’s next, and print a page for them too.'
     }
   };
 
