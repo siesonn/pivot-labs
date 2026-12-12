@@ -24,7 +24,8 @@ const LearningObjectiveWriter = (() => {
 
   const tools = {
     rootCause: { name: 'Root Cause Finder', href: '../root-cause-finder/index.html' },
-    roleClarity: { name: 'Role Clarity Builder', href: '../role-clarity-builder/index.html' }
+    roleClarity: { name: 'Role Clarity Builder', href: '../role-clarity-builder/index.html' },
+    learningApproach: { name: 'Learning Approach Picker', href: '../learning-approach-picker/index.html' }
   };
 
   // Step 1: what's behind the need. Three answers point away from training, gently.
@@ -35,7 +36,7 @@ const LearningObjectiveWriter = (() => {
     { value: 'clear', label: 'They know how, but it isn’t clear what’s expected.',
       line: 'Training may not fix this, but clear expectations might.', tool: 'roleClarity' },
     { value: 'unsure', label: 'I’m not sure yet.',
-      line: 'That’s worth finding out first. Ask two or three people who’ll be there what gets in the way today.' }
+      line: 'That’s worth finding out first.', tool: 'learningApproach' }
   ];
   const need = a => needs.find(n => n.value === a.need);
   const needLine = a => {

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Someone asked for training? Check whether training will fix it. Answer a few questions and get the approach most likely to help. A free Pivot Labs tool."><title>Learning Approach Picker | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Is training the answer? Check before you build it"><meta property="og:description" content="Someone asked for training? Check whether training will fix it. Answer a few questions and get the approach most likely to help. A free Pivot Labs tool."><meta property="og:url" content="https://pivotlabsleadership.com/tools/learning-approach-picker/"><link rel="canonical" href="https://pivotlabsleadership.com/tools/learning-approach-picker/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/learning-approach-picker.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learning Approach Picker, a free tool from Pivot Labs: Is training the answer?"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, the guided planner layout and the situation picker come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1200px}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:var(--intro-width);font-size:18px}
+.intro p.small{margin-top:8px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+.planner-field+.planner-field{margin-top:28px}
+
+/* The result */
+.copy-fallback{margin-top:12px}
+.copy-fallback label{display:block;font-weight:600}
+.copy-fallback textarea{width:100%;margin-top:6px}
+.plan-line{margin:6px 0 0}
+.plan-why{margin:6px 0 0}
+.brief ul{margin:8px 0 0;padding-left:22px}
+.brief li+li{margin-top:4px}
+.plan-link{margin:10px 0 0}
+.plan-say{margin:6px 0 0;padding:12px 16px;border-left:4px solid var(--teal);background:var(--teal-tint);border-radius:0 var(--radius) var(--radius) 0}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .planner-page .brief-section-head{break-after:avoid}
+  .planner-page .plan-say{background:none;padding:4pt 0 4pt 10pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript><script src="../../assets/js/share-tool.js" defer></script></head><body class="planner-page"><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Learning Approach Picker</p>
+      <h1>Is training the answer?</h1>
+      <p>Someone asked for training, or you’re thinking about it. Answer a few questions about the work, and you’ll get the approach most likely to help. Sometimes that’s training. Often it’s something quicker. Nothing you type is stored. It takes about 5 minutes.</p><p class="small guide-link">Want the picture first? <a href="../../guides/check-before-you-train/index.html" target="_blank" rel="noopener">See the visual guide<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> To keep your result, print it or save it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>The Learning Approach Picker helps you decide whether training will fix a problem, or whether something quicker will. There’s no one proven way to decide. This tool asks the questions most methods share, in the order they usually come.</p>
+    <p>Asking whether people could do it if they really had to, and checking expectations, obstacles and feedback before skills, comes from Robert Mager and Peter Pipe’s work on performance problems. Looking at information, tools and what happens when people do it right comes from Thomas Gilbert. When a job aid fits comes from Allison Rossett and Lisa Schafer. The feedback and follow-through tips draw on the research listed in Sources. The rest is common practice. The wording is our own. Nothing you type is stored, and the same answers always give the same suggestion.</p>
+    <p class="small sources"><strong>Sources:</strong> Blume, B. D., Ford, J. K., Baldwin, T. T., &amp; Huang, J. L. (2010). Transfer of training: A meta-analytic review. <cite>Journal of Management, 36</cite>(4), 1065–1105. Gilbert, T. F. (1978). <cite>Human competence: Engineering worthy performance</cite>. McGraw-Hill. Kluger, A. N., &amp; DeNisi, A. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. <cite>Psychological Bulletin, 119</cite>(2), 254–284. Mager, R. F., &amp; Pipe, P. (1997). <cite>Analyzing performance problems, or You really oughta wanna</cite>. Center for Effective Performance. (First published 1970.) Rossett, A., &amp; Schafer, L. (2007). <cite>Job aids and performance support: Moving from knowledge in the classroom to knowledge everywhere</cite>. Pfeiffer.</p>
+  </section>
+</main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../learning-objective-writer/index.html">Learning Objective Writer</a><span class="why">If training is the answer, write what people will be able to do by the end.</span></li><li><a href="../training-evaluation-planner/index.html">Training Evaluation Planner</a><span class="why">Plan how you’ll know it worked, starting from what should change at work.</span></li><li><a href="../root-cause-finder/index.html">Root Cause Finder</a><span class="why">Dig into what’s getting in the way when it’s how the work is set up.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your result. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="../../assets/js/situation-picker.js"></script><script src="content.js"></script><script src="start.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

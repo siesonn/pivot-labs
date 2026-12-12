@@ -27,7 +27,8 @@
   "where-to-grow-next": ["Where to Grow Next", "Where do you want to grow next as a leader?"],
   "role-fit-reflection": ["Role Fit Reflection", "How well does your role fit right now?"],
   "learning-objective-writer": ["Learning Objective Writer", "Write learning objectives you can check"],
-  "training-evaluation-planner": ["Training Evaluation Planner", "Plan how you’ll know the training worked"]
+  "training-evaluation-planner": ["Training Evaluation Planner", "Plan how you’ll know the training worked"],
+  "learning-approach-picker": ["Learning Approach Picker", "Is training the answer? Check before you build it"]
  },
  "guides": {
   "urgent-vs-important": ["Urgent vs important", "Sort urgent from important in two questions"],
@@ -57,6 +58,7 @@
   "pick-one-place-to-grow": ["Pick one place to grow", "Can’t work on everything? Pick one place to grow"],
   "three-ways-a-role-fits": ["Three ways a role fits", "Does your role still fit? Look at it three ways"],
   "name-what-theyll-do": ["Name what they’ll do", "Write learning objectives you can see and check"],
-  "plan-the-check-first": ["Plan the check first", "Plan how you’ll know the training worked"]
+  "plan-the-check-first": ["Plan the check first", "Plan how you’ll know the training worked"],
+  "check-before-you-train": ["Check before you train", "Is training the answer? Check before you build it"]
  }
 }

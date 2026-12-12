@@ -135,6 +135,11 @@ window.PivotStarters = (() => {
       title: 'Role Risk Map', href: 'tools/role-risk-map/index.html',
       guide: { title: 'Cover before you need it', href: 'guides/cover-before-you-need-it/index.html' },
       summary: 'Map the key roles on your team. Place each by how much an empty seat would hurt and how hard the work is to cover, get a next step for each, and print your map.'
+    },
+    learningApproach: {
+      title: 'Learning Approach Picker', href: 'tools/learning-approach-picker/index.html',
+      guide: { title: 'Check before you train', href: 'guides/check-before-you-train/index.html' },
+      summary: 'Check whether training will fix it. Answer a few questions about the work, get the approach most likely to help and why, and print a short plan.'
     }
   };
 
@@ -334,18 +339,21 @@ window.PivotStarters = (() => {
             { value: 'process', label: 'A process, handoff, or tool keeps breaking down.' },
             { value: 'fires', label: 'The same urgent problem keeps landing on my desk.' },
             { value: 'person', label: 'It’s about one person’s work, and it has come up more than once.' },
+            { value: 'training', label: 'People still aren’t doing it, and training has come up.' },
             { value: 'unsure', label: 'I’m not sure yet.' }
           ] }
       ],
       options: [
         tool('rootCause', 'When a process, handoff, or tool is part of the problem.'),
-        tool('feedback', 'When it’s about one person’s work, and it has come up more than once.')
+        tool('feedback', 'When it’s about one person’s work, and it has come up more than once.'),
+        tool('learningApproach', 'When people still aren’t doing it, and training has come up.')
       ],
       suggest(a) {
         switch (a.wrong) {
           case 'process': return pick('rootCause', 'The Root Cause Finder suggests a method that fits your problem, helps you find the cause, and ends with a fix and a way to check it worked.');
           case 'fires': return pick('rootCause', 'When the same fire keeps coming back, the cause is usually upstream. The Root Cause Finder helps you find it and plan a fix that lasts.');
           case 'person': return pick('feedback', 'A repeat issue with one person’s work calls for a conversation, not a guess. The Feedback Conversation Planner helps you describe what you’ve seen, ask what’s getting in the way, and agree on next steps. If a process or tool is part of it, it points you to the Root Cause Finder.');
+          case 'training': return pick('learningApproach', 'Before anyone builds a course, it helps to know whether training will fix it. Sometimes it will. Often something quicker works better, and this tool helps you find which.');
           case 'unsure': return pick('rootCause', 'Start with what happened and what should have happened. The Root Cause Finder suggests a method from your answers and keeps the focus on what failed, not who.');
           default: return null;
         }
