@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Look at how your own role fits with the Pivot Labs Role Fit Reflection. Respond to twelve short lines about knowing the work, wanting it, and having room to do it. Then leave with questions to ask yourself and one small thing to try."><title>Role Fit Reflection | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="How well does your role fit right now?"><meta property="og:description" content="Look at how your own role fits with the Pivot Labs Role Fit Reflection. Respond to twelve short lines about knowing the work, wanting it, and having room to do it. Then leave with questions to ask yourself and one small thing to try."><meta property="og:url" content="https://pivotlabsleadership.com/tools/role-fit-reflection/"><link rel="canonical" href="https://pivotlabsleadership.com/tools/role-fit-reflection/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/tools/role-fit-reflection.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Role Fit Reflection, a free tool from Pivot Labs: How well does your role fit right now?"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css"><style>
+/* Shared fonts, colors, header, buttons, form fields, and the guided planner layout come from assets/css/pivot-labs.css. Styles below are for this tool. */
+.topbar{max-width:1200px}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h1{margin:8px 0 16px}
+.intro p{margin:0;max-width:var(--intro-width);font-size:18px}
+.intro p.small{margin-top:8px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
+.planner-field+.planner-field{margin-top:28px}
+
+/* Steps 2 to 4: each line is a fieldset with three answers in one row. On phones the row sits under the line. */
+.planner-field[data-field^="l"] legend{font-weight:600}
+.planner-field[data-field^="l"] .guide-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.planner-field[data-field^="l"] .guide-options label{align-items:center;padding:10px 12px}
+.planner-field[data-field^="l"]+.planner-field[data-field^="l"]{margin-top:24px}
+
+/* The result */
+.brief dd{white-space:normal}
+.brief .fit-part dd ul li+li{margin-top:4px}
+.brief .fit-snapshot{margin-top:4px;font-style:italic}
+.brief .fit-well,.brief .fit-talk-line{margin:8px 0 0}
+
+/* Status and undo float at the bottom of the screen so they stay visible on a long page */
+#status,#undo-bar{position:fixed;left:50%;transform:translateX(-50%);z-index:5;margin:0;box-shadow:0 8px 24px rgba(36,57,92,.25)}
+#status{bottom:16px}
+#undo-bar{bottom:64px}
+#status:empty+#undo-bar{bottom:16px}
+
+@media print{
+  @page{size:letter portrait;margin:.5in}
+  html{background:#fff}
+  .planner-page .brief-title{font-size:17pt;margin-bottom:4pt}
+  .planner-page .brief-brand{margin-bottom:8pt}
+  .planner-page .brief-section{margin-top:6pt;padding-top:4pt}
+  .planner-page .brief ul{margin-top:2pt}
+  .planner-page .brief li+li{margin-top:1pt}
+  .planner-page .brief-foot{margin-top:10pt;padding-top:6pt}
+  .planner-page .brief-foot p{margin-top:2pt}
+  .planner-page .brief-section h3{font-size:13pt}
+  .planner-page .brief-section-head{break-after:avoid}
+  .planner-page .brief dt{margin-top:4pt;break-after:avoid}
+  .planner-page .brief dd{break-inside:avoid}
+  .planner-page .brief-lines div{height:18pt}
+  .planner-page .brief-lines div:nth-child(3){display:none}
+  .planner-page .brief .fit-part dt{margin-top:3pt}
+  .planner-page .brief .fit-part dd ul li+li{margin-top:0}
+  .planner-page .brief .fit-well,.planner-page .brief .fit-talk-line{margin-top:3pt}
+  .planner-page .brief .fit-snapshot{margin-top:2pt}
+}
+
+@media(max-width:1000px){
+  .topbar{padding:16px 24px}
+  main{padding:32px 24px 40px}
+  .intro{flex-direction:column;align-items:flex-start}
+  h1{font-size:36px}
+}
+@media(max-width:740px){
+  .planner-field[data-field^="l"] .guide-options{gap:6px}
+  .planner-field[data-field^="l"] .guide-options label{gap:6px;padding:10px 6px;font-size:14px;line-height:1.25}
+  .topbar{padding:12px 16px}
+  main{padding:24px 16px 32px}
+  h1{font-size:32px}
+  .intro{gap:16px}
+}
+</style><noscript><style>.planner-page .share,.planner-page .about,.planner-page .tool-footer{display:block!important}</style></noscript><script src="../../assets/js/share-tool.js" defer></script></head><body class="planner-page"><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html" aria-current="page">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Role Fit Reflection</p>
+      <h1>How well does your role fit right now?</h1>
+      <p>Look at your role three ways: whether you know what it asks, whether you want the work, and whether you have room to do it. You’ll leave with a few questions and one small thing to try. It’s just for you. There’s no score, and nothing is stored. It takes about 5 minutes.</p><p class="small">This isn’t a test, and it won’t tell you to stay or go. It’s about your own role, not anyone else’s.</p><p class="small guide-link">Want the picture first? <a href="../../guides/three-ways-a-role-fits/index.html" target="_blank" rel="noopener">See the visual guide<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="restart" hidden>Start over</button></div>
+  </section>
+  <div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Your entries clear when you refresh or close this page.</strong> To keep your result, print it or save it as a PDF.</div></div>
+  <div class="planner-layout">
+    <nav class="planner-progress" aria-label="Planner steps"><ol class="planner-steps" id="planner-steps"></ol></nav>
+    <section class="planner-panel" aria-labelledby="planner-title">
+      <div class="planner-step-head" id="planner-step-head">
+        <p class="eyebrow" id="planner-count"></p>
+        <h2 id="planner-title"></h2>
+        <p class="planner-intro" id="planner-intro"></p>
+      </div>
+      <form id="planner-form" novalidate>
+        <div id="planner-fields"></div>
+        <div class="planner-nav"><button class="btn" type="button" id="planner-back">Back</button><button class="btn primary" type="submit" id="planner-next">Continue</button></div>
+      </form>
+      <div id="planner-result" hidden></div>
+    </section>
+  </div>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this tool</h2>
+    <p>Role Fit Reflection is a private look at how your own role fits you right now. It looks at three parts: knowing the work, wanting the work, and having room to do it. Each line is about the last few months, not a label for who you are. It never adds up your answers, never calls a role right or wrong for you, and never tells you to stay or go.</p>
+    <p>The three parts follow an idea Gino Wickman describes in <cite>Traction</cite> and teaches through EOS Worldwide. GWC and EOS are marks of EOS Worldwide, and this tool isn’t connected to or endorsed by them. The lines, questions and wording are our own. Nothing you type is stored, and the same answers always give the same result.</p>
+    <p class="small sources"><strong>Source:</strong> Wickman, G. (2012). <cite>Traction: Get a grip on your business</cite> (Expanded ed.). BenBella Books.</p>
+  </section>
+</main><footer class="tool-footer"><div class="share-tool" hidden><p>Know someone who could use this?</p><button type="button" class="btn">Copy link to this tool</button><span class="visually-hidden" aria-live="polite"></span><input type="text" readonly hidden aria-label="Link to this tool"></div><section class="related" aria-labelledby="related-title"><h2 id="related-title">Related tools</h2><ul><li><a href="../where-to-grow-next/index.html">Where to Grow Next</a><span class="why">Pick one place to grow as a leader this month.</span></li><li><a href="../managing-or-leading-check/index.html">Managing or Leading Check</a><span class="why">See where your work runs through you, and one small thing to change.</span></li><li><a href="../development-options-finder/index.html?for=me">Development Options Finder</a><span class="why">Find one way to grow that fits your week.</span></li></ul></section><p class="feedback-line">Did this help? Tell us what worked and what didn’t. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="footer-links small">Pivot Labs · <em>Navigating Everyday Leadership</em> · <a href="../../">Home</a> · <a href="../index.html">All Tools</a> · <a href="../../guides/index.html">Visual Guides</a></p></footer>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="undo-bar" hidden><span id="undo-label"></span><button class="btn" type="button" id="undo">Undo</button></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>This clears every answer and your result. You can undo it until you start entering new answers.</p><div class="dialog-actions"><button class="btn" type="button" id="cancel-restart" autofocus>Keep working</button><button class="btn primary" type="button" id="confirm-restart">Clear my answers</button></div></dialog>
+<script src="../../assets/js/guided-planner.js"></script><script src="content.js"></script><script src="start.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

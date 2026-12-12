@@ -24,7 +24,8 @@
   "readiness-matrix-builder": ["Readiness Matrix Builder", "Map what ready looks like for a role"],
   "johari-window": ["Johari Window", "What do others see in you?"],
   "emotion-wheel": ["Emotion Wheel", "Name what you’re feeling, then decide what’s next"],
-  "where-to-grow-next": ["Where to Grow Next", "Where do you want to grow next as a leader?"]
+  "where-to-grow-next": ["Where to Grow Next", "Where do you want to grow next as a leader?"],
+  "role-fit-reflection": ["Role Fit Reflection", "How well does your role fit right now?"]
  },
  "guides": {
   "urgent-vs-important": ["Urgent vs important", "Sort urgent from important in two questions"],
@@ -51,6 +52,7 @@
   "listen-make-sense-then-act": ["Listen, make sense, then act", "New role or a big change? Plan your first three months"],
   "ask-first-ask-again": ["Ask first, ask again", "Need a decision from senior leaders? Lead with the ask"],
   "four-ways-to-decide": ["Four ways to decide", "Not sure how to decide? Find the way that fits"],
-  "pick-one-place-to-grow": ["Pick one place to grow", "Can’t work on everything? Pick one place to grow"]
+  "pick-one-place-to-grow": ["Pick one place to grow", "Can’t work on everything? Pick one place to grow"],
+  "three-ways-a-role-fits": ["Three ways a role fits", "Does your role still fit? Look at it three ways"]
  }
 }
