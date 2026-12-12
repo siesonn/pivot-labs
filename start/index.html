@@ -90,6 +90,20 @@ h1{margin:0 0 16px}
 .hero{grid-template-columns:minmax(0,1fr)}.hero .lead{max-width:none}
 .start{margin-top:40px}
 @media(max-width:740px){.start{margin-top:24px}}
+/* New to leading band (December 12, 2026, owner's pick B): under the six tiles, for someone with no team yet or who wants to lead one day. Reuses the .band look with no picture column; four links, each with a short why. Shareable as start/#new-to-leading. */
+.band.starter{display:block;margin-top:32px;padding:24px 28px;scroll-margin-top:16px}
+.band.starter h2{margin:0 0 6px;font-size:26px}
+.band.starter>p{margin:0 0 16px;max-width:none}
+.starter-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.starter-links li{display:flex;flex-direction:column;gap:2px}
+.starter-links a{font-weight:700}
+.starter-links span{font-size:15px}
+.band.starter .also{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--teal);font-size:15px}
+@media(max-width:740px){
+  .band.starter{padding:16px}
+  .band.starter h2{font-size:21px}
+  .starter-links{grid-template-columns:minmax(0,1fr);gap:12px}
+}
 /* Top-menu pages on the page tint (December 12, 2026, owner's call, UX option A): tiles stay ivory with the same faint shadow as the guide cards. Screen only. */
 @media screen{
   .tile a{box-shadow:0 1px 2px rgba(36,57,92,.08)}
@@ -149,6 +163,17 @@ h1{margin:0 0 16px}
 </svg></div><div class="txt"><h3>I have a decision to make</h3><p>Find a way to decide that fits, see who to bring along, plan cover for key roles, and leave with a record of what you decided and why.</p><span class="go">3 tools · 3 guides<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></li>
       <li class="tile"><a href="../tools/emotion-wheel/index.html"><div class="pic"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path d="M80.0 2.0A58 58 0 0 1 130.2 31.0L126.8 33.0A54 54 0 0 0 80.0 6.0Z" fill="var(--navy)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 6.0A54 54 0 0 1 107.0 13.2L100.0 25.4A40 40 0 0 0 80.0 20.0Z" fill="var(--navy)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M107.0 13.2A54 54 0 0 1 126.8 33.0L114.6 40.0A40 40 0 0 0 100.0 25.4Z" fill="var(--navy)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 20.0A40 40 0 0 1 114.6 40.0L99.1 49.0A22 22 0 0 0 80.0 38.0Z" fill="var(--navy)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M130.2 31.0A58 58 0 0 1 130.2 89.0L126.8 87.0A54 54 0 0 0 126.8 33.0Z" fill="var(--teal)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M126.8 33.0A54 54 0 0 1 134.0 60.0L120.0 60.0A40 40 0 0 0 114.6 40.0Z" fill="var(--teal)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M134.0 60.0A54 54 0 0 1 126.8 87.0L114.6 80.0A40 40 0 0 0 120.0 60.0Z" fill="var(--teal)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M114.6 40.0A40 40 0 0 1 114.6 80.0L99.1 71.0A22 22 0 0 0 99.1 49.0Z" fill="var(--teal)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M130.2 89.0A58 58 0 0 1 80.0 118.0L80.0 114.0A54 54 0 0 0 126.8 87.0Z" fill="var(--terracotta)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M126.8 87.0A54 54 0 0 1 107.0 106.8L100.0 94.6A40 40 0 0 0 114.6 80.0Z" fill="var(--terracotta)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M107.0 106.8A54 54 0 0 1 80.0 114.0L80.0 100.0A40 40 0 0 0 100.0 94.6Z" fill="var(--terracotta)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M114.6 80.0A40 40 0 0 1 80.0 100.0L80.0 82.0A22 22 0 0 0 99.1 71.0Z" fill="var(--terracotta)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 118.0A58 58 0 0 1 29.8 89.0L33.2 87.0A54 54 0 0 0 80.0 114.0Z" fill="var(--amber)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 114.0A54 54 0 0 1 53.0 106.8L60.0 94.6A40 40 0 0 0 80.0 100.0Z" fill="var(--amber)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M53.0 106.8A54 54 0 0 1 33.2 87.0L45.4 80.0A40 40 0 0 0 60.0 94.6Z" fill="var(--amber)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 100.0A40 40 0 0 1 45.4 80.0L60.9 71.0A22 22 0 0 0 80.0 82.0Z" fill="var(--amber)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M29.8 89.0A58 58 0 0 1 29.8 31.0L33.2 33.0A54 54 0 0 0 33.2 87.0Z" fill="var(--slate)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M33.2 87.0A54 54 0 0 1 26.0 60.0L40.0 60.0A40 40 0 0 0 45.4 80.0Z" fill="var(--slate)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M26.0 60.0A54 54 0 0 1 33.2 33.0L45.4 40.0A40 40 0 0 0 40.0 60.0Z" fill="var(--slate)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M45.4 80.0A40 40 0 0 1 45.4 40.0L60.9 49.0A22 22 0 0 0 60.9 71.0Z" fill="var(--slate)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M29.8 31.0A58 58 0 0 1 80.0 2.0L80.0 6.0A54 54 0 0 0 33.2 33.0Z" fill="var(--mocha)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M33.2 33.0A54 54 0 0 1 53.0 13.2L60.0 25.4A40 40 0 0 0 45.4 40.0Z" fill="var(--mocha)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M53.0 13.2A54 54 0 0 1 80.0 6.0L80.0 20.0A40 40 0 0 0 60.0 25.4Z" fill="var(--mocha)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M45.4 40.0A40 40 0 0 1 80.0 20.0L80.0 38.0A22 22 0 0 0 60.9 49.0Z" fill="var(--mocha)" stroke="var(--ivory)" stroke-width="1.5"/><circle cx="80" cy="60" r="21" fill="var(--ivory)"/></svg></div><div class="txt"><h3>Something’s weighing on me</h3><p>Put a word to what you’re feeling, and decide what to do next.</p><span class="go">Opens a tool · 1 guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></li>
     </ul>
+    <section class="band starter" id="new-to-leading" aria-labelledby="new-to-leading-title">
+      <h2 id="new-to-leading-title">New to leading, or want to lead one day?</h2>
+      <p>You don’t need a team to start. These four are a good place to begin.</p>
+      <ul class="starter-links">
+        <li><a href="../tools/development-options-finder/index.html?for=me">Development Options Finder</a><span>Find one way to grow that fits your week.</span></li>
+        <li><a href="../tools/johari-window/index.html">Johari Window</a><span>See how others see you.</span></li>
+        <li><a href="../tools/receiving-feedback-reflection/index.html">Receiving Feedback Reflection</a><span>Make the most of feedback you get.</span></li>
+        <li><a href="../tools/time-method-picker/index.html">Time Method Picker</a><span>Get your own week in order first.</span></li>
+      </ul>
+      <p class="also">Stepping into your first lead role? Try the <a href="../tools/90-day-leader-plan/index.html">90-Day Leader Plan</a>.</p>
+    </section>
     <div class="more-links">
       <a class="btn" href="../tools/index.html">Browse all tools</a>
       <span class="small">Didn’t find it? No worries. New tools are on the way, because leadership problems aren’t going away. <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Tell us what’s missing<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span>
