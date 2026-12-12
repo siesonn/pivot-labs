@@ -61,7 +61,7 @@ const WhereToGrowNext = (() => {
     { id: 's9', place: 'roles', text: 'Someone wasn’t sure who owned a piece of work.' },
     { id: 's10', place: 'talk', text: 'I got feedback and haven’t decided what to do with it.' },
     { id: 's11', place: 'people', text: 'Someone on my team seems less engaged than they used to be.' },
-    { id: 's12', place: 'decide', text: 'I made a call and later found out someone affected wasn’t asked.' },
+    { id: 's12', place: 'decide', text: 'I made a decision and later found out someone it affected wasn’t asked.' },
     { id: 's13', place: 'change', text: 'Someone new joined, or will soon, and I haven’t planned their first weeks.' },
     { id: 's14', place: 'self', text: 'I’m not sure how others see the way I lead.' }
   ];
@@ -71,18 +71,18 @@ const WhereToGrowNext = (() => {
   const places = [
     { id: 'time', name: 'Your time', line: 'Making room for what matters, not just what’s due.',
       questions: ['What’s one thing that matters a lot but never feels urgent?',
-        'What did last week’s calendar say you care about?',
+        'If someone read your calendar from last week, what would they think you care about?',
         'What could you stop, shrink, or hand off?'],
       tryThis: 'Block 30 minutes this week for the thing that keeps getting pushed. Protect it like a meeting.',
       toolsFor: () => ['eisenhower', 'timeAudit'] },
     { id: 'roles', name: 'Roles and handoffs', line: 'Who owns what, and who decides.',
       questions: ['Which decisions come to you that someone else could make?',
         'Where is it unclear who owns the work?',
-        'What would you need to trust someone with it?'],
+        'What would help you trust someone else to handle it?'],
       tryThis: 'Next time someone checks with you, ask “What would you do?” before you answer.',
       toolsFor: () => ['delegation', 'roleClarity'] },
     { id: 'talk', name: 'Conversations', line: 'Saying what needs saying, and hearing it back.',
-      questions: ['Which conversation have you been putting off, and what’s waiting costing?',
+      questions: ['Which conversation have you been putting off, and what’s it costing you to wait?',
         'What’s the one thing you need them to hear?',
         'What feedback have you heard more than once?'],
       tryThis: 'Put the conversation on the calendar this week, even if it’s 15 minutes.',
@@ -93,15 +93,15 @@ const WhereToGrowNext = (() => {
         'Who’s gone quiet, and what might have changed for them?'],
       tryThis: 'Ask one person, “What’s something you’d like to get better at this year?” Then just listen.',
       toolsFor: t => ['devOptions', t.includes('s11') ? 'reengage' : 'coaching'] },
-    { id: 'decide', name: 'Deciding and solving', line: 'Fixing causes, and bringing the right people in.',
+    { id: 'decide', name: 'Deciding and solving', line: 'Fixing what’s really behind a problem, and bringing the right people in.',
       questions: ['What problem keeps coming back, and what’s underneath it?',
-        'Who’s affected by your next big call, and have they had a say?',
-        'How will you decide, and who needs to know how?'],
+        'Who will your next big decision affect, and have they had a say?',
+        'How will you make the decision, and who needs to know how you made it?'],
       tryThis: 'Before your next decision, list who it affects and ask one of them for their view.',
       toolsFor: () => ['rootCause', 'stakeholder'] },
     { id: 'change', name: 'Leading through change', line: 'Helping people through what’s new.',
       questions: ['What does your team need to hear from you about what’s changing?',
-        'Who’s quietly unsure, and how would you know?',
+        'Who might be unsure but not saying so, and how would you find out?',
         'What’s one thing that should stay the same?'],
       tryThis: 'Ask your team, “What’s still unclear about what’s changing?” Write down what you hear.',
       toolsFor: t => ['culture', t.includes('s13') ? 'onboarding' : 'ninetyDay'] },
@@ -286,7 +286,7 @@ const WhereToGrowNext = (() => {
 
     const keep = [];
     contextLines(a).forEach(c => {
-      if (c.tool) keep.push([document.createTextNode(c.line + ' The '), toolLink(c.tool), document.createTextNode(' can help you plan them.')]);
+      if (c.tool) keep.push([document.createTextNode(c.line + ' The '), toolLink(c.tool), document.createTextNode(' can help you plan those first months.')]);
       else keep.push(c.line);
     });
     if (keep.length) {
