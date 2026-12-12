@@ -69,7 +69,7 @@ const DecisionPicker = (() => {
     }
     const extra = [];
     if (id === 'try' && undo === 'hard') extra.push('The decision itself is hard to undo, so test the parts you can before you commit to the whole, and hear from the people it affects.');
-    else if (id !== 'steady' && undo === 'hard') extra.push('Because it’s hard to undo, hear from the people it affects, and ask what could go wrong before you commit.');
+    else if (id !== 'steady' && undo === 'hard') extra.push('Because it’s hard to undo, hear from the people it affects, and ask what would make it fail before you commit.');
     if (id === 'compare' && undo === 'easy') extra.push('Since it’s easy to undo, keep it light: two or three criteria, and a date to decide.');
     if (id !== 'steady' && a.kind === 'unsure') extra.push('If parts of it feel familiar and parts feel new, split it and decide each part its own way.');
     if (isPeople(a)) {
@@ -685,7 +685,12 @@ const DecisionPicker = (() => {
     { value: 'recommend', label: 'It’s my recommendation. Someone else makes the final call.', record: 'Recommended' },
     { value: 'plan', label: 'It’s not decided yet. This is the plan to decide.', record: 'In progress' }
   ];
-  const hasRisks = a => a.method !== 'steady' && ['costly', 'hard'].includes(undoOf(a));
+  // The two look-ahead questions show on every way to decide except Steady things first.
+  const looksAhead = a => !!a.method && a.method !== 'steady';
+  const failNote = a => (a.method === 'steady' ? '' : ({
+    costly: 'Changing course would be costly, so give this one a few minutes.',
+    hard: 'This is hard to undo, so give this one a few minutes.'
+  })[undoOf(a)] || '');
   const holdFields = [
     // Keeps the decision in step with the top-scoring option until the leader edits it. Shows nothing.
     { id: 'statementSync', type: 'custom', showIf: () => false, render: (wrap, api) => syncStatement(api.answers) },
@@ -700,6 +705,13 @@ const DecisionPicker = (() => {
       hint: a => 'The two or three reasons that matter most, in plain words. People can only explain a decision if they’ve heard why. ' +
         (a.method === 'compare' ? 'Example: It scored highest on what matters most, ease of use for shift leads and cost.' : 'Example: It cuts handoff time, and the team asked for it.'),
       error: 'Write why, in a sentence or two.' },
+    { id: 'risks', type: 'textarea', maxlength: 800, optional: true, showIf: looksAhead, label: 'What would make this fail?',
+      hint: 'Imagine it’s six months from now, and the decision didn’t work. What’s the most likely reason? What can you do now to prevent it? Example: Shift leads stop using the new tool because no one showed them how. Plan a 20-minute demo in the first week.',
+      after: failNote },
+    { id: 'thenWhat', type: 'textarea', maxlength: 800, optional: true, showIf: looksAhead, label: 'If it works, what happens next?',
+      hint: a => (isPeople(a)
+        ? 'Then ask “And then what?” once or twice more. Look for effects on the rest of the team, such as workload or who gets the next chance. Leave out guesses about the person.'
+        : 'Then ask “And then what?” once or twice more. Look for effects on other teams, customers, or later work. Example: Shift leads save an hour a week. Then the night team asks for the same tool, and next year’s budget has to cover it.') },
     { id: 'reopen', type: 'textarea', maxlength: 600, showIf: a => a.method !== 'steady', label: 'What would make you look at it again?',
       hint: 'Name the new information that would reopen it. Example: If error rates go up two weeks in a row.',
       after: 'Disagreement is welcome. It reopens a decision when it brings new information, whoever raises it.',
@@ -707,8 +719,6 @@ const DecisionPicker = (() => {
     { id: 'expect', type: 'textarea', maxlength: 800, optional: true, showIf: a => a.method !== 'steady',
       label: 'What questions or pushback do you expect, and how will you answer?',
       hint: 'Naming them now means they won’t feel like a reason to start over. Example: Will the new tool be slower? We’ll check speed at the four-week review.' },
-    { id: 'risks', type: 'textarea', maxlength: 800, optional: true, showIf: hasRisks, label: 'What could go wrong?',
-      hint: 'Imagine it’s six months from now and this didn’t work. What’s the most likely reason, and what can you do now to prevent it?' },
     { id: 'firstSteps', type: 'textarea', maxlength: 1000, label: 'What are the first steps?',
       hint: 'Who does what, by when. Use a date, not “soon.” One per line. Example: Priya sets up accounts by March 20.',
       error: 'Add at least one first step.' },
@@ -840,12 +850,16 @@ const DecisionPicker = (() => {
     doc.append(how);
   }
 
+  // Credits on the printout. The source framework's name is never used (owner's call, Dec 12, 2026), same as the guide.
+  const fourWays = 'The four ways to decide draw on the work of Dave Snowden and Mary E. Boone.';
   const credit = {
-    known: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden.',
-    compare: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden. The scoring table lays options against the same criteria, drawing on Stuart Pugh’s concept selection method, and weights them using Charles Kepner and Benjamin Tregoe’s musts and wants.',
-    try: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden.',
-    steady: 'The four ways to decide draw on the Cynefin® framework by Dave Snowden.'
+    known: fourWays,
+    compare: fourWays + ' The scoring table lays options against the same criteria, drawing on Stuart Pugh’s concept selection method, and weights them using Charles Kepner and Benjamin Tregoe’s musts and wants.',
+    try: fourWays,
+    steady: fourWays
   };
+  const creditFor = a => [credit[a.method] || '',
+    looksAhead(a) && text(a.risks) ? 'The fail question draws on Gary Klein’s “Performing a Project Premortem.”' : ''].filter(Boolean).join(' ');
 
   function renderResult(container, a, api) {
     syncStatement(a);
@@ -951,10 +965,15 @@ const DecisionPicker = (() => {
       expect.append(el('p', 'brief-text', text(a.expect)));
       doc.append(expect);
     }
-    if (hasRisks(a) && text(a.risks)) {
-      const risks = section('Risks we’re watching', 5, api, 'the risks');
+    if (looksAhead(a) && text(a.risks)) {
+      const risks = section('What could make it fail', 5, api, 'what could make it fail');
       risks.append(el('p', 'brief-text', text(a.risks)));
       doc.append(risks);
+    }
+    if (looksAhead(a) && text(a.thenWhat)) {
+      const next2 = section('What it could lead to', 5, api, 'what it could lead to');
+      next2.append(el('p', 'brief-text', text(a.thenWhat)));
+      doc.append(next2);
     }
 
     if (a.status !== 'plan') {
@@ -980,7 +999,7 @@ const DecisionPicker = (() => {
     foot.append(el('p', null, 'This record shows what was decided and why, so the reasoning travels with the decision. Update it if new information changes the decision.' +
       (people ? ' Keep it private, and follow your organization’s rules for hiring and promotion records.' : '')));
     foot.append(el('p', null, 'Made with the Pivot Labs Decision Approach Picker · ' + today +
-      (credit[a.method] ? ' · ' + credit[a.method] : '')));
+      (creditFor(a) ? ' · ' + creditFor(a) : '')));
     end.append(foot);
     doc.append(end);
     container.append(doc);
@@ -1066,7 +1085,7 @@ const DecisionPicker = (() => {
       hope: '', tests: [{ id: 't1', try: '', helping: '', stop: '', undoIt: '', howLong: '' }], lookWhen: '', notice: '',
       nowAction: '', tellNow: '', reviewWhen: '', decideLater: '',
       whose: '', decides: '', driver: '', input: '', carry: '', inform: '',
-      status: '', statement: '', statementFrom: '', why: '', reopen: '', expect: '', risks: '', firstSteps: '', checkWhen: '',
+      status: '', statement: '', statementFrom: '', why: '', reopen: '', expect: '', risks: '', thenWhat: '', firstSteps: '', checkWhen: '',
       seq: 2
     };
     checkFields.forEach(f => { a[f.id] = []; });
