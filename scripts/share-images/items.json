@@ -31,7 +31,8 @@
   "learning-approach-picker": ["Learning Approach Picker", "Is training the answer? Check before you build it"],
   "conflict-conversation-planner": ["Conflict Conversation Planner", "Two people you lead not getting along? Plan how to help"],
   "readiness-conversation-planner": ["Readiness Conversation Planner", "Get ready for a growth talk with someone you lead"],
-  "training-session-planner": ["Training Session Planner", "Plan a training session around practice"]
+  "training-session-planner": ["Training Session Planner", "Plan a training session around practice"],
+  "training-follow-through-planner": ["Training Follow-Through Planner", "Plan the weeks after a training"]
  },
  "guides": {
   "urgent-vs-important": ["Urgent vs important", "Sort urgent from important in two questions"],
@@ -65,6 +66,7 @@
   "check-before-you-train": ["Check before you train", "Is training the answer? Check before you build it"],
   "how-much-to-step-in": ["How much to step in", "When two people you lead aren’t getting along"],
   "compare-notes-on-growth": ["Compare notes on growth", "Talk about growth from what you’ve both seen"],
-  "let-them-try-it": ["Let them try it", "Build your training around practice"]
+  "let-them-try-it": ["Let them try it", "Build your training around practice"],
+  "plan-the-weeks-after": ["Plan the weeks after", "Make training stick after the session"]
  }
 }

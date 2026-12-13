@@ -572,7 +572,9 @@ const TrainingSessionPlanner = (() => {
   const practiceMinutes = a => parts(a).filter(p => p.kind === 'try').reduce((s, p) => s + minutes(a, p.key), 0);
   const beforeLines = [
     'Plan how you’ll know it worked. The Training Evaluation Planner takes about 10 minutes.',
-    'Try your practice activity once yourself. If it confuses you, it’ll confuse them.'
+    'Try your practice activity once yourself. If it confuses you, it’ll confuse them.',
+    // Points to the next step on the training path (Training Follow-Through Planner, December 13, 2026).
+    'Plan the weeks after with the Training Follow-Through Planner. It takes about 10 minutes.'
   ];
   function keepInMind(a) {
     const out = [];
@@ -725,9 +727,12 @@ const TrainingSessionPlanner = (() => {
     const s4 = section('Before the session', null, api, '');
     const evalLink = el('a', null, 'Training Evaluation Planner');
     evalLink.href = '../training-evaluation-planner/index.html';
+    const followLink = el('a', null, 'Training Follow-Through Planner');
+    followLink.href = '../training-follow-through-planner/index.html';
     s4.append(list([
       ['Plan how you’ll know it worked. The ', evalLink, ' takes about 10 minutes.'].map(x => typeof x === 'string' ? document.createTextNode(x) : x),
-      beforeLines[1]
+      beforeLines[1],
+      ['Plan the weeks after with the ', followLink, '. It takes about 10 minutes.'].map(x => typeof x === 'string' ? document.createTextNode(x) : x)
     ]));
     pair.append(s4);
     brief.append(pair);

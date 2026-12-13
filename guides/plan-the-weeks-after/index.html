@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A one-page visual guide to the weeks after a training: four stops spaced further apart, a before and after, and three things to watch. From Pivot Labs."><title>Plan the weeks after | Visual guide | Pivot Labs</title><meta property="og:type" content="website"><meta property="og:site_name" content="Pivot Labs"><meta property="og:title" content="Make training stick after the session"><meta property="og:description" content="A one-page visual guide to the weeks after a training: four stops spaced further apart, a before and after, and three things to watch. From Pivot Labs."><meta property="og:url" content="https://pivotlabsleadership.com/guides/plan-the-weeks-after/"><link rel="canonical" href="https://pivotlabsleadership.com/guides/plan-the-weeks-after/"><meta property="og:image" content="https://pivotlabsleadership.com/assets/img/share/guides/plan-the-weeks-after.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Plan the weeks after, a free visual guide from Pivot Labs: Make training stick after the session"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../../assets/css/pivot-labs.css">
+<style>
+/* Shared fonts, colors, header, buttons, and the About section come from assets/css/pivot-labs.css. Styles below are for this guide. */
+.topbar,.site-footer>div{max-width:1200px}
+.site-footer>div{margin:0 auto;padding:24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer em{font-family:var(--display)}
+main{max-width:1200px;margin:auto;padding:40px 48px 48px}
+h1{margin:8px 0 16px}
+.lede{margin:0;max-width:none;font-size:18px}
+.lede+.lede{margin-top:12px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.guide-section{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.guide-section h2{margin:0 0 8px}
+.guide-section>p{margin:0;max-width:none}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+
+/* The timeline: one dot per day, placed by its day, so the gaps grow as you go. Decorative; the four stops below
+   say everything in words. Stop colors: before ivory with a thick navy edge, first week teal, weeks 2 to 6
+   amber, the last stop solid navy. The days come from the Training Follow-Through Planner's own schedule. */
+.length-pick{margin:20px 0 0;padding:0;border:0}
+.length-pick legend{font-size:18px;font-weight:600;margin-bottom:8px}
+.length-options{display:flex;flex-wrap:wrap}
+.length-options label{padding:10px 14px;white-space:nowrap}
+.length-note{margin:16px 0 0!important;font-weight:600}
+.track{position:relative;height:96px;margin:24px 12px 0;max-width:1080px}
+.track .line{position:absolute;left:0;right:0;top:44px;height:3px;background:var(--navy);border-radius:2px}
+.track .dot{position:absolute;top:35px;width:20px;height:20px;margin-left:-10px;border:2px solid var(--navy);border-radius:50%;box-sizing:border-box;transition:left .25s ease;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.track .s-before{background:var(--ivory);border-width:5px}
+.track .s-first{background:var(--teal)}
+.track .s-mid{background:var(--amber)}
+.track .s-late{background:var(--navy)}
+.track .session{position:absolute;top:28px;width:4px;height:34px;margin-left:-2px;background:var(--terracotta);border-radius:2px;transition:left .25s ease;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.track .lab{position:absolute;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;transform:translateX(-50%);transition:left .25s ease}
+.track .lab.up{top:0}
+.track .lab.down{top:66px}
+.track .lab.start{transform:none;margin-left:-10px}
+.track .lab.end{transform:translateX(-100%);margin-left:10px}
+@media(prefers-reduced-motion:reduce){.track .dot,.track .session,.track .lab{transition:none}}
+.stops{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stops li{padding:16px 18px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.stops .chip{display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid var(--navy);border-radius:50%;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stops li:nth-child(1) .chip{background:var(--ivory);border-width:4px}
+.stops li:nth-child(2) .chip{background:var(--teal)}
+.stops li:nth-child(3) .chip{background:var(--amber)}
+.stops li:nth-child(4) .chip{background:var(--navy)}
+.stops h3{font-size:20px;margin:0}
+.stops .when{margin:4px 0 0;font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.stops p{margin:8px 0 0;font-size:17px}
+.tip{margin-top:20px;padding:12px 16px;border-left:4px solid var(--teal);border-radius:var(--radius);background:var(--teal-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tip p{margin:0;max-width:none}
+
+/* Before and after: the same training, planned two ways */
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.ba>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.ba>div:nth-child(2){border-color:var(--navy);border-left-width:6px}
+.ba .tag{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:none;padding:0}
+.ba ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ba li{display:flex;gap:16px;font-size:17px;padding:4px 0;border-bottom:1px solid var(--line)}
+.ba li:last-child{border-bottom:0}
+.ba .d{flex:0 0 4.2em;font-weight:700;font-variant-numeric:tabular-nums}
+.ba .why{margin:10px 0 0;font-size:16px;color:var(--espresso)}
+.cards{display:grid;gap:16px;margin-top:24px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards p{margin:0}
+.cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cta-band p{margin:0;max-width:none}
+.cta-band .cta{margin-top:16px}
+@media screen and (max-width:1000px){
+  .stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:899px){
+  .cards.three,.ba{grid-template-columns:1fr}
+}
+@media screen and (max-width:740px){
+  main{padding:32px 16px 40px}
+  .topbar,.site-footer>div{padding-inline:16px}
+  h1{font-size:32px}
+  .stops{grid-template-columns:1fr}
+  .track{margin-inline:10px}
+  .track .lab{font-size:13px}
+  .track .lab.narrow-hide{display:none}
+}
+@media print{
+  html,body{background:#fff}
+  .site-header,.cta,.cta-band,.length-pick{display:none!important}
+  .length-note{margin-top:4px!important;font-size:12px}
+  main{max-width:none;padding:0}
+  h1{font-size:28px;margin:4px 0 8px}.lede{font-size:13px;line-height:1.4}.lede+.lede{margin-top:4px}
+  .guide-section{margin-top:10px;padding-top:6px}
+  .guide-section h2{font-size:18px;margin-bottom:4px;break-after:avoid}
+  .guide-section>p{font-size:12.5px}
+  .track{height:70px;margin-top:6px}.track .line{top:32px}.track .dot{top:24px}.track .session{top:18px}.track .lab{font-size:10.5px}.track .lab.down{top:50px}
+  .stops{margin-top:4px;gap:8px}.stops li{padding:6px 10px}.stops h3{font-size:13px}.stops .when{font-size:9.5px}.stops p{font-size:11.5px;margin-top:3px}
+  .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
+  .ba{margin-top:6px;gap:8px}.ba>div{padding:6px 12px}.ba li{font-size:12px;padding:1px 0}.ba .why{font-size:11.5px;margin-top:3px}.ba .tag{font-size:9.5px;margin-bottom:2px}
+  .cards{margin-top:6px;gap:8px}.cards>div{padding:6px 12px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .about{margin-top:10px;padding-top:8px}.about p{font-size:11px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
+  .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
+  .cards>div,.about,.tip,.ba>div,.stops li,.track{break-inside:avoid}
+  .site-footer{break-before:avoid}
+}
+</style>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../index.html" aria-current="page">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Visual guide</p>
+  <h1>Plan the weeks after</h1>
+  <p class="lede">Most training plans stop when the session does. That’s exactly when the real test starts: back at work, with old habits, a full inbox and nobody asking about it.</p>
+  <p class="lede">You don’t need a training team to keep it going. You need a few dates and a few people.</p>
+  <div class="cta"><a class="btn primary" href="../../tools/training-follow-through-planner/">Try the Training Follow-Through Planner</a><a class="btn" href="plan-the-weeks-after-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or <span class="nowrap">right-click</span> menu) and choose the save option.</p></div>
+
+  <section class="guide-section" aria-labelledby="stops-title">
+    <h2 id="stops-title">Four stops, further apart each time</h2>
+    <p>Pick how long you’ll follow through. Spreading things out is what the research supports. The exact days are our own rule of thumb, and you can change them in the tool.</p>
+    <fieldset class="length-pick" hidden>
+      <legend>How long will you follow through?</legend>
+      <div class="guide-options length-options">
+        <label><input type="radio" name="length" value="30"><span>30 days</span></label>
+        <label><input type="radio" name="length" value="60"><span>60 days</span></label>
+        <label><input type="radio" name="length" value="90" checked><span>90 days</span></label>
+      </div>
+    </fieldset>
+    <p class="length-note" id="length-note">Days for a 90-day follow-through, counted from the session.</p>
+    <p class="visually-hidden" id="length-status" aria-live="polite"></p>
+    <div class="track" id="track" aria-hidden="true">
+      <span class="line"></span>
+      <span class="session" style="left:7.22%"></span><span class="lab up" data-day="0" style="left:7.22%">Session</span>
+      <span class="dot s-before" data-day="-7" style="left:0.00%"></span>
+      <span class="dot s-first" data-day="2" style="left:9.28%"></span>
+      <span class="dot s-first" data-day="7" style="left:14.43%"></span>
+      <span class="dot s-mid" data-day="14" style="left:21.65%"></span>
+      <span class="dot s-mid" data-day="30" style="left:38.14%"></span>
+      <span class="dot s-late" data-day="60" style="left:69.07%"></span>
+      <span class="dot s-late" data-day="90" style="left:100.00%"></span>
+      <span class="lab down start" data-day="-7" style="left:0.00%">1 week before</span>
+      <span class="lab down narrow-hide" data-day="7" style="left:11.86%">Week 1</span>
+      <span class="lab up" data-day="14" style="left:21.65%">Day 14</span>
+      <span class="lab down" data-day="30" style="left:38.14%">Day 30</span>
+      <span class="lab down" data-day="60" style="left:69.07%">Day 60</span>
+      <span class="lab down end" data-day="90" style="left:100.00%">Day 90</span>
+    </div>
+    <ol class="stops" role="list" id="stops" aria-describedby="length-note">
+      <li><h3><span class="chip" aria-hidden="true"></span><span class="visually-hidden">1. </span><span class="name">Before the session</span></h3><p class="when">About a week before</p><p>Line up support, and a first real chance to use it.</p></li>
+      <li><h3><span class="chip" aria-hidden="true"></span><span class="visually-hidden">2. </span><span class="name">The first week</span></h3><p class="when">Day 2 and day 7</p><p>Use it once, and ask how it went.</p></li>
+      <li><h3><span class="chip" aria-hidden="true"></span><span class="visually-hidden">3. </span><span class="name">Weeks 2 to 6</span></h3><p class="when">Day 14 and day 30</p><p>Practice again, and check back.</p></li>
+      <li><h3><span class="chip" aria-hidden="true"></span><span class="visually-hidden">4. </span><span class="name">About 2 to 3 months</span></h3><p class="when">Day 60 and day 90</p><p>Look back, and decide what’s next.</p></li>
+    </ol>
+  </section>
+
+  <section class="guide-section" aria-labelledby="ba-title">
+    <h2 id="ba-title">Before and after</h2>
+    <p>The same training, planned two ways.</p>
+    <div class="ba">
+      <div><p class="tag">Before</p><ol role="list"><li><span class="d">Jan 4</span><span>Training session. Done!</span></li></ol><p class="why">Everyone’s back at work the next day, and nobody asks about it again.</p></div>
+      <div><p class="tag">After</p><ol role="list"><li><span class="d">Dec 28</span><span>Brief their managers.</span></li><li><span class="d">Jan 4</span><span>Training session.</span></li><li><span class="d">Jan 6</span><span>“Tried it yet?”</span></li><li><span class="d">Jan 18</span><span>15-minute check-back.</span></li><li><span class="d">Feb 3</span><span>Take a reading.</span></li><li><span class="d">Apr 5</span><span>Look back.</span></li></ol><p class="why">A few short dates, spread out. Each one takes minutes, not hours.</p></div>
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Three things to watch</h2>
+    <div class="cards three">
+      <div><h3>Bring the manager in</h3><p>Support from their manager is one of the things most linked to people using what they learned.</p></div>
+      <div><h3>Space it out</h3><p>A few short check-ins beat one long refresher.</p></div>
+      <div><h3>Plan for the slip</h3><p>Sliding back is normal. Decide now what you’ll do when it happens.</p></div>
+    </div>
+    <div class="tip"><p>You may have heard that only 10 percent of training ever gets used at work. Nobody measured that. It traces back to one line in a 1982 article. How much gets used varies a lot, and what happens after the session is a big part of why.</p></div>
+  </section>
+
+  <div class="cta-band">
+    <p>The Training Follow-Through Planner puts the weeks after on your calendar: who backs it up, when to check back, and when people practice again. You leave with a dated plan and a calendar file. It takes about 10 minutes. Nothing is saved.</p>
+    <div class="cta"><a class="btn primary" href="../../tools/training-follow-through-planner/">Try the Training Follow-Through Planner</a><a class="btn" href="plan-the-weeks-after-share.png" target="_blank" rel="noopener">Open this guide as an image<span aria-hidden="true"> ↗︎</span><span class="visually-hidden"> (image, opens in a new tab)</span></a><p class="small" style="flex-basis:100%;margin:0">To save the image, open it, then press and hold it (or use your device’s Share or <span class="nowrap">right-click</span> menu) and choose the save option.</p></div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this guide</h2>
+    <p>This guide is a <span class="nowrap">one-page</span> picture of the ideas behind the Training Follow-Through Planner. Planning support before and after the session, with the manager, the trainer and the learner each playing a part, draws on Mary Broad and John Newstrom’s work. What helps training get used at work comes from the reviews listed in Sources. Spacing check-ins further apart draws on research on spaced practice. The exact days are our own rule of thumb, not a research finding. Planning for slip-ups draws on Robert Marx’s work on relapse prevention. The note on the “10 percent” claim draws on J. Kevin Ford and colleagues’ look at where it came from. Check-backs and sharing a win are common practice. This guide isn’t connected to or endorsed by any of these authors or their publishers. The examples, drawing and wording are Pivot Labs’ own.</p>
+    <p class="small sources"><strong>Sources:</strong> Baldwin, T. T., &amp; Ford, J. K. (1988). Transfer of training: A review and directions for future research. <cite>Personnel Psychology, 41</cite>(1), 63–105. Broad, M. L., &amp; Newstrom, J. W. (1992). <cite>Transfer of training: Action-packed strategies to ensure high payoff from training investments</cite>. Addison-Wesley. Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <cite>Psychological Bulletin, 132</cite>(3), 354–380. Ford, J. K., Yelon, S. L., &amp; Billington, A. Q. (2011). How much is transferred from training to the job? The 10% delusion as a catalyst for thinking about transfer. <cite>Performance Improvement Quarterly, 24</cite>(2), 7–24. Grossman, R., &amp; Salas, E. (2011). The transfer of training: What really matters. <cite>International Journal of Training and Development, 15</cite>(2), 103–120. Marx, R. D. (1982). Relapse prevention for managerial training: A model for maintenance of behavior change. <cite>Academy of Management Review, 7</cite>(3), 433–441.</p>
+  </section>
+</main>
+<footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Training Follow-Through Planner.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
+<script src="../../assets/js/guided-planner.js"></script><script src="../../tools/training-follow-through-planner/content.js"></script><script src="weeks.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
