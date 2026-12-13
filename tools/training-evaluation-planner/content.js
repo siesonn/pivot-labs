@@ -576,6 +576,12 @@ const TrainingEvaluationPlanner = (() => {
 
     const s5 = section('Keep in mind', null, api, '', 'keep-in-mind');
     s5.append(list(keepInMind));
+    // Points to the next step on the training path (December 13, 2026). Screen only.
+    const next = el('p', 'plan-next no-print');
+    const link = el('a', null, 'Training Session Planner');
+    link.href = '../training-session-planner/index.html';
+    next.append(document.createTextNode('Next, plan the session with the '), link, document.createTextNode('.'));
+    s5.append(next);
     brief.append(s5);
 
     const end = el('div', 'brief-end');

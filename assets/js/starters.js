@@ -125,8 +125,8 @@ window.PivotStarters = (() => {
       title: 'Development Options Finder for teams', href: 'tools/development-options-finder/index.html?for=team',
       guide: { title: 'Three ways to grow', href: 'guides/three-ways-to-grow/index.html' },
       summary: 'Find a way to build learning into your team’s week. Answer three quick questions about your team, get one format to try and two more ideas, and print a short plan.',
-      // Points someone planning a full training to the three-step path on Start Here (December 13, 2026).
-      note: { before: 'Putting together a full training instead? Try the ', link: { title: 'three-step path', href: 'start/index.html#training' }, after: '.' }
+      // Points someone planning a full training to the path on Start Here (December 13, 2026; four steps since the Training Session Planner).
+      note: { before: 'Putting together a full training instead? Try the ', link: { title: 'four-step path', href: 'start/index.html#training' }, after: '.' }
     },
     stakeholder: {
       title: 'Stakeholder Map', href: 'tools/stakeholder-map/index.html',
@@ -152,6 +152,11 @@ window.PivotStarters = (() => {
       title: 'Training Evaluation Planner', href: 'tools/training-evaluation-planner/index.html',
       guide: { title: 'Plan the check first', href: 'guides/plan-the-check-first/index.html' },
       summary: 'Plan how you’ll know a training worked. Start with what should change at work, plan back to the session, and print a short plan.'
+    },
+    sessionPlanner: {
+      title: 'Training Session Planner', href: 'tools/training-session-planner/index.html',
+      guide: { title: 'Let them try it', href: 'guides/let-them-try-it/index.html' },
+      summary: 'Plan one training session around a real problem and real practice. Pick ideas for each part, then print a one-page run sheet.'
     },
     conflict: {
       title: 'Conflict Conversation Planner', href: 'tools/conflict-conversation-planner/index.html',
@@ -368,11 +373,12 @@ window.PivotStarters = (() => {
             { value: 'training', label: 'People still aren’t doing it, and training has come up.' },
             { value: 'unsure', label: 'I’m not sure yet.' }
           ] },
-        // December 13, 2026 (owner's pick B, step A): the training answer splits so all three learning tools are reachable, in path order.
+        // December 13, 2026 (owner's pick B, step A): the training answer splits so the learning tools are reachable, in path order. The session answer (Training Session Planner) came the same day.
         { id: 'trainingStage', type: 'choice', label: 'Where are you with the training?', showIf: a => a.wrong === 'training', options: [
             { value: 'deciding', label: 'We haven’t decided yet if training is the answer.' },
             { value: 'goals', label: 'Training’s a go. I need clear goals for it.' },
             { value: 'check', label: 'Training’s a go. I want to know if it works.' },
+            { value: 'session', label: 'Training’s a go. I need to plan the session itself.' },
             { value: 'unsure', label: 'I’m not sure.' }
           ] }
       ],
@@ -381,7 +387,8 @@ window.PivotStarters = (() => {
         tool('feedback', 'When it’s about one person’s work, and it has come up more than once.'),
         tool('learningApproach', 'When people still aren’t doing it, and training has come up.'),
         tool('objectiveWriter', 'When training’s a go and you need clear goals for it.'),
-        tool('evaluationPlanner', 'When you want to know if the training works.')
+        tool('evaluationPlanner', 'When you want to know if the training works.'),
+        tool('sessionPlanner', 'When training’s a go and you need to plan the session itself.')
       ],
       suggest(a) {
         switch (a.wrong) {
@@ -392,6 +399,7 @@ window.PivotStarters = (() => {
             if (a.trainingStage === 'deciding') return pick('learningApproach', 'Before anyone builds a course, it helps to know whether training will fix it. Sometimes it will. Often something quicker works better, and this tool helps you find which.');
             if (a.trainingStage === 'goals') return pick('objectiveWriter', 'Clear goals make the whole training easier to plan. The Learning Objective Writer helps you say what people will be able to do when the training’s over, in a way you can see and check. Set aside about 5 minutes.');
             if (a.trainingStage === 'check') return pick('evaluationPlanner', 'The best time to plan the check is before the training starts. The Training Evaluation Planner starts with what should change at work, then works back to the session. Set aside about 10 minutes.');
+            if (a.trainingStage === 'session') return pick('sessionPlanner', 'No training team behind you? The Training Session Planner walks you through one session, a part at a time. It starts with the problem you’re solving and builds the session around practice. Set aside about 15 minutes.');
             if (a.trainingStage === 'unsure') return pick('learningApproach', 'Start with the problem you’re trying to solve. The Learning Approach Picker helps you name it and check whether training is the answer. If it is, the Learning Objective Writer and the Training Evaluation Planner come next.');
             return null;
           case 'unsure': return pick('rootCause', 'Start with what happened and what should have happened. The Root Cause Finder suggests a method from your answers and keeps the focus on what failed, not who.');

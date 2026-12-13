@@ -98,13 +98,14 @@ h1{margin:0 0 16px}
   .band.starter h2{font-size:21px}
   .starter-links{grid-template-columns:minmax(0,1fr);gap:12px}
 }
-/* Putting together training band (December 13, 2026, owner's pick B, step A): under the New to leading band, same .band look. The three learning tools as a numbered path, three across on wide screens, stacked on phones. Shareable as start/#training. */
-.path-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;counter-reset:step}
+/* Putting together training band (December 13, 2026, owner's pick B, step A): under the New to leading band, same .band look. The learning tools as a numbered path (four since the Training Session Planner, December 13, 2026): four across on wide screens, two by two on medium screens, stacked on phones. Shareable as start/#training. */
+.path-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;counter-reset:step}
 .path-steps li{display:flex;flex-direction:column;gap:2px;padding-top:10px;border-top:3px solid var(--teal);counter-increment:step}
 .path-steps li::before{content:"Step " counter(step);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
 .path-steps a{font-weight:700}
 .path-steps span{font-size:15px}
-@media(max-width:900px){.path-steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.path-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.path-steps{grid-template-columns:minmax(0,1fr)}}
 /* Top-menu pages on the page tint (December 12, 2026, owner's call, UX option A): tiles stay ivory with the same faint shadow as the guide cards. Screen only. */
 @media screen{
   .tile a{box-shadow:0 1px 2px rgba(36,57,92,.08)}
@@ -117,7 +118,7 @@ h1{margin:0 0 16px}
     <div>
       <h1 id="page-title">What can we help you with?</h1>
       <p class="lead">Pick the one that sounds closest. Most of them ask a question or two, then suggest a tool and tell you why it fits.</p>
-      <p class="small">These six are places to start, not everything we have. There are 31 tools and 31 guides so far, and the list keeps growing.</p>
+      <p class="small">These six are places to start, not everything we have. There are 32 tools and 32 guides so far, and the list keeps growing.</p>
     </div>
   </section>
 
@@ -153,7 +154,7 @@ h1{margin:0 0 16px}
 <rect x="110" y="40" width="42" height="40" rx="8" fill="var(--navy)"/>
 <circle cx="35" cy="38" r="4" fill="var(--teal)"/><circle cx="77" cy="38" r="6" fill="var(--terracotta)"/>
 <circle cx="35" cy="82" r="4" fill="var(--teal)"/><circle cx="77" cy="82" r="4" fill="var(--teal)"/>
-</svg></div><div class="txt"><h3>Something keeps going wrong</h3><p>Find what’s behind it so it stops coming back.</p><span class="go">5 tools · 5 guides<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></li>
+</svg></div><div class="txt"><h3>Something keeps going wrong</h3><p>Find what’s behind it so it stops coming back.</p><span class="go">6 tools · 6 guides<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></li>
       <li class="tile"><a href="../find/decision-to-make/index.html"><div class="pic"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
 <g fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
 <path d="M34 60h26c14 0 14-30 34-30h22"/><path d="M60 60c14 0 14 30 34 30h22"/>
@@ -178,11 +179,12 @@ h1{margin:0 0 16px}
     </section>
     <section class="band starter" id="training" aria-labelledby="training-title">
       <h2 id="training-title">Putting together training?</h2>
-      <p>Every good training starts with one question: what problem are we trying to solve? Take these three steps in order. Together they take about 20 minutes. That’s a lot quicker than a training nobody needed.</p>
+      <p>Every good training starts with one question: what problem are we trying to solve? Take these four steps in order. Together they take about 35 minutes. That’s a lot quicker than a training nobody needed.</p>
       <ol class="path-steps">
         <li><a href="../tools/learning-approach-picker/index.html">Learning Approach Picker</a><span>Start with the problem and what’s been tried so far. Then check whether training is really the answer.</span></li>
         <li><a href="../tools/learning-objective-writer/index.html">Learning Objective Writer</a><span>Say what people will be able to do when the training’s over.</span></li>
         <li><a href="../tools/training-evaluation-planner/index.html">Training Evaluation Planner</a><span>Plan how you’ll know the training worked, before it starts.</span></li>
+        <li><a href="../tools/training-session-planner/index.html">Training Session Planner</a><span>Plan the session itself, built around practice. No training team needed.</span></li>
       </ol>
       <p class="also">Not planning a full training? The <a href="../tools/development-options-finder/index.html?for=team">Development Options Finder</a> has everyday ways for your team to keep learning.</p>
     </section>
