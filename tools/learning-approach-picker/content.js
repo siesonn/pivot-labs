@@ -337,7 +337,7 @@ const LearningApproachPicker = (() => {
     }
     copy.addEventListener('click', () => {
       if (!navigator.clipboard) return showFallback();
-      navigator.clipboard.writeText(plainText(a)).then(() => api.announce('Plan copied.'), showFallback);
+      navigator.clipboard.writeText(plainText(a)).then(() => { api.copied(copy); api.announce('Plan copied.'); }, showFallback);
     });
     container.append(actions,
       el('p', 'small no-print', 'In the print window, choose “Save as PDF” to keep a digital copy, and turn off browser headers and footers for a cleaner page.'),

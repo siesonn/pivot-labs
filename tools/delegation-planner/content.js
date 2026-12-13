@@ -446,7 +446,7 @@ const DelegationPlanner = (() => {
   }
 
   // The preview window. Wired once; each open makes a fresh image from the current answers.
-  const picture = { url: '', file: null, wired: false };
+  const picture = { url: '', file: null, wired: false, api: null };
   const $id = id => document.getElementById(id);
   function wirePicture() {
     if (picture.wired) return;
@@ -461,6 +461,7 @@ const DelegationPlanner = (() => {
     });
   }
   async function openPicture(a, opener, api) {
+    picture.api = api;
     const dialog = $id('picture-dialog');
     if (!dialog) return;
     wirePicture();
@@ -494,7 +495,7 @@ const DelegationPlanner = (() => {
     document.body.append(link);
     link.click();
     link.remove();
-    $id('picture-saved').textContent = 'Saved. Check your downloads folder.';
+    $id('picture-saved').replaceChildren(picture.api.check(), 'Saved. Check your downloads folder.');
   }
   // Phones and tablets get the share menu (Save Image, Messages and so on). Computers get a download.
   function savePicture() {

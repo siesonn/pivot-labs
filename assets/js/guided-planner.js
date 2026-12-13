@@ -113,8 +113,38 @@ const GuidedPlanner = (() => {
       refresh();
     }
 
+    // A small check mark (D-MOTION-3, December 13, 2026). It shows for everyone; only its drawing is motion
+    // (.mv-check in pivot-labs.css). Screen readers skip it: the words beside it say what happened.
+    function check() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'mv-check');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5');
+      path.setAttribute('pathLength', '1');
+      svg.append(path);
+      return svg;
+    }
+
+    // A Copy button says "Copied" with the check for two seconds, then goes back. Its width stays put.
+    function copied(button) {
+      if (!button.dataset.label) button.dataset.label = button.textContent;
+      button.style.minWidth = button.offsetWidth + 'px';
+      button.replaceChildren(check(), 'Copied');
+      clearTimeout(button.copiedTimer);
+      button.copiedTimer = setTimeout(() => {
+        button.textContent = button.dataset.label;
+        button.style.minWidth = '';
+      }, 2000);
+    }
+
     const api = {
       get answers() { return answers; },
+      check,
+      copied,
       set(key, value) { answers[key] = value; changed(); },
       errorSlot,
       el,

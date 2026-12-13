@@ -15,9 +15,25 @@
   const label = button.textContent;
   let timer;
 
+  // A small check beside "Link copied" (D-MOTION-3, December 13, 2026). It shows for everyone; only its drawing
+  // is motion (.mv-check in pivot-labs.css). Screen readers skip it: the status line says "Link copied".
+  function check() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'mv-check');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5');
+    path.setAttribute('pathLength', '1');
+    svg.append(path);
+    return svg;
+  }
+
   function copied() {
     field.hidden = true;
-    button.textContent = 'Link copied';
+    button.replaceChildren(check(), 'Link copied');
     status.textContent = 'Link copied';
     clearTimeout(timer);
     timer = setTimeout(function () {

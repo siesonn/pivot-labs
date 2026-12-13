@@ -487,8 +487,21 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 @keyframes mv-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes mv-seal{from{opacity:0;transform:scale(.92) rotate(-4deg)}to{opacity:1;transform:none}}
 @keyframes mv-light{0%{transform:scale(.9)}55%{transform:scale(1.05)}100%{transform:none}}
+/* Check marks and gliding cards (D-MOTION-3, owner chose H + G, December 13, 2026). Same rules as the blocks above.
+   H. A small check beside "Link copied" (share-tool.js), beside "Saved. Check your downloads folder." (Delegation
+      Planner, Managing or Leading Check), and on Copy plan / Copy objectives, which say "Copied" for two seconds
+      (guided-planner.js, api.copied). The check shows for everyone; only its drawing is motion.
+   G. On the four board tools, a moved card glides to its new spot and a new card fades up (board-motion.js). */
+.mv-check{display:inline-block;flex:none;width:1.05em;height:1.05em;margin-right:6px;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#picture-saved .mv-check{color:var(--teal)}
+.task.mv-gliding{position:relative;z-index:3}
+@media (prefers-reduced-motion:no-preference){
+  .mv-check path{stroke-dasharray:1;stroke-dashoffset:1;animation:mv-draw 380ms 60ms cubic-bezier(.3,.7,.3,1) forwards}
+}
+@keyframes mv-draw{to{stroke-dashoffset:0}}
 @media print{
   .mv-pre,.mv-in{opacity:1!important;transform:none!important}
+  .mv-check path{stroke-dashoffset:0!important}
   .planner-panel::before,.mv-done-mark{display:none!important}
   .mv-story-wait .intro-step::after{opacity:1!important;transform:none!important}
   *{animation:none!important;transition:none!important}

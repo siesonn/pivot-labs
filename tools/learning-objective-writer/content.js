@@ -354,7 +354,7 @@ const LearningObjectiveWriter = (() => {
     }
     copy.addEventListener('click', () => {
       if (!navigator.clipboard) return showFallback();
-      navigator.clipboard.writeText(plainText(a)).then(() => api.announce('Objectives copied.'), showFallback);
+      navigator.clipboard.writeText(plainText(a)).then(() => { api.copied(copy); api.announce('Objectives copied.'); }, showFallback);
     });
 
     // The "I can" switch. Off by default. When it's on, the learner versions show on screen, in print and in Copy.
