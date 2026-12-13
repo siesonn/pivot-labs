@@ -126,7 +126,7 @@ window.PivotStarters = (() => {
       guide: { title: 'Three ways to grow', href: 'guides/three-ways-to-grow/index.html' },
       summary: 'Find a way to build learning into your team’s week. Answer three quick questions about your team, get one format to try and two more ideas, and print a short plan.',
       // Points someone planning a full training to the path on Start Here (December 13, 2026; five steps since the Training Follow-Through Planner).
-      note: { before: 'Putting together a full training instead? Try the ', link: { title: 'five-step path', href: 'start/index.html#training' }, after: '.' }
+      note: { before: 'Putting together a full training instead? Try the ', link: { title: 'five-step path', href: 'find/putting-together-training/index.html' }, after: '.' }
     },
     stakeholder: {
       title: 'Stakeholder Map', href: 'tools/stakeholder-map/index.html',
