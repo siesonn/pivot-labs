@@ -11,19 +11,91 @@ main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:64px 48px}
 .site-footer em{font-family:var(--display)}
 h1{margin:0 0 12px}
 .lead{font-size:19px;margin:0 0 28px;max-width:560px}
-.ways{display:flex;flex-wrap:wrap;gap:12px}
+/* Seven compact Start Here tiles (December 2026, owner's pick "fill the empty spaces"): picture and title only, same pictures and tints as Start Here, so every starting point is one click away. Copy any tile change from start/index.html. 3 across on laptops with the training tile spanning the last row, 2 across on tablets, rows on phones. */
+.lead{margin-bottom:32px}
+.back h2{font-size:24px;margin:0 0 16px}
+.art{display:block;width:100%;height:auto}
+.art .t{font:700 11px var(--body)}.art .t2{font:600 9px var(--body)}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile a{display:flex;flex-direction:column;height:100%;border:1px solid var(--control);border-radius:var(--radius);text-decoration:none;color:var(--navy);overflow:hidden;background:var(--ivory)}
+.tile a:hover{background:var(--hover-tint)}
+.tile .pic{padding:12px 24px;background:var(--tile-tint);border-bottom:1px solid var(--card-line)}
+.tile .pic .art{max-width:132px;margin:0 auto}
+.tile .name{display:block;padding:12px 16px 14px;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.25}
+.tile.path{grid-column:1/-1}
+.tile.path a{flex-direction:row;align-items:stretch}
+.tile.path .pic{flex:0 0 220px;display:flex;align-items:center;border-bottom:0;border-right:1px solid var(--card-line)}
+.tile.path .name{align-self:center;padding:12px 24px}
+.also{margin:24px 0 0;font-size:16px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){
   .topbar,.site-footer>div{padding-inline:16px}
   main{padding:40px 16px 48px}
   h1{font-size:32px}.lead{font-size:17px}
-  .ways .btn{width:100%}
+  .tiles{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tile a,.tile.path a{flex-direction:row;align-items:stretch}
+  .tile .pic,.tile.path .pic{flex:0 0 96px;padding:10px 8px;border-bottom:0;border-right:1px solid var(--card-line);display:flex;align-items:center}
+  .tile .name,.tile.path .name{align-self:center;padding:10px 14px;font-size:18px}
 }
 </style></head><body><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="topbar"><a class="brand-name" href="/">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="/start/">Start Here</a><a href="/tools/">All Tools</a><a href="/guides/">Visual Guides</a><a href="/about/">About</a></nav></div></header>
 <main id="main" tabindex="-1">
   <h1>We couldn’t find that page.</h1>
-  <p class="lead">The link may be mistyped or cut off. Here are two good places to pick up from.</p>
-  <p class="ways"><a class="btn primary" href="/start/">Go to Start Here</a><a class="btn" href="/tools/">See All Tools</a></p>
+  <p class="lead">The link may be mistyped or cut off. Pick what’s going on, and we’ll help you find a tool that fits.</p>
+  <section class="back" aria-labelledby="back-title">
+    <h2 id="back-title">Where would you like to start?</h2>
+    <ul class="tiles">
+      <li class="tile"><a href="/find/too-much-on-my-plate/"><div class="pic" style="--tile-tint:var(--navy-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+<rect x="22" y="6" width="62" height="46" rx="6" fill="var(--navy)" stroke="var(--navy)" stroke-width="1.5"/><text x="53" y="33" text-anchor="middle" fill="var(--ivory)" class="t">Do now</text>
+<rect x="88" y="6" width="62" height="46" rx="6" fill="var(--teal)" stroke="var(--navy)" stroke-width="1.5"/><text x="119" y="33" text-anchor="middle" fill="var(--ivory)" class="t">Schedule</text>
+<rect x="22" y="56" width="62" height="46" rx="6" fill="var(--amber-tint)" stroke="var(--navy)" stroke-width="1.5"/><text x="53" y="77" text-anchor="middle" fill="var(--navy)" class="t"><tspan x="53">Delegate</tspan><tspan x="53" dy="13">or discuss</tspan></text>
+<rect x="88" y="56" width="62" height="46" rx="6" fill="var(--mocha-tint)" stroke="var(--navy)" stroke-width="1.5"/><text x="119" y="83" text-anchor="middle" fill="var(--navy)" class="t">Reconsider</text>
+<text x="53" y="114" text-anchor="middle" fill="var(--navy)" class="t2">Urgent</text>
+<text x="119" y="114" text-anchor="middle" fill="var(--navy)" class="t2">Not urgent</text>
+<text x="12" y="54" text-anchor="middle" fill="var(--navy)" class="t2" transform="rotate(-90 12 54)">Important</text>
+</svg></div><span class="name">I have too much on my plate</span></a></li>
+      <li class="tile"><a href="/find/help-with-my-team/"><div class="pic" style="--tile-tint:var(--teal-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+<rect x="22" y="6" width="62" height="48" rx="6" fill="var(--teal-tint)" stroke="var(--navy)" stroke-width="1.5"/><text x="53" y="34" text-anchor="middle" fill="var(--navy)" class="t">Guide</text>
+<rect x="88" y="6" width="62" height="48" rx="6" fill="var(--navy)"/><text x="119" y="34" text-anchor="middle" fill="var(--ivory)" class="t">Stretch</text>
+<rect x="22" y="58" width="62" height="48" rx="6" fill="var(--mocha-tint)" stroke="var(--navy)" stroke-width="1.5"/><text x="53" y="86" text-anchor="middle" fill="var(--navy)" class="t">Direct</text>
+<rect x="88" y="58" width="62" height="48" rx="6" fill="var(--slate-tint)" stroke="var(--navy)" stroke-width="1.5"/><text x="119" y="86" text-anchor="middle" fill="var(--navy)" class="t">Re-engage</text>
+<text x="86" y="116" text-anchor="middle" fill="var(--navy)" class="t2">Skill</text>
+<text x="12" y="58" text-anchor="middle" fill="var(--navy)" class="t2" transform="rotate(-90 12 58)">Will</text>
+</svg></div><span class="name">I need help with my team</span></a></li>
+      <li class="tile"><a href="/find/conversation-to-prepare-for/"><div class="pic" style="--tile-tint:var(--terracotta-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+<path d="M24 18h76a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H58l-16 14V64h-18a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="var(--navy)"/>
+<g stroke="var(--ivory)" stroke-width="3" stroke-linecap="round"><line x1="30" y1="32" x2="88" y2="32"/><line x1="30" y1="44" x2="70" y2="44"/></g>
+<path d="M62 58h72a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8h-16v12l-14-12H62a8 8 0 0 1-8-8V66a8 8 0 0 1 8-8z" fill="var(--teal-tint)" stroke="var(--teal)" stroke-width="2"/>
+<g stroke="var(--teal)" stroke-width="3" stroke-linecap="round"><line x1="66" y1="72" x2="124" y2="72"/><line x1="66" y1="84" x2="100" y2="84"/></g>
+</svg></div><span class="name">I have a conversation to prepare for</span></a></li>
+      <li class="tile"><a href="/find/something-keeps-going-wrong/"><div class="pic" style="--tile-tint:var(--amber-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+<g stroke="var(--navy)" stroke-width="3" stroke-linecap="round" fill="none">
+<line x1="10" y1="60" x2="112" y2="60"/><line x1="40" y1="60" x2="26" y2="20"/><line x1="82" y1="60" x2="68" y2="20"/>
+<line x1="40" y1="60" x2="26" y2="100"/><line x1="82" y1="60" x2="68" y2="100"/></g>
+<rect x="110" y="40" width="42" height="40" rx="8" fill="var(--navy)"/>
+<circle cx="35" cy="38" r="4" fill="var(--teal)"/><circle cx="77" cy="38" r="6" fill="var(--terracotta)"/>
+<circle cx="35" cy="82" r="4" fill="var(--teal)"/><circle cx="77" cy="82" r="4" fill="var(--teal)"/>
+</svg></div><span class="name">Something keeps going wrong</span></a></li>
+      <li class="tile"><a href="/find/decision-to-make/"><div class="pic" style="--tile-tint:var(--slate-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+<g fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 60h26c14 0 14-30 34-30h22"/><path d="M60 60c14 0 14 30 34 30h22"/>
+<path d="M128 22l10 8-10 8"/><path d="M128 82l10 8-10 8"/></g>
+<circle cx="26" cy="60" r="11" fill="var(--navy)"/>
+<rect x="104" y="18" width="40" height="24" rx="6" fill="var(--teal)" opacity="0"/>
+<circle cx="94" cy="30" r="5" fill="var(--teal)"/><circle cx="94" cy="90" r="5" fill="var(--terracotta)"/>
+</svg></div><span class="name">I have a decision to make</span></a></li>
+      <li class="tile"><a href="/tools/emotion-wheel/"><div class="pic" style="--tile-tint:var(--mocha-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path d="M80.0 2.0A58 58 0 0 1 130.2 31.0L126.8 33.0A54 54 0 0 0 80.0 6.0Z" fill="var(--navy)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 6.0A54 54 0 0 1 107.0 13.2L100.0 25.4A40 40 0 0 0 80.0 20.0Z" fill="var(--navy)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M107.0 13.2A54 54 0 0 1 126.8 33.0L114.6 40.0A40 40 0 0 0 100.0 25.4Z" fill="var(--navy)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 20.0A40 40 0 0 1 114.6 40.0L99.1 49.0A22 22 0 0 0 80.0 38.0Z" fill="var(--navy)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M130.2 31.0A58 58 0 0 1 130.2 89.0L126.8 87.0A54 54 0 0 0 126.8 33.0Z" fill="var(--teal)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M126.8 33.0A54 54 0 0 1 134.0 60.0L120.0 60.0A40 40 0 0 0 114.6 40.0Z" fill="var(--teal)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M134.0 60.0A54 54 0 0 1 126.8 87.0L114.6 80.0A40 40 0 0 0 120.0 60.0Z" fill="var(--teal)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M114.6 40.0A40 40 0 0 1 114.6 80.0L99.1 71.0A22 22 0 0 0 99.1 49.0Z" fill="var(--teal)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M130.2 89.0A58 58 0 0 1 80.0 118.0L80.0 114.0A54 54 0 0 0 126.8 87.0Z" fill="var(--terracotta)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M126.8 87.0A54 54 0 0 1 107.0 106.8L100.0 94.6A40 40 0 0 0 114.6 80.0Z" fill="var(--terracotta)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M107.0 106.8A54 54 0 0 1 80.0 114.0L80.0 100.0A40 40 0 0 0 100.0 94.6Z" fill="var(--terracotta)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M114.6 80.0A40 40 0 0 1 80.0 100.0L80.0 82.0A22 22 0 0 0 99.1 71.0Z" fill="var(--terracotta)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 118.0A58 58 0 0 1 29.8 89.0L33.2 87.0A54 54 0 0 0 80.0 114.0Z" fill="var(--amber)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 114.0A54 54 0 0 1 53.0 106.8L60.0 94.6A40 40 0 0 0 80.0 100.0Z" fill="var(--amber)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M53.0 106.8A54 54 0 0 1 33.2 87.0L45.4 80.0A40 40 0 0 0 60.0 94.6Z" fill="var(--amber)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M80.0 100.0A40 40 0 0 1 45.4 80.0L60.9 71.0A22 22 0 0 0 80.0 82.0Z" fill="var(--amber)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M29.8 89.0A58 58 0 0 1 29.8 31.0L33.2 33.0A54 54 0 0 0 33.2 87.0Z" fill="var(--slate)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M33.2 87.0A54 54 0 0 1 26.0 60.0L40.0 60.0A40 40 0 0 0 45.4 80.0Z" fill="var(--slate)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M26.0 60.0A54 54 0 0 1 33.2 33.0L45.4 40.0A40 40 0 0 0 40.0 60.0Z" fill="var(--slate)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M45.4 80.0A40 40 0 0 1 45.4 40.0L60.9 49.0A22 22 0 0 0 60.9 71.0Z" fill="var(--slate)" stroke="var(--ivory)" stroke-width="1.5"/><path d="M29.8 31.0A58 58 0 0 1 80.0 2.0L80.0 6.0A54 54 0 0 0 33.2 33.0Z" fill="var(--mocha)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M33.2 33.0A54 54 0 0 1 53.0 13.2L60.0 25.4A40 40 0 0 0 45.4 40.0Z" fill="var(--mocha)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M53.0 13.2A54 54 0 0 1 80.0 6.0L80.0 20.0A40 40 0 0 0 60.0 25.4Z" fill="var(--mocha)" fill-opacity=".5" stroke="var(--ivory)" stroke-width="1.5"/><path d="M45.4 40.0A40 40 0 0 1 80.0 20.0L80.0 38.0A22 22 0 0 0 60.9 49.0Z" fill="var(--mocha)" stroke="var(--ivory)" stroke-width="1.5"/><circle cx="80" cy="60" r="21" fill="var(--ivory)"/></svg></div><span class="name">Something’s weighing on me</span></a></li>
+      <li class="tile path"><a href="/find/putting-together-training/"><div class="pic" style="--tile-tint:var(--teal-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+<path d="M22 90L50 36L80 86L110 32L138 78" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+<g class="t" text-anchor="middle"><circle cx="22" cy="90" r="13" fill="var(--navy)"/><text x="22" y="94" fill="var(--ivory)">1</text>
+<circle cx="50" cy="36" r="13" fill="var(--navy)"/><text x="50" y="40" fill="var(--ivory)">2</text>
+<circle cx="80" cy="86" r="13" fill="var(--navy)"/><text x="80" y="90" fill="var(--ivory)">3</text>
+<circle cx="110" cy="32" r="13" fill="var(--navy)"/><text x="110" y="36" fill="var(--ivory)">4</text></g>
+<circle cx="138" cy="78" r="15" fill="var(--teal)"/><path d="M131 78l5 5 9-10" fill="none" stroke="var(--ivory)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div><span class="name">I’m putting together training</span></a></li>
+    </ul>
+    <p class="also">You can also <a href="/tools/">browse all tools</a> or <a href="/guides/">see the visual guides</a>.</p>
+  </section>
 </main>
 <footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span><a href="/">Home</a> · <a href="/guides/">Visual Guides</a> · <a href="/about/">About</a></span></div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>

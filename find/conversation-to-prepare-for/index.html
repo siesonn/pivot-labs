@@ -23,14 +23,30 @@ h1{margin:8px 0 16px}
   .picker-actions .btn,.picker-others .btn{width:100%}
   .picker-others li{flex-direction:column;align-items:stretch}
 }
+/* Find page picture (December 2026, owner's pick "fill the empty spaces"): on laptops (1000 px and up) the same picture as this page's Start Here tile sits in a tinted panel to the right of the questions, so the page isn't half blank and stays tied to the tile people clicked. It stays in view while the suggestion opens. Hidden on tablets and phones, and in print. Decorative, so screen readers skip it. */
+.find-art{display:none}
+.art{display:block;width:100%;height:auto}
+.art .t{font:700 11px var(--body)}.art .t2{font:600 9px var(--body)}
+@media screen and (min-width:1000px){
+  .find-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+  .find-art{display:block;position:sticky;top:32px;margin-top:8px;padding:32px 36px;background:var(--find-tint);border:1px solid var(--card-line);border-radius:var(--radius)}
+  .find-art .art{max-width:228px;margin:0 auto}
+}
 </style></head><body><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="topbar"><a class="brand-name" href="../../">Pivot Labs</a><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="../../start/index.html">Start Here</a><a href="../../tools/index.html">All Tools</a><a href="../../guides/index.html">Visual Guides</a><a href="../../about/index.html">About</a></nav></div></header>
 <main id="main" tabindex="-1">
+<div class="find-layout"><div class="find-main">
   <p class="eyebrow">Find a tool</p>
   <h1>I have a conversation to prepare for</h1>
   <p class="lede">Get ready for a feedback conversation, asking someone higher up for a decision, a <span class="nowrap">follow-up</span> on feedback you got, or helping two people work things out. Answer one question and we’ll point you to a tool that fits, and tell you why.</p>
   <div data-find="talk"></div>
   <noscript><p>This page needs JavaScript to ask its question. You can <a href="../../tools/index.html">browse every tool</a> instead.</p></noscript>
+</div><div class="find-art" aria-hidden="true" style="--find-tint:var(--terracotta-tint)"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+<path d="M24 18h76a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H58l-16 14V64h-18a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="var(--navy)"/>
+<g stroke="var(--ivory)" stroke-width="3" stroke-linecap="round"><line x1="30" y1="32" x2="88" y2="32"/><line x1="30" y1="44" x2="70" y2="44"/></g>
+<path d="M62 58h72a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8h-16v12l-14-12H62a8 8 0 0 1-8-8V66a8 8 0 0 1 8-8z" fill="var(--teal-tint)" stroke="var(--teal)" stroke-width="2"/>
+<g stroke="var(--teal)" stroke-width="3" stroke-linecap="round"><line x1="66" y1="72" x2="124" y2="72"/><line x1="66" y1="84" x2="100" y2="84"/></g>
+</svg></div></div>
   <p class="more">Not quite your situation? <a href="../../start/index.html">Choose another starting point</a>, or <a href="../../tools/index.html">browse every tool</a>.</p>
 </main>
 <footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>Free tools and guides for the everyday parts of leading.</span><span><a href="../../">Home</a> · <a href="../../guides/index.html">Visual Guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>
