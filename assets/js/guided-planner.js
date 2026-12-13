@@ -85,6 +85,8 @@ const GuidedPlanner = (() => {
     let undoState = null;
     let statusTimer;
     let stepTitles = '';  // the step list as last drawn, so it is redrawn only when a title changes
+    const doneSeen = new Set();  // steps whose number has already popped as done
+    const panel = dom.form.closest('.planner-panel');
     let steps = cfg.steps;
     // Called before anything reads the steps, so the list, the count and the buttons follow the answers.
     function sync() {
@@ -144,7 +146,11 @@ const GuidedPlanner = (() => {
           node.addEventListener('click', () => go(i));
         }
         if (i === current) node.setAttribute('aria-current', 'step');
-        else if (reached && i < Math.min(furthest, total)) node.classList.add('step-done');
+        else if (reached && i < Math.min(furthest, total)) {
+          node.classList.add('step-done');
+          // The number pops once, the first time this step turns done (motion only, in the stylesheet).
+          if (!doneSeen.has(i)) { doneSeen.add(i); node.classList.add('mv-just-done'); }
+        }
         const num = el('span', 'step-num', i < total ? String(i + 1) : '✓');
         num.setAttribute('aria-hidden', 'true');
         const label = el('span', 'step-title', title);
@@ -355,7 +361,12 @@ const GuidedPlanner = (() => {
       if (done) {
         dom.result.replaceChildren();
         cfg.renderResult(dom.result, answers, api);
+        // A teal check beside the record's heading. Decorative; hidden in print.
+        const h = dom.result.querySelector('h2');
+        if (h) { const mark = el('span', 'mv-done-mark', '✓'); mark.setAttribute('aria-hidden', 'true'); h.prepend(mark); }
       } else renderStep();
+      // Progress bar on top of the tool panel: empty on step 1, full on the record.
+      if (panel) panel.style.setProperty('--mv-progress', (total ? current / total : 1).toFixed(3));
       // Drawn after the step, so titles reflect answers the step sets as it opens.
       renderSteps();
       showRestart();
@@ -396,6 +407,7 @@ const GuidedPlanner = (() => {
       answers = cfg.initialAnswers();
       current = 0;
       furthest = 0;
+      doneSeen.clear();
       render();
       dom.undoLabel.textContent = 'Answers cleared.';
       dom.undoBar.hidden = false;

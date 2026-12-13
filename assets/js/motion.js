@@ -4,7 +4,22 @@
    Does nothing when the device asks for less motion. The styles are in pivot-labs.css (.mv-pre, .mv-in). */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  // Home tells its story (D-MOTION-2, December 13, 2026): "How it works" (the list marked data-story) lights up
+  // steps 1, 2, 3 in turn when most of it is in view, and the arrows slide in between them. Styles: .mv-story-wait
+  // and .mv-story-go in pivot-labs.css. Its steps skip the plain fade below.
+  function story(list) {
+    list.classList.add('mv-story-wait');
+    var io = new IntersectionObserver(function (l) {
+      if (!l[0].isIntersecting) return;
+      list.classList.add('mv-story-go');
+      list.classList.remove('mv-story-wait');
+      io.disconnect();
+    }, { threshold: 0.6 });
+    io.observe(list);
+  }
   function start() {
+    var told = document.querySelector('[data-story]');
+    if (told) story(told);
     var targets = document.querySelectorAll('.tile, .guide-card, .tool-group, .group-head, .about-section, .result-shots, .collage figure, .intro-step, .band, .picker-card');
     var h = window.innerHeight;
     var io = new IntersectionObserver(function (list) {
@@ -24,7 +39,7 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     targets.forEach(function (t) {
-      if (t.getBoundingClientRect().top < h * 0.92) return;
+      if (t.parentNode === told || t.getBoundingClientRect().top < h * 0.92) return;
       var i = Array.prototype.indexOf.call(t.parentNode.children, t);
       t.style.setProperty('--mv-delay', ((i % 3) * 70) + 'ms');
       t.classList.add('mv-pre');

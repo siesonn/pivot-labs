@@ -429,7 +429,67 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 }
 @keyframes mv-pick{0%{transform:scale(.985)}60%{transform:scale(1.008)}100%{transform:none}}
 @keyframes mv-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* More motion (D-MOTION-2, owner chose D + E + F, December 13, 2026). Same rules as the block above.
+   D. Progress you can see, in the step-by-step tools (guided-planner.js sets --mv-progress, .mv-just-done and
+      .mv-done-mark): the navy bar on top of the tool panel fills with teal as you move through the steps, a step's
+      number pops when it turns done, and a teal check sits beside the record's heading. The teal bar and the check
+      show for everyone; only their movement is off under reduced motion.
+   E. Hover details (mouse only): arrows in buttons and tiles nudge right, the top menu's underline slides in from
+      the left, pictures on Start Here tiles, Visual Guides cards and the home "New" band zoom in a touch, and the
+      Visual Guides topic pills lift 2px.
+   F. Home tells its story (home page only): the hero comes in once on load, and "How it works" lights up steps
+      1, 2, 3 in turn when it scrolls into view (motion.js, the list marked data-story). */
+.planner-panel{position:relative}
+.planner-panel::before{content:"";position:absolute;top:-6px;left:-1px;height:6px;width:calc(var(--mv-progress,0) * (100% + 2px));background:var(--teal);border-radius:var(--radius) var(--radius) 0 0;pointer-events:none}
+.mv-done-mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:var(--teal);color:#fff;font:700 17px/1 var(--body);vertical-align:3px}
+@media (prefers-reduced-motion:no-preference){
+  /* D */
+  .planner-panel::before{transition:width 600ms cubic-bezier(.2,.7,.2,1)}
+  .planner-steps .mv-just-done .step-num{animation:mv-pop 420ms cubic-bezier(.2,.7,.2,1)}
+  .planner-steps [aria-current="step"] .step-num{animation:mv-now 360ms ease-out}
+  .mv-done-mark{animation:mv-pop 520ms 150ms cubic-bezier(.2,.7,.2,1) backwards}
+  /* E (keyboard focus gets the arrow and the menu underline too) */
+  :is(.btn,.tile .go,.intro-go,.hero-btn) svg{transition:transform 180ms ease-out}
+  :is(.btn,.intro-go,.hero-btn):focus-visible svg,.tile a:focus-visible .go svg{transform:translateX(4px)}
+  .site-nav a{position:relative}
+  .site-nav a:not([aria-current="page"])::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 200ms ease-out;pointer-events:none}
+  .site-nav a:not([aria-current="page"]):focus-visible::after{transform:scaleX(1)}
+  @media (hover:hover){
+    :is(.btn,.intro-go,.hero-btn):hover svg,.tile a:hover .go svg{transform:translateX(4px)}
+    .site-nav a:not([aria-current="page"]):hover{text-decoration:none}
+    .site-nav a:not([aria-current="page"]):hover::after{transform:scaleX(1)}
+    .tile .pic .art,.guide-card img,.band img{transition:transform 260ms ease-out}
+    .tile a:hover .pic .art{transform:scale(1.05)}
+    .guide-card:hover img,.band:hover img{transform:scale(1.03)}
+    .jump a{transition:transform 160ms ease-out,background-color 150ms ease,border-color 150ms ease}
+    .jump a:hover{transform:translateY(-2px)}
+  }
+  /* F: the hero comes in once: headline, line, button, then the seal */
+  .hero h1{animation:mv-rise 560ms cubic-bezier(.2,.7,.2,1) backwards}
+  .hero .lead{animation:mv-rise 560ms 110ms cubic-bezier(.2,.7,.2,1) backwards}
+  .hero :is(.hero-go,.skip,.small){animation:mv-rise 560ms 220ms cubic-bezier(.2,.7,.2,1) backwards}
+  .hero-seal img{animation:mv-seal 700ms 200ms cubic-bezier(.2,.7,.2,1) backwards}
+  /* F: How it works, steps 1, 2, 3 in turn, arrows slide in between them */
+  .mv-story-wait .intro-step::after{opacity:0;transform:translateX(-14px)}
+  .mv-story-go .intro-step::after{transition:opacity 300ms ease-out,transform 300ms ease-out}
+  .mv-story-go .intro-step:nth-child(1)::after{transition-delay:380ms}
+  .mv-story-go .intro-step:nth-child(2)::after{transition-delay:760ms}
+  .mv-story-go .intro-pic{animation:mv-light 520ms cubic-bezier(.2,.7,.2,1) backwards}
+  .mv-story-go .intro-num{animation:mv-pop 420ms cubic-bezier(.2,.7,.2,1) backwards}
+  .mv-story-go .intro-step:nth-child(2) :is(.intro-pic,.intro-num){animation-delay:380ms}
+  .mv-story-go .intro-step:nth-child(3) :is(.intro-pic,.intro-num){animation-delay:760ms}
+}
+/* The menu underline lines up with the link text where the links have less padding */
+@media (max-width:740px){.site-nav a:not([aria-current="page"])::after{left:10px;right:10px}}
+@media screen and (min-width:500px) and (max-width:600px){.site-header .site-nav a:not([aria-current="page"])::after{left:6px;right:6px}}
+@keyframes mv-pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:none}}
+@keyframes mv-now{0%{transform:scale(.85)}100%{transform:none}}
+@keyframes mv-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mv-seal{from{opacity:0;transform:scale(.92) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes mv-light{0%{transform:scale(.9)}55%{transform:scale(1.05)}100%{transform:none}}
 @media print{
   .mv-pre,.mv-in{opacity:1!important;transform:none!important}
+  .planner-panel::before,.mv-done-mark{display:none!important}
+  .mv-story-wait .intro-step::after{opacity:1!important;transform:none!important}
   *{animation:none!important;transition:none!important}
 }
