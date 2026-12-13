@@ -47,7 +47,7 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
   .result-shots{grid-template-columns:minmax(0,1fr)}
   .about-close-actions .btn{flex:1 1 100%}
 }
-@media print{.about-close{display:none}.result-shots a{break-inside:avoid}}
+@media print{.about-close{display:none}.result-shots a{break-inside:avoid}.about-section{margin-top:20px;padding-top:20px}.about-section p,.about-section li{margin-bottom:8px}.privacy-rows li{padding:8px 0}}
 
 /* Desktop (since November 30, 2026): the 680px reading column sits centered, and the hero matches it,
    so the title's left edge and the seal's right edge line up with the text below. 776px = 680px + 48px padding each side. */
@@ -94,9 +94,9 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
   .page-hero-seal .page-hero-inner{max-width:1200px}
   .about-section,.about-layout>div>.about-section:first-child{max-width:none;padding:32px 36px}
   /* What Pivot Labs is: text left, the two example results right. */
-  section[aria-labelledby=what-title]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;column-gap:48px}
+  section[aria-labelledby=what-title]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto auto 1fr;column-gap:48px}
   section[aria-labelledby=what-title]>*{grid-column:1}
-  section[aria-labelledby=what-title]>.result-shots{grid-column:2;grid-row:1 / span 3;margin:0!important;align-self:start}
+  section[aria-labelledby=what-title]>.result-shots{grid-column:2;grid-row:1 / span 4;margin:0!important;align-self:start}
   /* Who created Pivot Labs and How Pivot Labs is made side by side. */
   .about-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin-top:24px}
   .about-pair>.about-section{margin-top:0}
@@ -120,6 +120,7 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
   <section class="about-section" aria-labelledby="what-title">
     <h2 id="what-title">What Pivot Labs is</h2>
     <p>Almost everyone who leads ends up figuring it out as they go. The hard conversation, the full plate, the problem that keeps coming back: if that’s you, you’re in good company. Pivot Labs is a set of free tools and visual guides for those moments. Each tool walks you through a real situation and ends with something you can use: a short plan, a brief, or a picture you can share. It’s for formal leaders, for people who lead from their seat, and for anyone who wants a little more guidance in their <span class="nowrap">day-to-day</span> leadership.</p>
+    <p class="words-note"><strong>A quick word on words.</strong> Here, a leader is anyone who helps people move something forward, with or without a title. When we say “manager,” we mean the job, like the person you report to. Managing and leading are both part of the work, and most weeks need some of each.</p>
     <ul class="result-shots" aria-label="Examples of finished tool results">
       <li><a href="../tools/team-culture-check/index.html"><img src="../assets/img/about-result-team-culture-check.webp" width="720" height="540" loading="lazy" decoding="async" alt="A Team Culture Check snapshot: a two by two picture with the team placed in “Open, not yet clear.”"><span><strong>Team Culture Check</strong> Where your team sits right now</span></a></li>
       <li><a href="../tools/eisenhower-matrix/index.html"><img src="../assets/img/about-result-eisenhower-matrix.webp" width="720" height="540" loading="lazy" decoding="async" alt="A finished Eisenhower Matrix: seven tasks sorted into Do now, Schedule, Delegate or discuss, and Reconsider."><span><strong>Eisenhower Matrix</strong> A finished priority map</span></a></li>

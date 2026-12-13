@@ -318,14 +318,14 @@ window.PivotStarters = (() => {
         { id: 'talk', type: 'choice', label: 'Who’s the conversation with?', options: [
           { value: 'team', label: 'Someone I lead.' },
           { value: 'conflict', label: 'Two people I lead who aren’t getting along.' },
-          { value: 'senior', label: 'My manager or senior leaders.' },
+          { value: 'senior', label: 'Someone higher up.' },
           { value: 'gotFeedback', label: 'Someone who gave me feedback.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] }
       ],
       options: [
         tool('feedback', 'When you need to talk with someone about their work.'),
-        tool('executiveAsk', 'When you need a decision from a manager or senior leaders.'),
+        tool('executiveAsk', 'When you need a decision from someone higher up.'),
         tool('receivingFeedback', 'When someone gave you feedback and it’s still on your mind.'),
         tool('conflict', 'When two people you lead aren’t getting along.')
       ],

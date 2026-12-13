@@ -334,7 +334,7 @@ const EmotionWheel = (() => {
   const convo = [
     { value: 'none', label: 'No conversation right now.' },
     { value: 'lead', label: 'Yes, with someone I lead.' },
-    { value: 'boss', label: 'Yes, with my manager or senior leaders.' }
+    { value: 'boss', label: 'Yes, with someone higher up.' }
   ];
   // Steps 3 and 4 fit the feelings picked. Good feelings point to something too: what is working, who helped, what to repeat.
   // Surprise is split by word: Curious and Impressed count as good feelings, the rest as hard ones.
