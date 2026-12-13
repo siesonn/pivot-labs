@@ -199,6 +199,9 @@ const LearningApproachPicker = (() => {
           error: 'Add what people should be doing, so the plan has something to work from.' },
         { id: 'now', type: 'textarea', optional: true, maxlength: 300, label: 'What’s happening now?',
           hint: 'A sentence is plenty.', placeholder: 'Records get updated a day or two later, if at all.' },
+        // December 13, 2026 (owner's call): her second consult question, so the plan starts from what's already been done.
+        { id: 'tried', type: 'textarea', optional: true, maxlength: 300, label: 'What’s been tried so far?',
+          hint: 'A sentence is plenty. If nothing has, that’s worth knowing too.', placeholder: 'A reminder email went out last month.' },
         { id: 'who', type: 'text', optional: true, maxlength: 60, label: 'Who’s it for?',
           hint: 'For example, “new team leads.” It shows in your heading and printout.' },
         { id: 'asker', type: 'text', optional: true, maxlength: 60, label: 'Who asked for this?',
@@ -257,6 +260,7 @@ const LearningApproachPicker = (() => {
     const p = plan(a);
     const out = [resultTitle(a), '', 'What people should be doing: ' + stop(a.should)];
     if (text(a.now)) out.push('What’s happening now: ' + stop(a.now));
+    if (text(a.tried)) out.push('What’s been tried so far: ' + stop(a.tried));
     out.push('', 'Start with: ' + p.chosen.title, p.why);
     p.chosen.tips.forEach(t => out.push('- ' + t));
     if (p.chosen.tool) out.push(tools[p.chosen.tool].before + tools[p.chosen.tool].name + '.');
@@ -358,6 +362,7 @@ const LearningApproachPicker = (() => {
     const s0 = section('The need', 0, api, 'the need');
     s0.append(labelled('What people should be doing:', stop(a.should)));
     if (text(a.now)) s0.append(labelled('What’s happening now:', stop(a.now)));
+    if (text(a.tried)) s0.append(labelled('What’s been tried so far:', stop(a.tried)));
     brief.append(s0);
 
     const s1 = section('Start with: ' + p.chosen.title, 2, api, 'your approach');
@@ -413,7 +418,7 @@ const LearningApproachPicker = (() => {
   }
 
   function initialAnswers() {
-    return { should: '', now: '', who: '', asker: '',
+    return { should: '', now: '', tried: '', who: '', asker: '',
       expect: '', could: '', blocks: [], often: '', size: '',
       approach: '', approachPicked: false, first: '', check: '' };
   }
