@@ -17,7 +17,23 @@
     }, { threshold: 0.6 });
     io.observe(list);
   }
+  // Heading bars draw down once (finishing touches, December 13, 2026). Styles: .mv-edge-wait and .mv-edge-go in
+  // pivot-labs.css; they only apply on the tinted browse pages that have a navy bar on the left of the heading.
+  function edges() {
+    var heads = document.querySelectorAll('body.tinted .group-head, body.tinted .tool-group h2');
+    if (!heads.length) return;
+    var eo = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('mv-edge-go');
+        en.target.classList.remove('mv-edge-wait');
+        eo.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -5% 0px' });
+    heads.forEach(function (h) { h.classList.add('mv-edge-wait'); eo.observe(h); });
+  }
   function start() {
+    edges();
     var told = document.querySelector('[data-story]');
     if (told) story(told);
     var targets = document.querySelectorAll('.tile, .guide-card, .tool-group, .group-head, .about-section, .result-shots, .collage figure, .intro-step, .band, .picker-card');

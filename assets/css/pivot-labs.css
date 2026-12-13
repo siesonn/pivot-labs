@@ -506,3 +506,21 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
   .mv-story-wait .intro-step::after{opacity:1!important;transform:none!important}
   *{animation:none!important;transition:none!important}
 }
+/* Finishing touches (D-LIFTS, owner chose bundle A, December 13, 2026). Same rules as the blocks above: start small,
+   movement only when the device allows it, print unchanged.
+   C. Smooth page changes: moving between pages cross-fades for about 0.2 seconds, and jump links scroll smoothly.
+      Browsers that don't support page transitions just change pages as before.
+   I. The navy bar beside each topic heading on All Tools and Visual Guides draws down once as the heading scrolls
+      into view (motion.js adds .mv-edge-wait, then .mv-edge-go). Without script the plain bar stays.
+   J. On the Find pages, the main button ("Show my suggestion") slides in a small arrow on hover and keyboard focus. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}
+  html{scroll-behavior:smooth}
+  body.tinted :is(.group-head,.tool-group h2).mv-edge-wait,body.tinted :is(.group-head,.tool-group h2).mv-edge-go{border-left-color:transparent;background:linear-gradient(var(--navy),var(--navy)) no-repeat 0 0 / 6px 0 border-box}
+  body.tinted :is(.group-head,.tool-group h2).mv-edge-go{background-size:6px 100%;transition:background-size 520ms cubic-bezier(.2,.7,.2,1)}
+  .picker-form .btn.primary::after{content:"\2192" / "";display:inline-block;width:0;margin-left:0;overflow:hidden;opacity:0;transform:translateX(-6px);transition:width 180ms ease-out,margin-left 180ms ease-out,opacity 180ms ease-out,transform 180ms ease-out}
+  .picker-form .btn.primary:focus-visible::after{width:1em;margin-left:8px;opacity:1;transform:none}
+  @media (hover:hover){.picker-form .btn.primary:hover::after{width:1em;margin-left:8px;opacity:1;transform:none}}
+}
+@media print{body.tinted :is(.group-head,.tool-group h2){border-left-color:var(--navy)!important;background:none!important}}
