@@ -83,12 +83,13 @@ h1{margin:0 0 16px}
 .hero{grid-template-columns:minmax(0,1fr)}.hero .lead{max-width:none}
 .start{margin-top:40px}
 @media(max-width:740px){.start{margin-top:24px}}
-/* New to leading band (December 12, 2026, owner's pick B): under the six tiles, for someone with no team yet or who wants to lead one day. Reuses the .band look with no picture column; four links, each with a short why. Shareable as start/#new-to-leading. */
+/* New to leading band (December 12, 2026, owner's pick B): under the six tiles, for someone with no team yet or who wants to lead one day. Reuses the .band look with no picture column; five links, each with a short why. Shareable as start/#new-to-leading. */
 .band.starter{display:block;margin-top:32px;padding:24px 28px;scroll-margin-top:16px}
 .band.starter h2{margin:0 0 6px;font-size:26px}
 .band.starter>p{margin:0 0 16px;max-width:none}
 .starter-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .starter-links li{display:flex;flex-direction:column;gap:2px}
+.starter-links li:last-child:nth-child(odd){grid-column:1/-1}
 .starter-links a{font-weight:700}
 .starter-links span{font-size:15px}
 .band.starter .also{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--teal);font-size:15px}
@@ -158,12 +159,13 @@ h1{margin:0 0 16px}
     </ul>
     <section class="band starter" id="new-to-leading" aria-labelledby="new-to-leading-title">
       <h2 id="new-to-leading-title">New to leading, or want to lead one day?</h2>
-      <p>You don’t need a team to start. These four are a good place to begin.</p>
+      <p>You don’t need a team to start. These five are a good place to begin.</p>
       <ul class="starter-links">
         <li><a href="../tools/development-options-finder/index.html?for=me">Development Options Finder</a><span>Find one way to grow that fits your week.</span></li>
         <li><a href="../tools/johari-window/index.html">Johari Window</a><span>See how others see you.</span></li>
         <li><a href="../tools/receiving-feedback-reflection/index.html">Receiving Feedback Reflection</a><span>Make the most of feedback you get.</span></li>
         <li><a href="../tools/time-method-picker/index.html">Time Method Picker</a><span>Get your own week in order first.</span></li>
+        <li><a href="../tools/eisenhower-matrix/index.html">Eisenhower Matrix</a><span>Sort what’s on your plate by what’s urgent and what matters.</span></li>
       </ul>
       <p class="also">Stepping into your first lead role? Try the <a href="../tools/90-day-leader-plan/index.html">90-Day Leader Plan</a>.</p>
     </section>
