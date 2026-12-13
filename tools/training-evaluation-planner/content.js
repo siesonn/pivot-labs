@@ -14,6 +14,10 @@
   - End-of-session questions ask about use, not enjoyment (Blume and colleagues 2010; Sitzmann and colleagues 2008).
   - "Now and before" self-ratings: Howard (1980), response-shift bias.
   - Look for stories: Brinkerhoff, The Success Case Method (2003).
+  - A number to track and the same check before and after (owner's idea, December 13, 2026, D-MEASURE). Pairing
+    "can they" (a check) with "are they" (at work) comes from Alliger and colleagues (1997): learning measures and
+    behavior measures are only loosely linked. Tracking a number and pre/post checks are common practice.
+    The readings land on the Training Follow-Through Planner's calendar at 30, 60 and 90 days.
   - The rest is common practice.
   The check methods match the Learning Objective Writer's "How you'll know" lines, so the two tools fit together.
 
@@ -363,6 +367,22 @@ const TrainingEvaluationPlanner = (() => {
     return errors;
   }
 
+  // The same check before the session, too (optional). One check box with its hint.
+  function renderPrePost(wrap, api) {
+    const a = api.answers;
+    const lab = el('label', 'check-line');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.id = 'pre-post';
+    box.checked = !!a.prePost;
+    box.setAttribute('aria-describedby', 'pre-post-hint');
+    box.addEventListener('change', () => api.set('prePost', box.checked));
+    lab.append(box, el('span', null, 'Give the same check before the session, too.'));
+    const hint = el('p', 'small field-hint pre-post-hint', 'Then you can see the change, not just the end. Use a real task where you can. Some people test well and still can’t do it at work. Others do it well and test poorly.');
+    hint.id = 'pre-post-hint';
+    wrap.append(lab, hint);
+  }
+
   // "How did it land?": up to three questions. After three, the rest are switched off until one is unpicked.
   function renderQuestions(wrap, api) {
     const a = api.answers;
@@ -430,8 +450,10 @@ const TrainingEvaluationPlanner = (() => {
   const labelled = (label, value) => [el('strong', null, label + ' '), document.createTextNode(value)];
 
   const resultTitle = a => 'Training evaluation plan' + (text(a.topic) ? ' for ' + text(a.topic) : '');
+  const followLine = 'Put these dates on a calendar with the Training Follow-Through Planner.';
   const selfTip = 'When people rate themselves, ask for two ratings after the training: where they are now, and where they think they were before. Before training, people often rate themselves too high, because they don’t yet know what good looks like.';
   const keepInMind = [
+    'A test shows they can do it. Watching them at work shows they are doing it. Use both, because the two don’t always match.',
     'Other things change too, so it’s hard to prove the training alone made the difference. Aim for a fair picture, not proof.',
     'Find two or three people it worked well for, and one or two it didn’t. Ask what made the difference. Their stories often tell you more than a score.'
   ];
@@ -447,9 +469,13 @@ const TrainingEvaluationPlanner = (() => {
     else before.push('Ask whoever wants this training what they’d need to see to call it a success. Agree on it before you build anything.');
     before.push(text(a.today) ? 'Write down what it’s like today: ' + stop(a.today) : 'Write down what it’s like today, so you’ll have something to compare later.');
     if (managerLine(a)) before.push('Tell their managers what to watch for, and how they can help.');
+    if (text(a.number)) before.push(text(a.numberToday) ? 'Before reading of ' + text(a.number) + ': ' + stop(a.numberToday) : 'Take a before reading of ' + text(a.number) + '.');
+    if (a.prePost) before.push('Give the same checks before the session, so you can compare.');
 
     const objectives = objKept(a).map(r => ({ what: cap(stop(r.what)), check: checkLine(r.check) }));
     const asks = questions.filter(q => a.ask.includes(q.value)).map(q => q.label);
+    const endLines = a.prePost ? ['Give the same checks again and compare them with the before.'] : [];
+    const readings = text(a.number) ? 'Take readings of ' + text(a.number) + ' at about 30, 60 and 90 days.' : '';
     const dos = doKept(a).map(r => ({ what: cap(stop(r.what)), who: whoToAsk(r) }));
     const pickedSupport = supports.filter(s => (a.support || []).includes(s.value)).map(s => s.label);
 
@@ -460,7 +486,7 @@ const TrainingEvaluationPlanner = (() => {
     else later.push('Compare it with what you hoped would change.');
     if (sponsor) later.push('Share what you found with ' + sponsor + '.');
 
-    return { before, objectives, asks, dos, pickedSupport, later };
+    return { before, objectives, asks, endLines, readings, dos, pickedSupport, later };
   }
 
   function plainText(a) {
@@ -471,13 +497,16 @@ const TrainingEvaluationPlanner = (() => {
     p.before.forEach(l => out.push('- ' + l));
     out.push('', 'At the end of the session');
     p.objectives.forEach((o, i) => out.push((i + 1) + '. ' + o.what, '   Check: ' + o.check));
+    p.endLines.forEach(l => out.push(l));
     if (p.asks.length) { out.push('Ask:'); p.asks.forEach(q => out.push('- ' + q)); }
     else out.push('Ask one or two questions about use, like “What will you use first?”');
     out.push('', when(a).heading);
     p.dos.forEach((d, i) => out.push((i + 1) + '. ' + d.what, '   Who to ask: ' + d.who + '.'));
+    if (p.readings) out.push(p.readings);
     if (anySelf(a)) out.push(selfTip);
     if (p.pickedSupport.length) { out.push('To help it stick:'); p.pickedSupport.forEach(s => out.push('- ' + s)); }
     else out.push('To help it stick: plan one thing that backs it up at work, like a check-in with their manager.');
+    out.push(followLine);
     out.push('', 'Later on');
     p.later.forEach(l => out.push('- ' + l));
     out.push('', 'Keep in mind');
@@ -556,6 +585,7 @@ const TrainingEvaluationPlanner = (() => {
     const ol = list(p.objectives.map(o => [el('p', 'plan-item', o.what), el('p', 'plan-sub', '')]), 'ol', 'plan-list');
     [...ol.children].forEach((li, i) => li.lastChild.append(...labelled('Check:', p.objectives[i].check)));
     s2.append(ol);
+    p.endLines.forEach(l => s2.append(el('p', 'plan-tip plan-prepost', l)));
     if (p.asks.length) {
       s2.append(el('p', 'plan-label', 'Ask:'), list(p.asks));
     } else s2.append(el('p', 'plan-label', 'Ask one or two questions about use, like “What will you use first?”'));
@@ -565,9 +595,16 @@ const TrainingEvaluationPlanner = (() => {
     const ol2 = list(p.dos.map(d => [el('p', 'plan-item', d.what), el('p', 'plan-sub', '')]), 'ol', 'plan-list');
     [...ol2.children].forEach((li, i) => li.lastChild.append(...labelled('Who to ask:', p.dos[i].who + '.')));
     s3.append(ol2);
+    if (p.readings) s3.append(el('p', 'plan-readings', p.readings));
     if (anySelf(a)) s3.append(el('p', 'plan-tip', selfTip));
     if (p.pickedSupport.length) s3.append(el('p', 'plan-label', 'To help it stick:'), list(p.pickedSupport));
     else s3.append(el('p', 'plan-label', 'To help it stick, plan one thing that backs it up at work, like a check-in with their manager.'));
+    // Points to the Training Follow-Through Planner, which puts these on a calendar (December 13, 2026).
+    const follow = el('p', 'plan-follow');
+    const fLink = el('a', null, 'Training Follow-Through Planner');
+    fLink.href = '../training-follow-through-planner/index.html';
+    follow.append(document.createTextNode('Put these dates on a calendar with the '), fLink, document.createTextNode('.'));
+    s3.append(follow);
     brief.append(s3);
 
     const s4 = section('Later on', null, api, '');
@@ -613,7 +650,12 @@ const TrainingEvaluationPlanner = (() => {
           hint: 'Ask them, if you can. One or two things is plenty.', placeholder: 'Team leads raise problems in one-on-ones.' },
         { id: 'today', type: 'textarea', optional: true, maxlength: 300, label: 'What’s it like today?',
           hint: 'A quick before picture, so you’ll have something to compare later.',
-          placeholder: 'Most problems first come up at the quarterly review.' }
+          placeholder: 'Most problems first come up at the quarterly review.' },
+        { id: 'number', type: 'text', optional: true, maxlength: 80, label: 'Is there a number you can track?',
+          hint: 'A report you already pull, a count you can keep, or a rating from someone who sees them work. One is plenty.',
+          placeholder: 'problems raised in one-on-ones each month' },
+        { id: 'numberToday', type: 'text', optional: true, maxlength: 60, label: 'Where is it today?',
+          hint: 'Your before reading. A rough number is fine.', showIf: a => !!text(a.number) }
       ]
     },
     {
@@ -639,13 +681,14 @@ const TrainingEvaluationPlanner = (() => {
       nextLabel: 'See my plan',
       fields: [
         { id: 'objectives', type: 'custom', render: renderObjectives, validate: validateObjectives },
+        { id: 'prePost', type: 'custom', render: renderPrePost },
         { id: 'ask', type: 'custom', render: renderQuestions }
       ]
     }
   ];
 
   function initialAnswers() {
-    return { topic: '', who: '', change: '', sponsor: '', success: '', today: '',
+    return { topic: '', who: '', change: '', sponsor: '', success: '', today: '', number: '', numberToday: '', prePost: false,
       dos: [blankDo(1)], when: '', support: [],
       objectives: [blankObj(2)], ask: ['first', 'block'], nextRow: 3 };
   }
