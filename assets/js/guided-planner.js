@@ -394,6 +394,8 @@ const GuidedPlanner = (() => {
         // A teal check beside the record's heading. Decorative; hidden in print.
         const h = dom.result.querySelector('h2');
         if (h) { const mark = el('span', 'mv-done-mark', '✓'); mark.setAttribute('aria-hidden', 'true'); h.prepend(mark); }
+        // Results reveal: the plan's parts come in one by one, the first time only (assets/js/reveal.js).
+        if (window.PivotReveal) window.PivotReveal.play(dom.result);
       } else renderStep();
       // Progress bar on top of the tool panel: empty on step 1, full on the record.
       if (panel) panel.style.setProperty('--mv-progress', (total ? current / total : 1).toFixed(3));
@@ -438,6 +440,7 @@ const GuidedPlanner = (() => {
       current = 0;
       furthest = 0;
       doneSeen.clear();
+      if (window.PivotReveal) window.PivotReveal.forget(dom.result);
       render();
       dom.undoLabel.textContent = 'Answers cleared.';
       dom.undoBar.hidden = false;

@@ -524,3 +524,27 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
   @media (hover:hover){.picker-form .btn.primary:hover::after{width:1em;margin-left:8px;opacity:1;transform:none}}
 }
 @media print{body.tinted :is(.group-head,.tool-group h2){border-left-color:var(--navy)!important;background:none!important}}
+/* Results reveal (D-MOTION-4, owner chose bundle B, December 13, 2026). Same rules as the blocks above.
+   L. When a tool's finished plan or a picker's suggestion (tools and Find pages) appears, its parts come in top to
+      bottom about 0.09 seconds apart; parts still below the screen fade up as you scroll to them. First time per
+      visit only; after Edit and back it just shows (assets/js/reveal.js sets .mv-rv, .mv-rv-wait, .mv-rv-go,
+      .mv-rv-later and .mv-rv-still).
+   M. Guide picture peek (Visual Guides, laptops and desktops with a mouse): resting the mouse on a guide's picture
+      for a moment shows it larger, over the card. Under reduced motion it still shows, with no growing. */
+@media (prefers-reduced-motion:no-preference){
+  #planner-result:is(.mv-rv,.mv-rv-still),.picker-result:is(.mv-rv,.mv-rv-still),
+  .mv-rv-still :is(.picker-card,[data-field]),.mv-rv .picker-card:not(.mv-rv-go){animation:none}
+  .mv-rv-wait,.mv-rv-later{opacity:0}
+  .mv-rv-later{transform:translateY(14px)}
+  .mv-rv-go{animation:mv-up 340ms cubic-bezier(.2,.7,.2,1) var(--mv-rv-delay,0ms) backwards}
+}
+@media screen and (min-width:741px) and (hover:hover) and (pointer:fine){
+  .guide-list .guide-card:has(img:hover){position:relative;z-index:2}
+  .guide-list .guide-card img{position:relative;transform-origin:0 0;transition:transform 0s 0s,box-shadow 0s}
+  .guide-list .guide-card img:hover{z-index:2;transform:scale(2.6);box-shadow:0 18px 40px rgba(26,43,71,.28);transition:transform 0s 450ms,box-shadow 0s 450ms}
+  @media (prefers-reduced-motion:no-preference){
+    .guide-list .guide-card img{transition:transform 200ms ease-out,box-shadow 200ms ease-out}
+    .guide-list .guide-card img:hover{transition:transform 280ms cubic-bezier(.2,.7,.2,1) 450ms,box-shadow 280ms ease-out 450ms}
+  }
+}
+@media print{.mv-rv-wait,.mv-rv-later{opacity:1!important;transform:none!important}}

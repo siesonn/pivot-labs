@@ -346,6 +346,8 @@ const SituationPicker = (() => {
         else result.append(back);
         form.hidden = true;
         result.hidden = false;
+        // Results reveal: the suggestion's parts come in one by one, the first time only (assets/js/reveal.js).
+        if (window.PivotReveal) window.PivotReveal.play(result, 'picker:' + prefix);
         h.focus();
         if (opts.onResult) opts.onResult(chosen, answers);
       }
