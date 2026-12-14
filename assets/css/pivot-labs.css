@@ -94,6 +94,8 @@ a.brand-name:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* Small text and screen-reader-only text */
 .small{font-size:15px}
+/* Guide save note (December 14, 2026): the "To save the image" line under a guide's buttons wraps at the same width as the intro above it. */
+.cta>.small{max-width:var(--intro-width)}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* Session notice: says how entries are handled on this page */
