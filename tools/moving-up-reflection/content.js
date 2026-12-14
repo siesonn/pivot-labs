@@ -47,17 +47,17 @@ const MovingUpReflection = (() => {
 
   // The six want-it lines, each with one question to sit with when it's Partly or Not really.
   const wantLines = [
-    { id: 'want1', text: 'I can say what draws me to this step, beyond the title.',
+    { id: 'want1', short: 'What draws you to it', text: 'I can say what draws me to this step, beyond the title.',
       ask: 'What would still pull you toward this step if the title went away?' },
-    { id: 'want2', text: 'I’m OK spending less time on the hands-on work I’m good at now.',
+    { id: 'want2', short: 'Less hands-on work', text: 'I’m OK spending less time on the hands-on work I’m good at now.',
       ask: 'Which parts of your hands-on work would you miss most? Could you keep a little of it?' },
-    { id: 'want3', text: 'Helping other people do their best work sounds like a good use of my week.',
+    { id: 'want3', short: 'Helping others do their best', text: 'Helping other people do their best work sounds like a good use of my week.',
       ask: 'When you’ve helped someone else get better at something, how did that feel?' },
-    { id: 'want4', text: 'I’m up for the harder calls and conversations a bigger role brings.',
+    { id: 'want4', short: 'Harder calls and conversations', text: 'I’m up for the harder calls and conversations a bigger role brings.',
       ask: 'Think of a hard call someone above you made lately. Would you want to be the one making it?' },
-    { id: 'want5', text: 'I’ve talked with someone in a role like that about what it’s really like.',
+    { id: 'want5', short: 'Knowing what it’s really like', text: 'I’ve talked with someone in a role like that about what it’s really like.',
       ask: 'Who’s in a role like this that you could buy a coffee and ask what it’s really like?' },
-    { id: 'want6', text: 'I’d still want this work if it came with no new title.',
+    { id: 'want6', short: 'Wanting it without the title', text: 'I’d still want this work if it came with no new title.',
       ask: 'If this step came with no new title, would you still want the work? What does that tell you?' }
   ];
 
@@ -260,18 +260,13 @@ const MovingUpReflection = (() => {
     const dl = el('dl');
     const yes = sounds(a);
     const think = thinkAbout(a);
-    if (yes.length) {
-      const ul = el('ul');
-      yes.forEach(l => ul.append(el('li', null, l.text)));
-      const dd = el('dd');
-      dd.append(ul);
-      dl.append(el('dt', null, 'Sounds like you'), dd);
-    }
+    // Short labels, not the full lines, so the page stays light (owner, December 14, 2026).
+    if (yes.length) dl.append(el('dt', null, 'Sounds like you'), el('dd', 'sounds-line', yes.map(l => l.short).join(' · ')));
     if (think.length) {
       const ul = el('ul', 'think-list');
       think.forEach(l => {
         const li = el('li');
-        li.append(el('span', 'think-line', l.text), el('span', 'think-ask', l.ask));
+        li.append(el('strong', 'think-line', l.short + '. '), el('span', 'think-ask', l.ask));
         ul.append(li);
       });
       const dd = el('dd');
@@ -290,8 +285,9 @@ const MovingUpReflection = (() => {
     page.append(want);
 
     const shown = section('What you’ve shown', api, 'shown', 'what you’ve shown');
+    // The examples print on the talk page only, so this page stays short.
     const rows = examplesOf(a);
-    if (rows.length) shown.append(exampleList(rows));
+    if (rows.length) shown.append(el('p', null, rows.length === 1 ? 'Your example is on your talk page.' : 'Your ' + rows.length + ' examples are on your talk page.'));
     else shown.append(el('p', null, 'No examples yet. That’s okay. Ask about it in the talk.'));
     page.append(shown);
 
