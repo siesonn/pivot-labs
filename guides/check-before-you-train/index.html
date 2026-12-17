@@ -37,7 +37,7 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
 .tip p{margin:0;max-width:none}
 .cards{display:grid;gap:16px;margin-top:24px}
 .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cards>div{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.cards>div,.cards>li{padding:16px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
 .cards p{margin:0}
 .cta-band{margin-top:48px;padding:24px;border-radius:var(--radius);background:var(--navy-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cta-band p{margin:0;max-width:none}
@@ -46,9 +46,14 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
 .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cards h3{font-size:20px}
 .questions .if{margin-top:2px}
+/* How to find out band: two text-labelled groups, every card the same ivory (meaning in words, not color). */
+.group{margin:20px 0 0;font-family:var(--body);font-size:15px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.cards.ways{list-style:none;padding:0;margin-top:10px}
+.cards.ways h4{margin:0 0 4px;font-family:var(--display);font-size:20px}
+.cards.ways p+p{margin-top:6px}
 @media screen and (max-width:899px){
   /* Below 900 px the boxes stack in order, one per row. */
-  .cards.two{grid-template-columns:1fr}
+  .cards.two,.cards.three{grid-template-columns:1fr}
 }
 @media screen and (max-width:540px){
   .questions li{grid-template-columns:2em 1fr;padding:14px 16px}
@@ -70,10 +75,12 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
   .guide-section>p{font-size:12.5px}
   .questions{margin-top:8px;gap:5px;max-width:none}.questions li{padding:7px 12px;gap:1px 10px}.questions h3{font-size:15px}.questions p{font-size:12px}.questions .n{font-size:17px}.questions .when{font-size:9.5px;margin-top:1px}
   .tip{margin-top:6px;padding:4px 10px}.tip p{font-size:12px}
-  .cards{margin-top:8px;gap:8px}.cards>div{padding:8px 12px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
+  .cards{margin-top:8px;gap:8px}.cards>div,.cards>li{padding:8px 12px}.cards h3{font-size:14px;margin-bottom:2px}.cards p{font-size:12px}
   .about{margin-top:10px;padding-top:8px}.about p{font-size:11.5px}.about h2{font-size:16px;margin-bottom:2px}.about p+p{margin-top:4px}
   .site-footer>div{padding:6px 0;font-size:11.5px;flex-wrap:nowrap;gap:16px}
-  .cards>div,.about,.tip,.questions li{break-inside:avoid}
+  .group{font-size:10px;margin-top:6px}.cards.ways{margin-top:4px}.cards.ways>li{padding:6px 10px}.cards.ways h4{font-size:13px;margin-bottom:1px}.cards.ways p{font-size:11px}.cards.ways p+p{margin-top:2px}
+.cards>div,.cards>li,.about,.tip,.questions li{break-inside:avoid}
+.guide-section[aria-labelledby="ways-title"]{break-before:page}
   .site-footer{break-before:avoid}
 }
 </style>
@@ -97,7 +104,23 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
     <div class="tip"><p>Only then, pick a way to build the skill.</p></div>
   </section>
 
-  <section class="guide-section" aria-labelledby="ways-title">
+  <section class="guide-section" aria-labelledby="findout-title">
+<h2 id="findout-title">Not sure? Find out first</h2>
+<p>If you can’t answer question 2 yet, check before you guess. Training research looks at three things: what the team needs, what the job takes, and what each person can do now. These five ways cover the last two, and one leader can do them all.</p>
+<h3 class="group">Shows what’s happening</h3>
+<ul class="cards ways three" role="list">
+<li><h4>Watch the work</h4><p><strong>Good for:</strong> seeing what really happens, step by step.</p><p><strong>Misses:</strong> people work differently when someone’s watching. One visit can also be a fluke.</p></li>
+<li><h4>Look at the work itself</h4><p><strong>Good for:</strong> patterns over time, like errors, redos or wait times. Stick to things you can count.</p><p><strong>Misses:</strong> it shows what’s happening, not why.</p></li>
+<li><h4>Try a short task together</h4><p><strong>Good for:</strong> the big question, could they do it if they really had to?</p><p><strong>Misses:</strong> a calm try isn’t a busy day. Make it about the task, not a test of them.</p></li>
+</ul>
+<h3 class="group">Tells you why</h3>
+<ul class="cards ways two" role="list">
+<li><h4>Ask a few people who see the work</h4><p><strong>Good for:</strong> what gets in the way, from more than one angle.</p><p><strong>Misses:</strong> you hear what they think, and people tend to be polite.</p></li>
+<li><h4>Ask the person</h4><p><strong>Good for:</strong> what makes it hard, from the one who does it.</p><p><strong>Misses:</strong> they may not say they’re stuck, especially to you. Try “Walk me through the last time you did it.” Skip “Do you need training?” because it assumes the answer.</p></li>
+</ul>
+<div class="tip"><p>Use two, not one. Each way misses something. Pair one that shows what’s happening with one that tells you why.</p></div>
+</section>
+<section class="guide-section" aria-labelledby="ways-title">
     <h2 id="ways-title">Four ways to build a skill</h2>
     <div class="cards two">
       <div><h3>Job aid</h3><p>For tasks that come up rarely, with steps that are easy to forget.</p></div>
@@ -115,8 +138,8 @@ h3{font-size:18px;line-height:1.3;margin:0 0 8px}
 
   <section class="about" aria-labelledby="about-title">
     <h2 id="about-title">About this guide</h2>
-    <p>This guide is a <span class="nowrap">one-page</span> picture of the ideas behind the Learning Approach Picker. Asking whether people could do it if they really had to, and checking expectations, obstacles and feedback before skills, comes from Robert Mager and Peter Pipe’s work on performance problems. Looking at the work before the person comes from Thomas Gilbert. When a job aid fits comes from Allison Rossett and Lisa Schafer. The feedback and follow-through lines draw on research listed in Sources. The rest is common practice. The examples, drawing and wording are Pivot Labs’ own.</p>
-    <p class="small sources"><strong>Sources:</strong> Blume, B. D., Ford, J. K., Baldwin, T. T., &amp; Huang, J. L. (2010). Transfer of training: A meta-analytic review. <cite>Journal of Management, 36</cite>(4), 1065–1105. Gilbert, T. F. (1978). <cite>Human competence: Engineering worthy performance</cite>. McGraw-Hill. Kluger, A. N., &amp; DeNisi, A. (1996). The effects of feedback interventions on performance. <cite>Psychological Bulletin, 119</cite>(2), 254–284. Mager, R. F., &amp; Pipe, P. (1997). <cite>Analyzing performance problems, or You really oughta wanna</cite>. Center for Effective Performance. (First published 1970.) Rossett, A., &amp; Schafer, L. (2007). <cite>Job aids and performance support</cite>. Pfeiffer.</p>
+    <p>This guide is a <span class="nowrap">one-page</span> picture of the ideas behind the Learning Approach Picker. Asking whether people could do it if they really had to, and checking expectations, obstacles and feedback before skills, comes from Robert Mager and Peter Pipe’s work on performance problems. Looking at the work before the person comes from Thomas Gilbert. When a job aid fits comes from Allison Rossett and Lisa Schafer. The five ways to find out, and the advice to mix them, draw on John Newstrom and John Lilyquist’s comparison of needs analysis methods. Looking at the team, the job and the person comes from William McGehee and Paul Thayer, and was built on by Irwin Goldstein and J. Kevin Ford. The feedback and follow-through lines draw on research listed in Sources. The rest is common practice. The examples, drawing and wording are Pivot Labs’ own.</p>
+    <p class="small sources"><strong>Sources:</strong> Blume, B. D., Ford, J. K., Baldwin, T. T., &amp; Huang, J. L. (2010). Transfer of training: A meta-analytic review. <cite>Journal of Management, 36</cite>(4), 1065–1105. Gilbert, T. F. (1978). <cite>Human competence: Engineering worthy performance</cite>. McGraw-Hill. Goldstein, I. L., &amp; Ford, J. K. (2002). <cite>Training in organizations: Needs assessment, development, and evaluation</cite> (4th ed.). Wadsworth. Kluger, A. N., &amp; DeNisi, A. (1996). The effects of feedback interventions on performance. <cite>Psychological Bulletin, 119</cite>(2), 254–284. Mager, R. F., &amp; Pipe, P. (1997). <cite>Analyzing performance problems, or You really oughta wanna</cite>. Center for Effective Performance. (First published 1970.) McGehee, W., &amp; Thayer, P. W. (1961). <cite>Training in business and industry</cite>. Wiley. Newstrom, J. W., &amp; Lilyquist, J. M. (1979). Selecting needs analysis methods. <cite>Training and Development Journal</cite> (October), 52–56. Rossett, A., &amp; Schafer, L. (2007). <cite>Job aids and performance support</cite>. Pfeiffer.</p>
   </section>
 </main>
 <footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span>A visual guide to the Learning Approach Picker.</span><span><a href="../index.html">All guides</a> · <a href="../../about/index.html">About</a> · <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></span></div></footer>

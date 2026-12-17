@@ -68,8 +68,26 @@ const LearningApproachPicker = (() => {
       tips: ['Write what they’ll be able to do by the end.', 'Build in practice, and plan support for after.'] },
     { id: 'findout', title: 'Find out more first',
       bestFor: 'When you can’t tell yet whether they could do it.',
-      tips: ['Watch the work once, or ask two or three people what gets in the way.', 'Then come back and answer again.'] }
+      tips: ['Pick two ways to check from the list below.', 'Then come back and answer the questions again.'] }
   ];
+
+  // How to find out: shown only on the "Find out more first" result (owner card, Dec 16).
+  // Ways and "mix them" draw on Newstrom and Lilyquist (1979); grouping by what's happening / why is common practice.
+  // No ratings or scores of people. Plan: builds/learning-find-out/plan.md.
+  const FIND_INTRO = 'Each way shows part of the picture.';
+  const FIND_GROUPS = [
+    { title: 'Shows what’s happening', ways: [
+      { title: 'Watch the work.', good: 'seeing what really happens, step by step.', misses: 'people work differently when someone’s watching. One visit can also be a fluke.' },
+      { title: 'Look at the work itself.', good: 'patterns over time, like errors, redos or wait times. Stick to things you can count.', misses: 'it shows what’s happening, not why.' },
+      { title: 'Try a short task together.', good: 'the big question, could they do it if they really had to?', misses: 'a calm try isn’t a busy day. Make it about the task, not a test of them.' }
+    ] },
+    { title: 'Tells you why', ways: [
+      { title: 'Ask a few people who see the work.', good: 'what gets in the way, from more than one angle.', misses: 'you hear what they think, and people tend to be polite.' },
+      { title: 'Ask the person.', good: 'what makes it hard, from the one who does it.', misses: 'they may not say they’re stuck, especially to you. Try “Walk me through the last time you did it.” Skip “Do you need training?” because it assumes the answer.' }
+    ] }
+  ];
+  const FIND_TIP = 'Use two, not one. Each way misses something. Pair one that shows what’s happening with one that tells you why.';
+  const wayText = w => 'Good for: ' + w.good + ' Misses: ' + w.misses;
   const find = id => approaches.find(x => x.id === id) || null;
 
   const SKILL = ['jobaid', 'practice', 'coaching', 'training'];
@@ -265,6 +283,14 @@ const LearningApproachPicker = (() => {
     p.chosen.tips.forEach(t => out.push('- ' + t));
     if (p.chosen.tool) out.push(tools[p.chosen.tool].before + tools[p.chosen.tool].name + '.');
     if (p.chosen.id === 'training') out.push(NEXT_TRAINING);
+    if (p.chosen.id === 'findout') {
+      out.push('', 'How to find out', FIND_INTRO);
+      FIND_GROUPS.forEach(g => {
+        out.push(g.title + ':');
+        g.ways.forEach(w => out.push('- ' + w.title + ' ' + wayText(w)));
+      });
+      out.push(FIND_TIP);
+    }
     if (p.also.length) {
       out.push('', 'Also worth doing');
       p.also.forEach(x => out.push('- ' + x.title + '. ' + x.tips[0]));
@@ -381,6 +407,24 @@ const LearningApproachPicker = (() => {
       s1.append(n);
     }
     brief.append(s1);
+
+    if (p.chosen.id === 'findout') {
+      const sf = section('How to find out', null, api, '');
+      sf.classList.add('find-out');
+      sf.append(el('p', null, FIND_INTRO));
+      FIND_GROUPS.forEach(g => {
+        sf.append(el('h4', null, g.title));
+        const ul = el('ul');
+        g.ways.forEach(w => {
+          const li = el('li');
+          li.append(el('strong', null, w.title + ' '), wayText(w));
+          ul.append(li);
+        });
+        sf.append(ul);
+      });
+      sf.append(el('p', 'plan-say', FIND_TIP));
+      brief.append(sf);
+    }
 
     if (p.also.length) {
       const s2 = section('Also worth doing', 1, api, 'what’s going on');
