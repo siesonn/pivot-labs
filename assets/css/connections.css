@@ -1,0 +1,142 @@
+/* "How it all connects" board (connections/index.html, December 2026).
+   A warm cork board: topic card in navy, tool + guide cards in ivory, article cards in amber tint,
+   cards from other topics faded (the card fades, never the text), terracotta strings, navy pins.
+   Laptops get the board; phones and tablets get the stacked case file, which is also the list view.
+   Motion: cards drop and pin in one after another, then the strings draw. Nothing loops.
+   Off under prefers-reduced-motion. Print shows the list. */
+
+.cx-hero{grid-template-columns:minmax(0,1fr)}
+.cx-hero .lede{max-width:var(--intro-width)}
+main.cx{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 48px 48px}
+.cx-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cx-how{margin:0;font-size:18px}
+.cx-start{margin:0 0 18px;font-size:16px}
+
+/* Show as list switch */
+.cx-switch{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 2px;border:0;background:none;font-weight:600;color:var(--navy)}
+.cx-switch-track{position:relative;width:44px;height:24px;border-radius:12px;background:var(--slate-tint);border:1px solid var(--control);flex:0 0 auto}
+.cx-switch-track:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--ivory);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .16s ease-out}
+.cx-switch[aria-checked="true"] .cx-switch-track{background:var(--navy);border-color:var(--navy)}
+.cx-switch[aria-checked="true"] .cx-switch-track:after{transform:translateX(20px)}
+
+/* Topic chips */
+.cx-chips{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.cx-chip{min-height:40px;padding:7px 15px;border-radius:999px;border:1px solid var(--card-line);background:var(--ivory);font-weight:600;font-size:15px;color:var(--navy);line-height:1.2}
+.cx-chip:hover{border-color:var(--navy);background:var(--hover-tint)}
+.cx-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+
+/* The board */
+.cx-board{position:relative;border-radius:12px;border:1px solid var(--card-line);background-color:#E7DFD4;
+  background-image:radial-gradient(rgba(74,63,59,.08) 1px,transparent 1px);background-size:9px 9px;
+  box-shadow:inset 0 0 40px rgba(74,63,59,.12);overflow:hidden}
+.cx-strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.cx-strings path{fill:none;stroke:var(--terracotta);stroke-linecap:round;transition:opacity .2s ease-out,stroke-width .2s ease-out}
+.cx-strings .s-topic{stroke-width:3}
+.cx-strings .s-pair{stroke-width:2;opacity:.6}
+.cx-strings .s-out{stroke-width:2;opacity:.5;stroke-dasharray:1 0}
+.cx-board.has-pick .cx-strings path{opacity:.14}
+.cx-board.has-pick .cx-strings path.on{opacity:1;stroke-width:3.5}
+
+/* Cards (board and list share these) */
+.cx-card{position:absolute;z-index:2;width:220px;background:var(--ivory);border:1px solid var(--card-line);border-radius:var(--radius);
+  box-shadow:0 3px 8px rgba(74,63,59,.16);transform:rotate(var(--r,0deg));transition:box-shadow .16s ease-out,transform .16s ease-out}
+.cx-pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#4a6390,var(--navy) 60%);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.cx-pick{display:block;width:100%;padding:16px 16px 12px;border:0;background:none;text-align:left;color:var(--espresso);border-radius:var(--radius);line-height:1.35}
+.cx-kind{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.cx-name{display:block;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2;color:var(--navy);margin:3px 0 5px}
+.cx-guide{display:block;font-size:15px}
+.cx-guide b{color:var(--teal);font-weight:600}
+.cx-actions{display:none;flex-wrap:wrap;gap:6px 14px;padding:0 16px 14px;font-size:15px;font-weight:600}
+.cx-actions a{white-space:nowrap}
+.cx-more{flex-basis:100%;font-weight:400;color:var(--espresso)}
+.cx-card:hover,.cx-card:focus-within{box-shadow:0 8px 18px rgba(74,63,59,.24);z-index:4}
+.cx-card.selected{z-index:5;box-shadow:0 0 0 3px var(--navy),0 10px 22px rgba(74,63,59,.28)}
+.cx-card.selected .cx-actions{display:flex}
+.cx-board.has-pick .cx-card.dim{box-shadow:0 2px 4px rgba(74,63,59,.1)}
+.cx-board.has-pick .cx-card.dim .cx-pick{opacity:.72}
+
+/* Article cards */
+.cx-card.article{background:var(--amber-tint)}
+.cx-card.article .cx-kind{color:#7A4F3C}
+.cx-card.article .cx-pin{background:radial-gradient(circle at 35% 30%,#c9927a,var(--terracotta) 60%)}
+
+/* Cards from another topic: the card fades, the text stays full strength */
+.cx-card.other{background:rgba(250,248,244,.62);border-style:dashed;border-color:#B9A89B;box-shadow:none}
+.cx-card.other .cx-pick{padding:14px 14px 10px}
+.cx-card.other .cx-guide{display:none}
+.cx-card.other .cx-kind{color:var(--espresso);letter-spacing:.02em;text-transform:none;font-size:14px}
+.cx-card.other .cx-name{font-size:17px;margin-bottom:2px}
+.cx-card.other .cx-pin{background:radial-gradient(circle at 35% 30%,#8ea2b6,var(--slate) 60%)}
+
+/* The topic card */
+.cx-card.topic{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.cx-card.topic .cx-pick{color:var(--ivory)}
+.cx-card.topic .cx-kind{color:#C9D6E3}
+.cx-card.topic .cx-name{color:var(--ivory);font-size:23px}
+.cx-card.topic .cx-pin{background:radial-gradient(circle at 35% 30%,#e0b08f,var(--amber) 60%)}
+.cx-card.topic :focus-visible{outline-color:var(--ivory);box-shadow:0 0 0 2px var(--navy)}
+
+/* Legend */
+.cx-legend{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:14px;font-size:15px;color:var(--espresso)}
+.cx-legend>span{display:inline-flex;align-items:center;gap:8px}
+.cx-key{display:inline-block;width:18px;height:14px;border-radius:3px;border:1px solid var(--card-line);background:var(--ivory)}
+.cx-key.article{background:var(--amber-tint)}
+.cx-key.other{background:rgba(250,248,244,.62);border-style:dashed;border-color:#B9A89B}
+.cx-hint{margin-left:auto;font-style:italic}
+
+/* The stacked case file (phones, tablets, "Show as list", screen readers, print) */
+.cx-file ol{position:relative;list-style:none;margin:8px 0 0;padding:0 0 0 34px;max-width:720px}
+.cx-file ol:before{content:"";position:absolute;left:12px;top:24px;bottom:40px;width:3px;border-radius:2px;background:var(--terracotta);
+  box-shadow:0 2px 2px rgba(0,0,0,.18);transform-origin:top}
+.cx-file li{margin:0 0 16px}
+.cx-file .cx-card{position:relative;width:auto;transform:none}
+.cx-file .cx-pin{left:-30px;top:18px;margin:0}
+.cx-file .cx-card .cx-pick{cursor:default}
+.cx-file .cx-actions{display:flex}
+.cx-file .cx-card.target{box-shadow:0 0 0 3px var(--navy),0 6px 14px rgba(74,63,59,.2)}
+.cx-line{display:block;font-size:15px;margin-top:4px}
+.cx-links{margin:0 16px;padding:8px 0 12px;border-top:1px solid var(--line);font-size:15px;color:var(--espresso)}
+.cx-links b{font-weight:600;margin-right:4px}
+.cx-links button{display:inline;padding:0;border:0;background:none;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.cx-links button:hover{text-decoration-thickness:2px}
+.cx-links .cx-where{color:var(--espresso);font-weight:400}
+.cx-file h2{font-size:20px;margin:6px 0 12px}
+.more{margin:32px 0 0;font-size:15px}
+
+/* Motion: pin, then draw the strings. Runs each time a topic opens. */
+@media (prefers-reduced-motion:no-preference){
+  .cx-card.drop{animation:cx-drop .38s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
+  .cx-card.drop .cx-pin{animation:cx-pin .22s ease-out both;animation-delay:calc(var(--d,0ms) + .3s)}
+  .cx-strings path.draw{animation:cx-draw .42s ease-out both;animation-delay:var(--d,0ms)}
+  .cx-file ol.drop:before{animation:cx-thread .6s ease-out both;animation-delay:var(--d,0ms)}
+}
+@keyframes cx-drop{from{opacity:0;transform:translateY(-26px) rotate(calc(var(--r,0deg) * 3)) scale(1.04)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes cx-pin{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes cx-draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes cx-thread{from{transform:scaleY(0)}to{transform:none}}
+
+@media screen and (max-width:740px){
+  main.cx{padding:22px 16px 40px}
+  .page-hero h1{font-size:32px}
+  .cx-how{font-size:17px}
+  /* Chips swipe sideways; the fade at the edge says there are more */
+  .cx-chips{flex-wrap:nowrap;overflow-x:auto;margin:14px -16px 10px;padding:4px 16px 8px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .cx-chips.at-end{-webkit-mask-image:none;mask-image:none}
+  .cx-chips::-webkit-scrollbar{display:none}
+  .cx-chip{flex:0 0 auto}
+  .cx-file ol{padding-left:30px}
+  .cx-file .cx-pin{left:-26px}
+  .cx-file .cx-name{font-size:19px}
+}
+@media print{
+  .cx-board,.cx-legend,.cx-switch,.cx-chips,.cx-how,.cx-start,.more{display:none!important}
+  .cx-file{display:block!important}
+  .cx-file ol:before,.cx-pin{display:none}
+  .cx-file ol{padding-left:0}
+  .cx-card{box-shadow:none!important;break-inside:avoid}
+  .cx-card.topic{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+  .cx-card.topic .cx-pick,.cx-card.topic .cx-name,.cx-card.topic .cx-kind{color:var(--navy)}
+  .cx-links button{text-decoration:none}
+}
