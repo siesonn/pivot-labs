@@ -476,7 +476,7 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
   /* F: the hero comes in once: headline, line, button, then the seal */
   .hero h1{animation:mv-rise 560ms cubic-bezier(.2,.7,.2,1) backwards}
   .hero .lead{animation:mv-rise 560ms 110ms cubic-bezier(.2,.7,.2,1) backwards}
-  .hero :is(.hero-go,.skip,.small){animation:mv-rise 560ms 220ms cubic-bezier(.2,.7,.2,1) backwards}
+  .hero :is(.hero-go,.go-label,.go-links,.small){animation:mv-rise 560ms 220ms cubic-bezier(.2,.7,.2,1) backwards}
   .hero-seal img{animation:mv-seal 700ms 200ms cubic-bezier(.2,.7,.2,1) backwards}
   /* F: How it works, steps 1, 2, 3 in turn, arrows slide in between them */
   .mv-story-wait .intro-step::after{opacity:0;transform:translateX(-14px)}
