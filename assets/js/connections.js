@@ -356,6 +356,13 @@
   if (qc && D.items[qc]) { state.topic = qt && topics[qt] ? qt : D.items[qc].topic; state.pick = qc; }
   if (state.pick && D.items[state.pick].topic !== state.topic) state.topic = D.items[state.pick].topic;
   lastMode = boardMode();
-  var go = function () { render("topic", null); };
+  /* Arriving from a tool page's "See how this tool connects to the rest" link: bring that tool's card
+     into view (it can sit below the first screen, most of all on phones). Scroll only, no focus move. */
+  var go = function () {
+    render("topic", null);
+    if (!state.pick) return;
+    var c = document.querySelector('.cx-card.selected[data-id="' + cssEsc(state.pick) + '"], .cx-card.target[data-id="' + cssEsc(state.pick) + '"]');
+    if (c && c.offsetParent) c.scrollIntoView({ behavior: "auto", block: "center" });
+  };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
 })();

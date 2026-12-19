@@ -322,6 +322,9 @@ cite{font-style:italic}
 .page-hero h1{margin:0 0 16px;color:var(--ivory)}
 .page-hero .lede{margin:0;max-width:520px;font-size:18px;color:var(--ivory)}
 .page-hero-art{display:block;width:100%;height:auto}
+/* A short line under the lede that points to How it all connects (Dec 19, 2026). Ivory on navy is the same 10:1+ pair as the lede. */
+.page-hero .hero-more{margin:12px 0 0;max-width:520px;font-size:16px;color:var(--ivory)}
+.page-hero .hero-more a{color:var(--ivory);font-weight:700}
 @media screen and (max-width:740px){
   .page-hero-inner{grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 16px 20px}
   .page-hero h1{font-size:32px}
@@ -332,7 +335,7 @@ cite{font-style:italic}
   .page-hero-inner{display:block;padding:0 0 16px}
   .page-hero h1,.page-hero .lede{color:var(--navy)}
   .page-hero .eyebrow{color:var(--teal)}
-  .page-hero-art{display:none}
+  .page-hero-art,.page-hero .hero-more{display:none}
 }
 
 /* Footer at the end of each tool page: related tools, a feedback link, and a few page links.
@@ -349,6 +352,9 @@ cite{font-style:italic}
 .tool-footer .feedback-line{margin:20px 0 8px}
 .tool-footer .footer-links{margin:0}
 .tool-footer .why{display:block}
+/* "See how this tool connects to the rest": written by scripts/connections/build.py, opens the board on this tool's card. */
+.tool-footer .related .board-link{margin:14px 0 0}
+@media(max-width:740px){.tool-footer .related .board-link{margin-top:4px}}
 @media(max-width:1000px){.tool-footer{padding-inline:24px}}
 @media(max-width:740px){.tool-footer{padding:8px 16px 32px}}
 @media print{.tool-footer{display:none!important}.btn.primary{background:#fff;color:var(--navy);border:2px solid var(--navy)}}
@@ -357,7 +363,7 @@ cite{font-style:italic}
 /* Phones: small text links in footers get a thumb-sized tap area.
    The negative side margin keeps the text where it was; only the tappable area grows. */
 @media(max-width:740px){
-  .site-footer a:not(.btn),.tool-footer .footer-links a,.tool-footer .feedback-line a{display:inline-block;padding:11px 6px;margin-inline:-6px}
+  .site-footer a:not(.btn),.tool-footer .footer-links a,.tool-footer .feedback-line a,.tool-footer .board-link a{display:inline-block;padding:11px 6px;margin-inline:-6px}
 }
 
 /* Planner pages: the form is drawn by script. Until the first step is drawn, hold back the parts below it

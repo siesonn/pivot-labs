@@ -6,6 +6,8 @@ It reads the pages themselves, so there is no separate list to keep:
   - tools/index.html: the topics (the All Tools groups) and the tools in each, in order
   - each tool page: its visual guide link and its hand-picked Related tools
   - each guide page: the guide's name (its <h1>)
+  It also writes one line under each tool page's Related tools, "See how this tool connects
+  to the rest", linking to the board opened on that tool's card.
   - scripts/latest/articles/*.html, when that folder exists: each article's META block
     (topic, tool, guide, also, related)
 Output: assets/js/connections-data.js (a script file, because the site's security rules
@@ -53,6 +55,30 @@ for slug, it in list(items.items()):
             fail(f"{slug} lists a related tool that isn't on All Tools: {r}")
         if r != slug:
             it["links"].append(r)
+
+# Each tool page gets a line at the end of its Related tools: "See how this tool connects to the rest",
+# opening the board on that tool's own card. Written here so new tools get it and a tool that changes
+# group keeps a working link. Only the line is touched; it's replaced if it's already there.
+BOARD_LINK = re.compile(r'<p class="board-link">.*?</p>', re.S)
+written = 0
+for slug, it in items.items():
+    if it["kind"] != "tool":
+        continue
+    path = root / "tools" / slug / "index.html"
+    page = path.read_text(encoding="utf-8")
+    line = (f'<p class="board-link"><a href="../../connections/index.html?topic={it["topic"]}&amp;card={slug}">'
+            "See how this tool connects to the rest</a></p>")
+    rel = re.search(r'(<section class="related".*?</ul>)(.*?)(</section>)', page, re.S)
+    if not rel:
+        print(f"  note: {slug} has no Related tools list, so no board link was added")
+        continue
+    middle = BOARD_LINK.sub("", rel.group(2))
+    new = page[:rel.start()] + rel.group(1) + middle + line + rel.group(3) + page[rel.end():]
+    if new != page:
+        path.write_text(new, encoding="utf-8")
+        written += 1
+if written:
+    print(f"connections: updated the board link on {written} tool pages")
 
 # Articles (Latest in Leadership). Only articles in the repo, so banked ones show once they're released.
 arts = root / "scripts" / "latest" / "articles"
