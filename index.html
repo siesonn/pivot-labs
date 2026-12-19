@@ -149,8 +149,18 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 .hero-go{margin:20px 0 10px}
 .hero-btn{gap:8px;font-size:17px;padding:10px 20px;border-color:var(--ivory)}
 .hero-btn svg{width:20px;height:20px}
-.hero .skip{margin:0 0 14px;color:var(--ivory);font-size:16px}
-.hero .skip a{color:var(--ivory);font-weight:700}
+/* Brand color link buttons (December 19, 2026, owner's pick B): the four places you can go straight to. Soft palette tint, 6px full-color left edge, Navy text (8:1 or better on each tint). No arrow, so "I’m ready to get started" stays the one main button. Two by two up to 1000px wide. */
+.hero .go-label{margin:0 0 8px;color:var(--ivory);font-size:16px}
+.go-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.go-links li{display:flex}
+.go-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px 8px 14px;border-left:6px solid;border-radius:var(--radius);color:var(--navy);font-size:16px;font-weight:600;line-height:1.2;text-decoration:none}
+.go-links a.teal{background:var(--teal-tint);border-color:var(--teal)}
+.go-links a.terracotta{background:var(--terracotta-tint);border-color:var(--terracotta)}
+.go-links a.amber{background:var(--amber-tint);border-color:var(--amber)}
+.go-links a.slate{background:var(--slate-tint);border-color:var(--slate)}
+.go-links a:hover{background:var(--ivory)}
+@media(max-width:1000px){.go-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px}.go-links li a{flex:1}}
+@media(max-width:740px){.go-links{max-width:none}.go-links a{padding:8px 10px;font-size:15px}}
 .intro-btn{font-size:17px;padding:10px 24px}
 .first-head{margin:48px 0 16px;font-size:28px}.first-head+.intro{margin-top:0}
 .first-head+.intro h2{font-size:23px}
@@ -171,7 +181,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 .new .latest{margin:-4px 0 16px}
 .new .follow{margin:-8px 0 16px;font-size:16px}
 @media(max-width:740px){.hero-seal img{width:96px;height:96px}.hero-go{margin:16px 0 8px}.hero-btn{width:100%}.intro-foot{justify-content:stretch}.intro-btn{width:100%}}
-@media print{.hero-go,.hero .skip{display:none}}
+@media print{.hero-go,.hero .go-label,.go-links{display:none}}
 </style></head><body><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="topbar"><span class="brand-name">Pivot Labs</span><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="start/index.html">Start Here</a><a href="tools/index.html">All Tools</a><a href="guides/index.html">Visual Guides</a><a href="about/index.html">About</a></nav></div></header>
 <main id="main" tabindex="-1">
@@ -180,9 +190,13 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
       <h1 id="page-title">Leadership tools and frameworks, in one place.</h1>
       <p class="lead">For anyone who leads, with or without a team. Start with what’s going on, and we’ll point you to a tool that fits.</p>
       <p class="hero-go"><a class="btn hero-btn" href="start/index.html">I’m ready to get started<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-      <p class="skip">Already know what you need? Go straight to <a href="tools/index.html">All Tools</a> or <a href="guides/index.html">Visual Guides</a>.</p>
-      <p class="skip">Want the big picture? <a href="connections/index.html">See how it all connects.</a></p>
-      <p class="skip">Putting together training? Try our <a href="find/putting-together-training/index.html">five-step path</a>.</p>
+      <p class="go-label" id="go-label">Or go straight to:</p>
+      <ul class="go-links" aria-labelledby="go-label">
+        <li><a class="teal" href="tools/index.html">All Tools</a></li>
+        <li><a class="terracotta" href="guides/index.html">Visual Guides</a></li>
+        <li><a class="amber" href="connections/index.html">How it all connects</a></li>
+        <li><a class="slate" href="find/putting-together-training/index.html">Training in five steps</a></li>
+      </ul>
       <p class="small">No account, no login, no spam. Each tool runs in your browser.</p>
     </div>
     <div class="hero-seal"><picture><source type="image/webp" srcset="assets/img/pivot-labs-seal-560.webp 560w, assets/img/pivot-labs-seal-800.webp 800w" sizes="266px"><img src="assets/img/pivot-labs-seal-560.png" width="266" height="266" alt=""></picture></div>
