@@ -65,7 +65,7 @@ h1{margin:0 0 16px}
   .more-links .btn{width:100%;text-align:center}
 }
 
-.start-lead{margin:0 0 10px;max-width:none}.latest{margin:0 0 20px;font-size:16px}.start h2{margin-bottom:8px}
+.start-lead{margin:0 0 10px;max-width:none}.start h2{margin-bottom:8px}
 .new{margin-top:56px}.new>h2{margin:0 0 16px;font-size:28px}.new .band{margin-top:0}
 @media(max-width:740px){.new{margin-top:40px}.new>h2{font-size:26px}}
 /* Narrow phones: the picture goes above the text so the paragraph gets the full card width (sitewide polish, December 11, 2026). */
@@ -103,9 +103,10 @@ h1{margin:0 0 16px}
   .intro-foot{margin-top:20px;padding-top:14px;justify-content:flex-start}
 }
 @media print{.intro{display:none}}
-/* Intro video: a compact row in the intro box (poster, play mark, one line) that opens the video in a pop-up. Nothing loads or plays until it is tapped. Files live in assets/video/; the README says how to replace them. */
-.intro-video{margin-top:28px}
-.intro-watch{display:flex;align-items:center;gap:20px;padding:12px;border:1px solid var(--control);border-radius:var(--radius);background:var(--ivory);color:var(--navy);text-decoration:none;max-width:720px;margin:0 auto}
+/* Intro video: a compact row in the intro box (poster, play mark, one line) that opens the video in a pop-up. Nothing loads or plays until it is tapped. Files live in assets/video/; the README says how to replace them.
+   The card (.intro-video) holds the video row and its transcript together (containment review C4, December 20, 2026). */
+.intro-video{max-width:720px;margin:28px auto 0;padding:4px;border:1px solid var(--control);border-radius:var(--radius);background:var(--ivory)}
+.intro-watch{display:flex;align-items:center;gap:20px;padding:8px;border-radius:6px;color:var(--navy);text-decoration:none}
 .intro-watch:hover{background:var(--hover-tint)}
 .intro-thumb{position:relative;flex:0 0 160px;width:160px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--navy)}
 .intro-thumb img{display:block;width:100%;height:100%;object-fit:cover}
@@ -120,7 +121,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 .video-dialog video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy);border-radius:6px}
 @media(max-width:740px){
   .intro-video{margin-top:20px}
-  .intro-watch{gap:14px;padding:10px}
+  .intro-watch{gap:14px;padding:6px}
   .intro-thumb{flex-basis:112px;width:112px}
   .intro-play svg{width:36px;height:36px}
   .intro-watch-txt{font-size:15px}.intro-watch-txt strong{font-size:17px}
@@ -128,11 +129,12 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
   .video-dialog h2{font-size:19px}
 }
 @media print{.video-dialog{display:none!important}}
-/* Transcript of the intro video, under the video row. Closed by default; the narration plus what the screen shows. */
-.transcript{max-width:720px;margin:12px auto 0}
+/* Transcript of the intro video, inside the video card under the video row. Closed by default; the narration plus what the screen shows. */
+.transcript{margin:4px 8px 0;border-top:1px solid var(--line)}
+@media(max-width:740px){.transcript{margin-inline:6px}}
 .transcript summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--teal);cursor:pointer}
 .transcript summary:hover{text-decoration:underline}
-.transcript-body{padding:4px 0 0}.transcript-body p{margin:0 0 10px;font-size:16px}
+.transcript-body{padding:4px 0 4px}.transcript-body p{margin:0 0 10px;font-size:16px}
 .transcript-screen{padding-top:10px;border-top:1px solid var(--line)}
 
 /* Navy hero band (since November 22, 2026), matching the page header band on All tools and Visual guides.
@@ -178,8 +180,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 .first-band .transcript summary{color:var(--navy)}
 @media(max-width:740px){.first-band{padding:28px 0 32px}}
 @media print{.first-band{display:none}}
-.new .latest{margin:-4px 0 16px}
-.new .follow{margin:-8px 0 16px;font-size:16px}
+.new .follow{margin:-4px 0 16px;font-size:16px}
 @media(max-width:740px){.hero-seal img{width:96px;height:96px}.hero-go{margin:16px 0 8px}.hero-btn{width:100%}.intro-foot{justify-content:stretch}.intro-btn{width:100%}}
 @media print{.hero-go,.hero .go-label,.go-links{display:none}}
 </style></head><body><a class="skip-link" href="#main">Skip to main content</a>
@@ -259,7 +260,6 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 
   <section class="new" aria-labelledby="new-title">
     <h2 id="new-title">New on Pivot Labs</h2>
-    <p class="latest"><strong>Latest:</strong> <a href="tools/moving-up-reflection/index.html">Moving Up Reflection</a>, a new tool, with its visual guide <a href="guides/want-it-show-it-talk-it-through/index.html">Want it, show it, talk it through</a>.</p>
     <p class="follow">New tools and guides land most weeks. <a href="https://www.linkedin.com/in/siesonn" target="_blank" rel="noopener">Follow along on LinkedIn</a>.</p>
     <div class="band">
       <a href="guides/want-it-show-it-talk-it-through/index.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="guides/want-it-show-it-talk-it-through/want-it-show-it-talk-it-through-share-520.webp"><img src="guides/want-it-show-it-talk-it-through/want-it-show-it-talk-it-through-share.png" width="1080" height="1350" alt=""></picture></a>

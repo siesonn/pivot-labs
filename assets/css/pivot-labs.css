@@ -342,48 +342,51 @@ cite{font-style:italic}
   .page-hero-art,.page-hero .hero-more{display:none}
 }
 
-/* Footer at the end of each tool page: related tools, a feedback link, and a few page links.
-   It never prints, and it is hidden in the Eisenhower Matrix and Team Development Map screenshot view. */
+/* End of each tool page: share link, related tools and the feedback line (an <aside>), then the same footer band
+   as guide pages (.tool-page-footer). Neither prints, and both are hidden in the Eisenhower Matrix and Team Development Map screenshot view. */
 .tool-footer{max-width:1200px;margin:0 auto;padding:8px 48px 40px}
 .tool-footer.wide{max-width:1440px}
 .tool-footer .share-tool{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 0 24px}
 .tool-footer .share-tool p{margin:0}
 .tool-footer .share-tool input{flex:1 1 100%;max-width:560px}
-.tool-footer .related{padding-top:24px;border-top:1px solid var(--line)}
+.tool-footer .related{max-width:760px;padding-top:24px;border-top:1px solid var(--line)}
 .tool-footer h2{margin:0 0 8px;font-size:22px}
 .tool-footer .related ul{margin:0;padding-left:20px}
 .tool-footer .related li{margin:6px 0;max-width:720px}
-.tool-footer .feedback-line{margin:20px 0 8px}
-.tool-footer .footer-links{margin:0}
+.tool-footer .feedback-line{margin:24px 0 0}
 .tool-footer .why{display:block}
 /* "See how this tool connects to the rest": written by scripts/connections/build.py, opens the board on this tool's card. */
 .tool-footer .related .board-link{margin:14px 0 0}
 @media(max-width:740px){.tool-footer .related .board-link{margin-top:4px}}
 @media(max-width:1000px){.tool-footer{padding-inline:24px}}
 @media(max-width:740px){.tool-footer{padding:8px 16px 32px}}
-@media print{.tool-footer{display:none!important}.btn.primary{background:#fff;color:var(--navy);border:2px solid var(--navy)}}
-.capture-mode .tool-footer{display:none}
+/* Footer band on tool pages (containment review C3, December 20, 2026): a full-width line like the guide pages, so the page content ends before the footer starts. */
+.tool-page-footer{border-top:1px solid var(--line)}
+footer.tool-page-footer>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:24px;font-size:15px}
+.tool-page-footer em{font-family:var(--display)}
+@media print{.tool-footer,.tool-page-footer{display:none!important}.btn.primary{background:#fff;color:var(--navy);border:2px solid var(--navy)}}
+.capture-mode .tool-footer,.capture-mode .tool-page-footer{display:none}
 
 /* Phones: small text links in footers get a thumb-sized tap area.
    The negative side margin keeps the text where it was; only the tappable area grows. */
 @media(max-width:740px){
-  .site-footer a:not(.btn),.tool-footer .footer-links a,.tool-footer .feedback-line a,.tool-footer .board-link a{display:inline-block;padding:11px 6px;margin-inline:-6px}
+  .site-footer a:not(.btn),.tool-footer .feedback-line a,.tool-footer .board-link a{display:inline-block;padding:11px 6px;margin-inline:-6px}
 }
 
 /* Planner pages: the form is drawn by script. Until the first step is drawn, hold back the parts below it
    (Back/Continue, Share, About, footer) so nothing visible jumps down when the form appears. The script adds
    .planner-ready to the body once the first step is drawn. Each planner page has a <noscript> rule that
    keeps Share, About and the footer visible if script does not run. */
-.planner-page:not(.planner-ready) .planner-nav,.planner-page:not(.planner-ready) .share,.planner-page:not(.planner-ready) .about,.planner-page:not(.planner-ready) .tool-footer{display:none}
+.planner-page:not(.planner-ready) .planner-nav,.planner-page:not(.planner-ready) .share,.planner-page:not(.planner-ready) .about,.planner-page:not(.planner-ready) .tool-footer,.planner-page:not(.planner-ready) .tool-page-footer{display:none}
 
 /* Header and footer line up on every page (December 2026). Tool work areas can be wider underneath.
    The two-class selectors win over the width each page sets for itself. */
 .site-header .topbar{max-width:1200px;padding-inline:48px}
-footer.tool-footer.tool-footer{max-width:1200px;padding-inline:48px}
+.tool-footer.tool-footer{max-width:1200px;padding-inline:48px}
 footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 /* The four wide map tools (Eisenhower Matrix, Team Development Map, Stakeholder Map, Role Risk Map) keep their 1440 px work area (settled December 7, 2026), so the header and footer widen with it and the left edges line up (sitewide polish, December 11, 2026). */
-.wide-page .site-header .topbar,.wide-page footer.tool-footer.tool-footer{max-width:1440px}
-@media(max-width:740px){.site-header .topbar,footer.tool-footer.tool-footer,footer.site-footer>div{padding-inline:16px}}
+.wide-page .site-header .topbar,.wide-page .tool-footer.tool-footer,.wide-page footer.site-footer>div{max-width:1440px}
+@media(max-width:740px){.site-header .topbar,.tool-footer.tool-footer,footer.site-footer>div{padding-inline:16px}}
 
 /* Tablets and phones held sideways: no tagline, so the name and menu share one row */
 @media screen and (min-width:500px) and (max-width:1000px){
@@ -402,7 +405,7 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 
 /* Tablet widths: tool pages keep the same left edge as the header and footer (December 2026). */
 @media screen and (min-width:741px) and (max-width:1000px){
-  main#main:has(+footer.tool-footer){padding-inline:48px}
+  main#main:has(+.tool-footer){padding-inline:48px}
 }
 
 /* Motion (D-MOTION, owner chose "lift and respond" plus "settle in as you scroll", December 12, 2026).
