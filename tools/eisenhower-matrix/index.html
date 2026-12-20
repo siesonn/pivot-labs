@@ -61,6 +61,8 @@ textarea{resize:vertical;min-height:96px;line-height:1.5}
 .qtitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .qtitle h3{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.25;margin:0}
 .qhead p{font-size:15px;margin:4px 0 0}
+/* Urgent and important tags (Gestalt review, December 20, 2026): the same words as the Urgent vs important guide, so each box says what belongs there, even when the boxes stack on a phone. */
+.qhead .qtag{margin:6px 0 0;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
 /* Inline-block so a wrapped link keeps its arrow after the last word; padding keeps a 44px tap target (copied from the Team Development Map, December 9, 2026) */
 .qlink,.recommend-link{display:inline-block;min-height:44px;padding:11px 0;font-size:15px;font-weight:600;line-height:22px}
 .qlink{margin-top:4px}
@@ -198,6 +200,7 @@ legend{padding:0;font-weight:600}
 #print-surface .count,#print-surface .quadrant[data-zone="do"] .count{background:#fff;border:1px solid #a8a8a8;font-size:10pt;padding:0 8px}
 #print-surface .qtitle h3{font-size:14pt}
 #print-surface .qhead p{font-size:10pt;margin-top:2px}
+#print-surface .qhead .qtag{font-size:8pt;letter-spacing:1px}
 #print-surface .zone{min-height:0;padding:8px}
 #print-surface .task{margin-bottom:6px;padding:6px 8px;background:#fff;border-color:#a8a8a8;box-shadow:none;break-inside:avoid;cursor:default}
 #print-surface .task-content{orphans:2;widows:2}

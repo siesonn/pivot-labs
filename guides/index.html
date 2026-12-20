@@ -36,6 +36,9 @@ h1{margin:8px 0 16px}
 /* Two cards per row on wide screens (Dec 11, 2026). */
 @media screen and (min-width:1000px){
   .guide-list.group{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Buttons line up across a row (Gestalt review, December 20, 2026): the text column fills the card and the button row sits at its bottom, like the Start Here cards. */
+  .guide-card>div{align-self:stretch;display:flex;flex-direction:column}
+  .guide-card .cta{margin-top:auto;padding-top:16px}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media screen and (max-width:740px){

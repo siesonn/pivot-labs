@@ -112,6 +112,8 @@ textarea{resize:vertical;min-height:96px;line-height:1.5}
 fieldset{padding:0;border:0;margin:16px 0;min-width:0}
 legend{padding:0;font-weight:600}
 .hint{font-size:15px;margin:0 0 16px}
+/* A field's tip sits with its hint, above the answer box, so help is in one place (Gestalt review, December 20, 2026) */
+.hint+.field-tip{margin-top:-12px}
 
 /* Answer choices: large clickable labels with a Navy border when selected. Works with radio buttons and checkboxes. */
 .guide-options{display:grid;gap:8px}

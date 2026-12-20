@@ -32,7 +32,7 @@
     keepEmpty true to apply default only while the answer is null (start it as null in initialAnswers)
     note(answers)     suggestion shown under the control; updates as answers change
     showIf(answers)   hide the field unless this returns true (its answer is kept)
-    after     tip shown under the control
+    after     tip shown with the hint, above the control (one place for help, Gestalt review Dec 20, 2026)
     error     message when a required answer is missing
     render(container, api) and validate(answers) for custom fields;
       validate returns [{ errorId, focusId, message }]
@@ -199,10 +199,13 @@ const GuidedPlanner = (() => {
       const described = [];
       const label = resolve(f.label, answers) + (f.optional ? ' (optional)' : '');
       const hint = resolve(f.hint, answers);
+      const tip = f.after ? resolve(f.after, answers) : '';
+      const tipId = 'tip-' + f.id;
       if (f.type === 'choice' || f.type === 'multi') {
         const set = el('fieldset');
         set.append(el('legend', null, label));
         if (hint) { const h = el('p', 'hint', hint); h.id = hintId; set.append(h); described.push(hintId); }
+        if (tip) { const t = el('p', 'hint field-tip', tip); t.id = tipId; set.append(t); described.push(tipId); }
         const opts = el('div', 'guide-options');
         const value = answers[f.id];
         resolve(f.options, answers).forEach((o, i) => {
@@ -227,6 +230,7 @@ const GuidedPlanner = (() => {
         lab.htmlFor = id;
         wrap.append(lab);
         if (hint) { const h = el('p', 'small field-hint', hint); h.id = hintId; wrap.append(h); described.push(hintId); }
+        if (tip) { const t = el('p', 'small field-hint field-tip', tip); t.id = tipId; wrap.append(t); described.push(tipId); }
         const input = el(f.type === 'textarea' ? 'textarea' : 'input');
         if (f.type !== 'textarea') input.type = f.type === 'date' ? 'date' : 'text';
         if (f.type === 'text') input.autocomplete = 'off';
@@ -245,7 +249,6 @@ const GuidedPlanner = (() => {
         note.setAttribute('aria-live', 'polite');
         wrap.append(note);
       }
-      if (f.after) wrap.append(el('p', 'planner-tip', resolve(f.after, answers)));
       return wrap;
     }
 
