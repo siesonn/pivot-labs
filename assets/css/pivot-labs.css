@@ -160,6 +160,8 @@ cite{font-style:italic}
 .planner-steps [aria-current="step"]{background:var(--selected-tint);border-color:var(--navy);font-weight:700}
 .planner-steps [aria-current="step"] .step-num{background:var(--navy);color:var(--ivory)}
 .planner-panel{background:var(--ivory);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:var(--radius);padding:32px 40px 40px}
+/* Long typed words (names, emails, links) wrap instead of pushing the page sideways on phones */
+.planner-panel,#status,#undo-bar{overflow-wrap:anywhere}
 .planner-step-head h2{font-size:28px;margin:8px 0}
 .planner-step-head h2:focus{outline:none}
 .planner-intro{font-size:18px;max-width:680px;margin:0}
