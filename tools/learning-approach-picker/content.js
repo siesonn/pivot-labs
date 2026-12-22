@@ -79,7 +79,7 @@ const LearningApproachPicker = (() => {
     { title: 'Shows what’s happening', ways: [
       { title: 'Watch the work.', good: 'seeing what really happens, step by step.', misses: 'people work differently when someone’s watching. One visit can also be a fluke.' },
       { title: 'Look at the work itself.', good: 'patterns over time, like errors, redos or wait times. Stick to things you can count.', misses: 'it shows what’s happening, not why.' },
-      { title: 'Try a short task together.', good: 'the big question, could they do it if they really had to?', misses: 'a calm try isn’t a busy day. Make it about the task, not a test of them.' }
+      { title: 'Try a short task together.', good: 'answering the big question. Could they do it if they really had to?', misses: 'a calm try isn’t a busy day. Make it about the task, not a test of them.' }
     ] },
     { title: 'Tells you why', ways: [
       { title: 'Ask a few people who see the work.', good: 'what gets in the way, from more than one angle.', misses: 'you hear what they think, and people tend to be polite.' },

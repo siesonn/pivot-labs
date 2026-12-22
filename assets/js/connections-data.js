@@ -160,9 +160,9 @@ window.PL_CONNECTIONS = {
    "links": [
     "readiness-matrix-builder",
     "90-day-leader-plan",
+    "role-risk-map",
     "conflict-conversation-planner",
     "root-cause-finder",
-    "role-risk-map",
     "onboarding-plan-builder",
     "team-culture-check"
    ],
