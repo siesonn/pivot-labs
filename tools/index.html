@@ -34,10 +34,10 @@ h1{margin:8px 0 16px}
   h1{font-size:32px}
   .tool-index{grid-template-columns:minmax(0,1fr);gap:16px}
 }
-/* Top-menu pages on the page tint (December 12, 2026, owner's call, UX option A): each group is an ivory panel with a faint shadow and a navy bar on its heading, same as Visual Guides and About. Screen only; print keeps the tan line on white. */
+/* Top-menu pages on the page tint (December 12, 2026, owner's call, UX option A): each group is an ivory panel with the soft resting shadow (December 22, 2026) and a navy bar on its heading, same as Visual Guides and About. Screen only; print keeps the tan line on white. */
 @media screen{
   .tool-index{gap:24px}
-  .tool-group{padding:22px 24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(36,57,92,.08)}
+  .tool-group{padding:22px 24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-rest)}
   .tool-group h2{border-left:6px solid var(--navy);padding-left:12px;margin-bottom:10px;font-size:20px}
   .tool-icon{background:var(--page-tint)}
 }

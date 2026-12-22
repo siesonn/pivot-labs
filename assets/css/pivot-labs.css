@@ -37,6 +37,10 @@
   --body:"Source Sans 3",Calibri,Arial,sans-serif;
   /* Shape */
   --radius:8px;
+  /* Soft shadows (D-DEPTH, owner chose A, December 22, 2026). Two resting heights, navy-tinted, never black: cards sit low, the step-by-step tool panel a little higher. The lift is for a card under the mouse or holding keyboard focus. Screen only. Never on seals, the header, buttons at rest, answer boxes or fields, and never in place of an outline: a shadow is too faint to mark an edge, and high-contrast mode removes it. */
+  --shadow-rest:0 1px 3px rgba(26,43,71,.14),0 6px 16px rgba(26,43,71,.14);
+  --shadow-panel:0 2px 5px rgba(26,43,71,.10),0 12px 32px rgba(26,43,71,.16);
+  --shadow-lift:0 16px 34px rgba(26,43,71,.26);
   /* Intro width (sitewide polish, December 11, 2026): one width for the opening paragraph on the home, Find, tool and guide pages. About 85 characters a line at 18 px. */
   --intro-width:760px;
 }
@@ -162,6 +166,7 @@ cite{font-style:italic}
 .planner-panel{background:var(--ivory);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:var(--radius);padding:32px 40px 40px}
 /* Long typed words (names, emails, links) wrap instead of pushing the page sideways on phones */
 .planner-panel,#status,#undo-bar{overflow-wrap:anywhere}
+@media screen{.planner-panel{box-shadow:var(--shadow-panel)}}
 .planner-step-head h2{font-size:28px;margin:8px 0}
 .planner-step-head h2:focus{outline:none}
 .planner-intro{font-size:18px;max-width:680px;margin:0}
@@ -416,12 +421,14 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 .guide-card,.tile a,.tool-group a,.band,.picker-card,.picker-others li,.guide-options label{transition:box-shadow 180ms ease-out,background-color 150ms ease}
 .btn{transition:box-shadow 150ms ease-out,background-color 150ms ease}
 @media (hover:hover){
-  .guide-card:hover,.tile a:hover,.tool-group a:hover,.band:hover,.picker-card:hover,.picker-others li:hover{box-shadow:0 10px 24px rgba(26,43,71,.14)}
+  .guide-card:hover,.tile a:hover,.band:hover{box-shadow:var(--shadow-lift)}
+  .tool-group a:hover,.picker-card:hover,.picker-others li:hover{box-shadow:0 10px 24px rgba(26,43,71,.14)}
   .guide-options label:hover{box-shadow:0 4px 10px rgba(26,43,71,.10)}
   .btn:not(:disabled):hover{box-shadow:0 4px 10px rgba(26,43,71,.16)}
 }
-.guide-card:focus-within{box-shadow:0 10px 24px rgba(26,43,71,.14)}
-.tile a:focus-visible,.tool-group a:focus-visible{box-shadow:0 0 0 2px var(--ivory),0 10px 24px rgba(26,43,71,.14)}
+.guide-card:focus-within{box-shadow:var(--shadow-lift)}
+.tile a:focus-visible{box-shadow:0 0 0 2px var(--ivory),var(--shadow-lift)}
+.tool-group a:focus-visible{box-shadow:0 0 0 2px var(--ivory),0 10px 24px rgba(26,43,71,.14)}
 .tile a:active,.tool-group a:active{box-shadow:0 3px 8px rgba(26,43,71,.12)}
 .btn:not(:disabled):active{box-shadow:none}
 .guide-options label:has(input:checked){box-shadow:inset 0 0 0 1px var(--navy),0 4px 12px rgba(26,43,71,.12)}
