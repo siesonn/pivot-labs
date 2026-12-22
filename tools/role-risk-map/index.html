@@ -64,6 +64,8 @@ textarea{resize:vertical;min-height:96px;line-height:1.5}
 #print-surface .qlink,.capture-mode .qlink{display:none!important}
 .quadrant[data-zone="cover"] .qlink{color:var(--ivory)}
 .quadrant[data-zone="cover"] .qlink:focus-visible{outline-color:var(--ivory);box-shadow:0 0 0 2px var(--navy)}
+/* Soft shadows (December 22, 2026): the side panel sits a little higher, like the step-by-step tool panel; the four boxes sit low, like cards. Screen only. */
+@media screen{.sidebar{box-shadow:var(--shadow-panel)}.quadrant{box-shadow:var(--shadow-rest)}}
 .zone{padding:16px;min-height:120px}
 .empty{font-size:15px;text-align:center;padding:24px 8px;pointer-events:none}
 /* Empty quadrants: drag works on wider screens; on phones, Move to is the way to place a card (matches the Eisenhower Matrix, November 30, 2026). */
