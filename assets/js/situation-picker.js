@@ -11,6 +11,8 @@
   config
     questions         fields in the guided planner's shape (see assets/js/guided-planner.js):
                       { id, type: 'choice' | 'multi', label, hint, options, showIf, optional, error }
+                      note (optional, own page only) is { before, link: { title, href }, after }: one line with a
+                      link under the choices, for a situation the question has no room for.
     options           [{ id, title, summary, bestFor, href, guide, note }] the things that can be suggested.
                       note (optional) is { before, link: { title, href }, after }: one extra line on the
                       suggestion card, with a link.
@@ -80,6 +82,15 @@ const SituationPicker = (() => {
       return a;
     }
 
+    // One extra line with a link, on the suggestion card or under a question.
+    function noteLine(note) {
+      const link = el('a', null, note.link.title);
+      link.href = note.link.href;
+      const p = el('p', 'picker-note');
+      p.append(note.before, link, note.after);
+      return p;
+    }
+
     // The suggested option: what it is and why it fits.
     function card(option, reason, eyebrow, answers, level) {
       const box = el('section', 'picker-card');
@@ -93,13 +104,7 @@ const SituationPicker = (() => {
         p.append(el('strong', null, 'Why it fits: '), reason);
         box.append(p);
       }
-      if (option.note) {
-        const link = el('a', null, option.note.link.title);
-        link.href = option.note.link.href;
-        const p = el('p', 'picker-note');
-        p.append(option.note.before, link, option.note.after);
-        box.append(p);
-      }
+      if (option.note) box.append(noteLine(option.note));
       if (option.guide) {
         const g = el('p', 'small guide-link', 'Want the picture first? ');
         g.append(guideLink(option.guide, 'See the visual guide'));
@@ -227,6 +232,7 @@ const SituationPicker = (() => {
         set.setAttribute('aria-describedby', described.join(' '));
         set.append(choices, err);
         wrap.append(set);
+        if (q.note) wrap.append(noteLine(q.note));
         return wrap;
       }
 
@@ -254,8 +260,22 @@ const SituationPicker = (() => {
         refresh();
       });
 
+      // After Back, some browsers reload the page and tick the old answers themselves, with no change event.
+      // Read what's ticked, so the answers always match what the person sees.
+      function readTicked() {
+        if (form.hidden) return;
+        cfg.questions.forEach(q => {
+          const ticked = [...questionsWrap.querySelectorAll('input[data-question="' + q.id + '"]:checked')].map(n => n.value);
+          if (ticked.length) answers[q.id] = q.type === 'multi' ? ticked : ticked[0];
+        });
+        refresh();
+      }
+      if (document.readyState !== 'complete') window.addEventListener('load', readTicked);
+      window.addEventListener('pageshow', readTicked);
+
       form.addEventListener('submit', e => {
         e.preventDefault();
+        readTicked();
         const missing = cfg.questions.filter(q => visible(q, answers) && !q.optional && isEmpty(answers[q.id]));
         if (missing.length) {
           missing.forEach(q => {

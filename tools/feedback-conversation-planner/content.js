@@ -155,8 +155,8 @@ const FeedbackPlanner = (() => {
     { id: 'support', type: 'textarea', maxlength: 1000, showIf: on('expect'), label: 'What support will you give?',
       hint: 'Example: A weekly check-in, and I’ll join two calls and share notes after.', error: 'Say what support you’ll give.' },
     { id: 'ifContinues', type: 'textarea', maxlength: 1000, optional: true, showIf: on('expect'), label: 'What happens if it continues?',
-      hint: 'A real step you can take and will take. If you’re not sure what’s allowed, leave this blank and check with HR first. Example: We’ll talk about whether this role is the right fit for now.',
-      note: () => 'If you’re considering formal steps, such as a performance plan, talk with HR first. This planner doesn’t cover formal processes.' },
+      hint: 'A real step you can take and will take. If you’re not sure what’s allowed, leave this blank and check first with HR, or whoever handles this where you work. Example: We’ll talk about whether this role is the right fit for now.',
+      note: () => 'If you’re considering formal steps, such as a performance plan, talk first with HR, or whoever handles this where you work. This planner doesn’t cover formal processes.' },
     { id: 'askDescribe', type: 'text', maxlength: 300, showIf: on('describe'), label: named(n => 'What will you ask to hear ' + n + '’s view?'),
       default: () => 'How did it look from your side?', after: 'Ask, then listen before you suggest anything.', error: 'Write a question to ask.' },
     { id: 'askPattern', type: 'text', maxlength: 300, showIf: on('pattern'), label: 'What will you ask before you suggest a fix?',
@@ -261,8 +261,8 @@ const FeedbackPlanner = (() => {
     }));
     if (a.approach === 'expect') {
       const decided = !!text(a.ifContinues);
-      items.push({ label: 'I’ve decided what happens if it continues, with HR if needed.', done: decided,
-        reminder: 'Decide, with HR if needed, what happens if it continues.' });
+      items.push({ label: 'I’ve decided what happens if it continues, with HR or whoever handles this, if needed.', done: decided,
+        reminder: 'Decide, with HR or whoever handles this if needed, what happens if it continues.' });
     }
     return items;
   }
@@ -317,7 +317,7 @@ const FeedbackPlanner = (() => {
       case 'describe': return { title: 'Next step to agree on', pairs: [['Next step', a.nextStep]] };
       case 'pattern': return { title: 'Next step to agree on', pairs: [['What will change, and your support', a.change]] };
       case 'expect': return { title: 'The expectation', pairs: [['What needs to change, and by when', a.expectation], ['Support you’ll give', a.support],
-        ['If it continues', text(a.ifContinues) || 'To decide before you talk, with HR if needed.']] };
+        ['If it continues', text(a.ifContinues) || 'To decide before you talk, with HR or whoever handles this, if needed.']] };
       default: return null;
     }
   }

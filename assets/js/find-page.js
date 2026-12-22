@@ -16,9 +16,11 @@
   if (!found) return;
   // Tool addresses in starters.js are written from the home page. A Find page sits two folders down.
   const up = root.dataset.up || '../../';
-  const config = Object.assign({}, found, { options: found.options.map(o => Object.assign({}, o, { href: up + o.href },
+  const fromHere = note => Object.assign({}, note, { link: { title: note.link.title, href: up + note.link.href } });
+  const config = Object.assign({}, found, { questions: found.questions.map(q => (q.note ? Object.assign({}, q, { note: fromHere(q.note) }) : q)),
+    options: found.options.map(o => Object.assign({}, o, { href: up + o.href },
     o.guide ? { guide: { title: o.guide.title, href: up + o.guide.href } } : {},
-    o.note ? { note: Object.assign({}, o.note, { link: { title: o.note.link.title, href: up + o.note.link.href } }) } : {})) });
+    o.note ? { note: fromHere(o.note) } : {})) });
   SituationPicker.create(config).mount(root, {
     idPrefix: 'find-' + key,
     headingLevel: 2,

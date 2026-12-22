@@ -452,6 +452,8 @@ const GuidedPlanner = (() => {
     }
     dom.form.addEventListener('input', readInput);
     dom.form.addEventListener('change', e => { if (e.target.type === 'radio' || e.target.type === 'checkbox') readInput(e); });
+    // After Back, a browser can tick or fill the first step's old answers without telling the page. Start clean instead.
+    dom.form.setAttribute('autocomplete', 'off');
     dom.form.addEventListener('submit', e => {
       e.preventDefault();
       sync();

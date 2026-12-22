@@ -15,6 +15,8 @@ const RoleClarityBuilder = (() => {
   const text = value => (value || '').trim();
   const isOwn = a => a.whose === 'own';
   const isTeam = a => a.whose === 'team';
+  // A role in another team, department or organization. Nothing is suggested for it, because it isn't the leader's to set.
+  const isOutside = a => a.whose === 'outside';
   const personName = a => text(a.person);
 
   // Who has the last word on shared work
@@ -43,6 +45,9 @@ const RoleClarityBuilder = (() => {
     { id: 'updates', label: 'Updates to senior leaders, clients, or other teams', brief: 'Updates to senior leaders, clients, or other teams', suggested: 'tell' }
   ];
 
+  // The leader's choice, or the suggested one until they choose. A role outside the team starts empty.
+  const levelOf = (a, d) => a.decisions[d.id] || (isOutside(a) ? '' : d.suggested);
+
   // Who the leader will go through the sheet with. The choices depend on whose role it is.
   const readerOwn = [
     { value: 'manager', label: 'My manager' },
@@ -55,12 +60,19 @@ const RoleClarityBuilder = (() => {
     { value: 'team', label: 'My team' },
     { value: 'other', label: 'Someone else' }
   ];
-  const readerValue = a => (isOwn(a) ? a.readerOwn : isTeam(a) ? a.readerTeam : '');
+  const readerOutside = [
+    { value: 'person', label: 'The person in this role' },
+    { value: 'lead', label: 'The person they report to' },
+    { value: 'manager', label: 'My manager' },
+    { value: 'other', label: 'Someone else' }
+  ];
+  const readerValue = a => (isOwn(a) ? a.readerOwn : isTeam(a) ? a.readerTeam : isOutside(a) ? a.readerOutside : '');
   function readerText(a) {
     switch (readerValue(a)) {
       case 'manager': return 'my manager';
       case 'team': return 'my team';
       case 'person': return personName(a) || 'the person in this role';
+      case 'lead': return 'the person they report to';
       case 'other': return text(a.readerOther) || 'someone else';
       default: return '';
     }
@@ -266,7 +278,7 @@ const RoleClarityBuilder = (() => {
   // Step 5: one card per decision, plus the leader's own. The same suggested choices for every role.
   function renderDecisions(wrap, api) {
     const a = api.answers;
-    wrap.append(el('p', 'planner-tip', 'For each one, choose who makes the call. Choose “Doesn’t apply” for anything that won’t come up.'));
+    if (!isOutside(a)) wrap.append(el('p', 'planner-tip', 'For each one, choose who makes the call. Choose “Doesn’t apply” for anything that won’t come up.'));
     const list = el('div', 'decision-list');
     wrap.append(list);
 
@@ -295,7 +307,7 @@ const RoleClarityBuilder = (() => {
       const tag = el('span', 'tag', 'Suggested');
       legend.append(el('span', null, d.label + ' '), tag);
       set.append(legend);
-      const updateTag = () => { tag.hidden = a.decisions[d.id] !== d.suggested; };
+      const updateTag = () => { tag.hidden = isOutside(a) || levelOf(a, d) !== d.suggested; };
       let limitWrap;
       const onChange = value => {
         a.decisions[d.id] = value;
@@ -303,7 +315,7 @@ const RoleClarityBuilder = (() => {
         if (limitWrap) limitWrap.hidden = !['decide', 'tell'].includes(value);
         api.set('decisions', a.decisions);
       };
-      set.append(levelOptions('decision-' + d.id, a.decisions[d.id], onChange));
+      set.append(levelOptions('decision-' + d.id, levelOf(a, d), onChange));
       if (d.limit) {
         limitWrap = el('div', 'field decision-limit');
         const lab = el('label', null, 'Up to what amount? (optional)');
@@ -318,7 +330,7 @@ const RoleClarityBuilder = (() => {
         input.setAttribute('aria-describedby', 'spend-limit-hint');
         input.addEventListener('input', () => api.set('spendLimit', input.value));
         limitWrap.append(lab, hint, input);
-        limitWrap.hidden = !['decide', 'tell'].includes(a.decisions[d.id]);
+        limitWrap.hidden = !['decide', 'tell'].includes(levelOf(a, d));
         set.append(limitWrap);
       }
       updateTag();
@@ -388,7 +400,7 @@ const RoleClarityBuilder = (() => {
     });
     renderCustom();
     wrap.append(addButton);
-    wrap.append(el('p', 'planner-tip', 'Pay, hiring, and changes to someone’s job: check with HR before you decide.'));
+    if (!isOutside(a)) wrap.append(el('p', 'planner-tip', 'Pay, hiring, and changes to someone’s job: check with HR, or whoever handles this where you work, before you decide.'));
   }
 
   function validateDecisions(a) {
@@ -404,7 +416,7 @@ const RoleClarityBuilder = (() => {
     const groups = { decide: [], tell: [], check: [] };
     const limit = text(a.spendLimit);
     decisions.forEach(d => {
-      const level = a.decisions[d.id];
+      const level = levelOf(a, d);
       if (!groups[level]) return;
       if (d.limit && limit && level !== 'check') {
         groups[level].push('Spending up to ' + limit);
@@ -521,6 +533,7 @@ const RoleClarityBuilder = (() => {
     titleWrap.append(el('p', 'eyebrow', 'Role clarity sheet'), el('h3', 'brief-title', text(a.title)));
     if (meta.length) titleWrap.append(el('p', 'brief-meta', meta.join(' · ')));
     if (text(a.prompting)) titleWrap.append(el('p', 'brief-meta', 'Why now: ' + text(a.prompting)));
+    if (isOutside(a)) titleWrap.append(el('p', 'brief-meta', 'This is how the role looks from outside the team. Tell me what I’ve missed.'));
     const editTop = el('button', 'btn brief-edit no-print', 'Edit');
     editTop.type = 'button';
     editTop.setAttribute('aria-label', 'Edit the role, who it’s for, and when');
@@ -563,7 +576,7 @@ const RoleClarityBuilder = (() => {
       g.append(el('h4', null, l.label), list(groups[l.value]));
       groupWrap.append(g);
     });
-    decide.append(groupWrap.children.length ? groupWrap : el('p', null, 'No decisions listed yet.'));
+    decide.append(groupWrap.children.length ? groupWrap : el('p', null, isOutside(a) ? 'Still to ask: who decides what.' : 'No decisions listed yet.'));
     brief.append(decide);
 
     const agree = toAgree(a);
@@ -604,16 +617,20 @@ const RoleClarityBuilder = (() => {
       fields: [
         { id: 'whose', type: 'choice', label: 'Whose role is this?', options: [
           { value: 'own', label: 'My own role' },
-          { value: 'team', label: 'A role on my team' }
+          { value: 'team', label: 'A role on my team' },
+          { value: 'outside', label: 'A role outside my team, such as a partner in another department' }
         ], error: 'Choose whose role this is.' },
         { id: 'title', type: 'text', maxlength: 100, label: 'What’s the role called?',
           hint: 'The title or a plain description. Example: Operations supervisor', error: 'Enter the role.' },
-        { id: 'person', type: 'text', maxlength: 60, optional: true, showIf: isTeam, label: 'Who holds the role?',
+        { id: 'person', type: 'text', maxlength: 60, optional: true, showIf: a => isTeam(a) || isOutside(a), label: 'Who holds the role?',
           hint: 'First name or initials. Example: Jordan' },
         { id: 'readerOwn', type: 'choice', showIf: isOwn, label: 'Who will you go through this with?', options: readerOwn,
           error: 'Choose who you’ll go through it with.' },
         { id: 'readerTeam', type: 'choice', showIf: isTeam, label: 'Who will you go through this with?', options: readerTeam,
           after: 'Go through it with them rather than handing it over. A sheet agreed together works better than one written for someone.',
+          error: 'Choose who you’ll go through it with.' },
+        { id: 'readerOutside', type: 'choice', showIf: isOutside, label: 'Who will you go through this with?', options: readerOutside,
+          after: 'This role isn’t yours to define. Write down how it looks from where you sit, then check it with them.',
           error: 'Choose who you’ll go through it with.' },
         { id: 'readerOther', type: 'text', maxlength: 100, showIf: a => readerValue(a) === 'other', label: 'Who?',
           hint: 'A role or title is enough. Example: The new regional director', error: 'Enter who you’ll go through it with.' },
@@ -643,7 +660,9 @@ const RoleClarityBuilder = (() => {
     {
       id: 'decisions',
       title: 'Decisions',
-      intro: 'Agree on this so decisions don’t land in the wrong place. Suggested choices are filled in, and they’re the same for every role. Change any that don’t fit.',
+      intro: a => (isOutside(a)
+        ? 'Fill in what you know about who decides what. Skip the rest, and ask about it when you talk.'
+        : 'Agree on this so decisions don’t land in the wrong place. Suggested choices are filled in, and they’re the same for every role. Change any that don’t fit.'),
       fields: [{ id: 'decisions', type: 'custom', render: renderDecisions, validate: validateDecisions }]
     },
     {
@@ -665,13 +684,11 @@ const RoleClarityBuilder = (() => {
   ];
 
   function initialAnswers() {
-    const levelsBySuggestion = {};
-    decisions.forEach(d => { levelsBySuggestion[d.id] = d.suggested; });
     return {
-      whose: '', title: '', person: '', readerOwn: '', readerTeam: '', readerOther: '', prompting: '', when: '',
+      whose: '', title: '', person: '', readerOwn: '', readerTeam: '', readerOutside: '', readerOther: '', prompting: '', when: '',
       runs: [blankRow('runs', 1)], shared: [blankRow('shared', 2)], others: [blankRow('others', 3)], people: [blankRow('people', 4)],
       nextRow: 5,
-      decisions: levelsBySuggestion, spendLimit: '', custom: [], customNext: 1,
+      decisions: {}, spendLimit: '', custom: [], customNext: 1,
       confirm: '', unsure: '', revisit: '', checks: []
     };
   }

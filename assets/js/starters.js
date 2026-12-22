@@ -43,7 +43,8 @@ window.PivotStarters = (() => {
     executiveAsk: {
       title: 'Executive Ask Builder', href: 'tools/executive-ask-builder/index.html',
       guide: { title: 'Ask first, ask again', href: 'guides/ask-first-ask-again/index.html' },
-      summary: 'Prepare one ask for a decision. Say the ask in one sentence, give just enough context, prepare for concerns, and print a one-page brief.'
+      summary: 'Prepare one ask for a decision. Say the ask in one sentence, give just enough context, prepare for concerns, and print a one-page brief.',
+      note: { before: 'Could a client, or anyone else, stall the work? The ', link: { title: 'Stakeholder Map', href: 'tools/stakeholder-map/index.html' }, after: ' helps you plan how to bring them along.' }
     },
     coaching: {
       title: 'Coaching Approach Picker', href: 'tools/coaching-approach-picker/index.html',
@@ -180,7 +181,7 @@ window.PivotStarters = (() => {
       guide: { title: 'Want it, show it, talk it through', href: 'guides/want-it-show-it-talk-it-through/index.html' },
       summary: 'Thinking about a bigger role? Check if you want it, gather what you’ve done lately, and print a page to bring to the talk.'
     },
-    // The "Something’s weighing on me" tile (December 22, 2026): these three share its Find page.
+    // The "Something’s weighing on me" tile (December 22, 2026): these share its Find page, with the Receiving Feedback Reflection.
     emotion: {
       title: 'Emotion Wheel', href: 'tools/emotion-wheel/index.html',
       guide: { title: 'Emotion Wheel', href: 'guides/emotion-wheel/index.html' },
@@ -219,7 +220,7 @@ window.PivotStarters = (() => {
       questions: [
         { id: 'time', type: 'choice', label: 'Which sounds closest?', options: [
           { value: 'list', label: 'I have a long list and don’t know where to start.' },
-          { value: 'handoff', label: 'I know what I want to hand off. I need to plan how.' },
+          { value: 'handoff', label: 'I do too much myself. I want to hand some of it off.' },
           { value: 'busy', label: 'I’m busy all the time, and the work keeps coming back to me.' },
           { value: 'method', label: 'I want a better way to run my day or my week.' },
           { value: 'audit', label: 'My week goes to meetings and interruptions, not my priorities.' },
@@ -228,14 +229,14 @@ window.PivotStarters = (() => {
       ],
       options: [
         tool('eisenhower', 'When you have a list to sort.'),
-        tool('delegation', 'When you already know what you want to hand off.'),
+        tool('delegation', 'When you do too much yourself and want to hand some off.'),
         tool('managingLeading', 'When the work keeps coming back to you.'),
         tool('timeMethod', 'When you want a new way to run your day or week.'),
         tool('timeAudit', "When your week doesn’t match what matters.")
       ],
       suggest(a) {
         if (a.time === 'list') return pick('eisenhower', WHY.matrix);
-        if (a.time === 'handoff') return pick('delegation', WHY.handoff);
+        if (a.time === 'handoff') return pick('delegation', 'Start with one thing. The Delegation Planner helps you agree on what done looks like, who decides what, and when you’ll check in. Not sure what to hand off? Sort your list in the Eisenhower Matrix first.');
         if (a.time === 'busy') return pick('managingLeading', WHY.busy);
         if (a.time === 'method') return pick('timeMethod', WHY.method);
         if (a.time === 'audit') return pick('timeAudit', WHY.audit);
@@ -253,7 +254,9 @@ window.PivotStarters = (() => {
           { value: 'meeting', label: 'A meeting I run with my team.' },
           { value: 'learning', label: 'How my team learns.' },
           { value: 'unsure', label: 'I’m not sure.' }
-        ] },
+        ],
+        // The question is full, so this one is a line under it (December 22, 2026).
+        note: { before: 'Two people who aren’t getting along? Try the ', link: { title: 'Conflict Conversation Planner', href: 'tools/conflict-conversation-planner/index.html' }, after: '.' } },
         { id: 'owners', type: 'choice', label: 'What’s going on?', showIf: a => a.scope === 'team', options: [
           { value: 'owns', label: 'People aren’t sure who owns what.' },
           { value: 'new', label: 'I’m new to this team, or the team is going through a change.' },
@@ -342,7 +345,7 @@ window.PivotStarters = (() => {
         { id: 'talk', type: 'choice', label: 'Who’s the conversation with?', options: [
           { value: 'team', label: 'Someone I lead.' },
           { value: 'conflict', label: 'Two people I lead who aren’t getting along.' },
-          { value: 'senior', label: 'Someone higher up.' },
+          { value: 'senior', label: 'Someone higher up, or a client.' },
           { value: 'movingUp', label: 'Talking with someone higher up about moving up.' },
           { value: 'gotFeedback', label: 'Someone who gave me feedback.' },
           { value: 'unsure', label: 'I’m not sure.' }
@@ -350,7 +353,7 @@ window.PivotStarters = (() => {
       ],
       options: [
         tool('feedback', 'When you need to talk with someone about their work.'),
-        tool('executiveAsk', 'When you need a decision from someone higher up.'),
+        tool('executiveAsk', 'When you need a decision from someone higher up, or a client.'),
         tool('movingUp', 'When you’re thinking about a bigger role and want to talk about it.'),
         tool('receivingFeedback', 'When someone gave you feedback and it’s still on your mind.'),
         tool('conflict', 'When two people you lead aren’t getting along.')
@@ -407,7 +410,7 @@ window.PivotStarters = (() => {
           ] },
         // December 13, 2026 (owner's pick B, step A): the training answer splits so the learning tools are reachable, in path order. The session answer (Training Session Planner) and the stick answer (Training Follow-Through Planner) came the same day. That's five answers plus I'm not sure, the most a question holds.
         { id: 'trainingStage', type: 'choice', label: 'Where are you with the training?', showIf: a => a.wrong === 'training', options: [
-            { value: 'deciding', label: 'We haven’t decided yet if training is the answer.' },
+            { value: 'deciding', label: 'We’re not sure training’s the answer, or we tried it and it didn’t help.' },
             { value: 'goals', label: 'Training’s a go. I need clear goals for it.' },
             { value: 'check', label: 'Training’s a go. I want to know if it works.' },
             { value: 'session', label: 'Training’s a go. I need to plan the session itself.' },
@@ -430,7 +433,7 @@ window.PivotStarters = (() => {
           case 'fires': return pick('rootCause', 'When the same fire keeps coming back, the cause is usually upstream. The Root Cause Finder helps you find it and plan a fix that lasts.');
           case 'person': return pick('feedback', 'A repeat issue with one person’s work calls for a conversation, not a guess. The Feedback Conversation Planner helps you describe what you’ve seen, ask what’s getting in the way, and agree on next steps. If a process or tool is part of it, it points you to the Root Cause Finder.');
           case 'training':
-            if (a.trainingStage === 'deciding') return pick('learningApproach', 'Before anyone builds a course, it helps to know whether training will fix it. Sometimes it will. Often something quicker works better, and this tool helps you find which.');
+            if (a.trainingStage === 'deciding') return pick('learningApproach', 'Before anyone builds a course, or runs one again, it helps to know whether training will fix it. Sometimes it will. Often something quicker works better, and this tool helps you find which.');
             if (a.trainingStage === 'goals') return pick('objectiveWriter', 'Clear goals make the whole training easier to plan. The Learning Objective Writer helps you say what people will be able to do when the training’s over, in a way you can see and check. Set aside about 5 minutes.');
             if (a.trainingStage === 'check') return pick('evaluationPlanner', 'The best time to plan the check is before the training starts. The Training Evaluation Planner starts with what should change at work, then works back to the session. Set aside about 10 minutes.');
             if (a.trainingStage === 'stick') return pick('followThrough', 'No training team to keep it going? The Training Follow-Through Planner puts the weeks after on your calendar: who backs it up, when to check back, and when people practice again. Set aside about 10 minutes.');
@@ -450,19 +453,22 @@ window.PivotStarters = (() => {
           { value: 'feeling', label: 'How I’m feeling. I want to put a word to it.' },
           { value: 'role', label: 'My role. I’m not sure it fits me right now.' },
           { value: 'leading', label: 'How I’m leading. I want to pick one thing to get better at.' },
+          { value: 'feedback', label: 'Feedback I got. It stung, or I can’t stop thinking about it.' },
           { value: 'unsure', label: 'I’m not sure.' }
         ] }
       ],
       options: [
         tool('emotion', 'When you want to put a word to what you’re feeling.'),
         tool('roleFit', 'When you’re not sure your role fits you right now.'),
-        tool('whereToGrow', 'When you want to pick one place to grow as a leader.')
+        tool('whereToGrow', 'When you want to pick one place to grow as a leader.'),
+        tool('receivingFeedback', 'When someone gave you feedback and it’s still on your mind.')
       ],
       suggest(a) {
         switch (a.weighing) {
           case 'feeling': return pick('emotion', '“Stressed” and “fine” cover a lot of ground. Once you have the right word, it’s easier to see what to do next.');
           case 'role': return pick('roleFit', 'When a role feels off, it helps to see which part is off. This one is just for you. There’s no score, and it won’t tell you to stay or go. It takes about 5 minutes.');
           case 'leading': return pick('whereToGrow', 'You don’t have to work on everything at once. Look back at your last month and pick one place to start. There’s no score, and it takes about 5 minutes.');
+          case 'feedback': return pick('receivingFeedback', 'Feedback can sting even when some of it’s useful. The Receiving Feedback Reflection helps you sort what fits from what doesn’t, then pick one thing to try. It takes about 10 minutes.');
           case 'unsure': return pick('emotion', 'Start with the feeling. Once you can name it, it’s easier to tell what’s behind it, whether that’s your role, your team, or something else.');
           default: return null;
         }

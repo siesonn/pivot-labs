@@ -30,8 +30,8 @@ const ConflictPlanner = (() => {
   const lower = value => value ? value.charAt(0).toLowerCase() + value.slice(1) : value;
 
   const HR_STOP = 'This needs more than a conversation with the two of them. Talk with HR, or whoever handles these concerns where you work, before you do anything else. They can tell you what to do next and what not to do on your own. This planner isn’t built for that, so it stops here.';
-  const HR_UNSURE = 'If you’re not sure, check with HR before you talk with either of them. You can keep planning while you wait to hear back.';
-  const HR_PLAN = 'You weren’t sure whether this involves harassment, discrimination, threats or safety. Check with HR before you talk with either of them.';
+  const HR_UNSURE = 'If you’re not sure, check with HR, or whoever handles this where you work, before you talk with either of them. You can keep planning while you wait to hear back.';
+  const HR_PLAN = 'You weren’t sure whether this involves harassment, discrimination, threats or safety. Check with HR, or whoever handles this where you work, before you talk with either of them.';
 
   // The five ways to step in, light to hands-on.
   const approaches = [
@@ -151,7 +151,7 @@ const ConflictPlanner = (() => {
       wrap.append(box);
     },
     validate: a => (a.safety === 'yes'
-      ? [{ errorId: 'err-hrStop', focusId: 'hr-restart', message: 'This planner stops here. Talk with HR before you go further.' }]
+      ? [{ errorId: 'err-hrStop', focusId: 'hr-restart', message: 'This planner stops here. Talk with HR, or whoever handles this where you work, before you go further.' }]
       : [])
   };
 
@@ -263,7 +263,7 @@ const ConflictPlanner = (() => {
   const KEEP = [
     'Stay neutral. Don’t side with either of them in front of the other, or in front of the team.',
     'Keep what each of them tells you private, unless they say it’s okay to share.',
-    'If it turns out to involve harassment, discrimination, threats or safety, stop and talk with HR.'
+    'If it turns out to involve harassment, discrimination, threats or safety, stop and talk with HR, or whoever handles this where you work.'
   ];
 
   // Everything the plan says, in order. Used on screen, in print and in Copy plan.

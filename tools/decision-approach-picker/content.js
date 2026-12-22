@@ -15,7 +15,9 @@ const DecisionPicker = (() => {
   const text = value => (value || '').trim();
   const lines = value => text(value).split('\n').map(s => s.trim()).filter(Boolean);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  // 'yes' chooses between people or changes someone's job. 'work' changes how people work, such as a schedule: same routes as 'no'.
   const isPeople = a => a.people === 'yes';
+  const changesWork = a => a.people === 'work';
   // "How hard is it to undo?" is hidden when something is going wrong right now, so an old answer is ignored.
   const undoOf = a => (a.kind === 'urgent' ? '' : a.undo);
 
@@ -72,10 +74,15 @@ const DecisionPicker = (() => {
     else if (id !== 'steady' && undo === 'hard') extra.push('Because it’s hard to undo, hear from the people it affects, and ask what would make it fail before you commit.');
     if (id === 'compare' && undo === 'easy') extra.push('Since it’s easy to undo, keep it light: two or three criteria, and a date to decide.');
     if (id !== 'steady' && a.kind === 'unsure') extra.push('If parts of it feel familiar and parts feel new, split it and decide each part its own way.');
+    if (changesWork(a) && undo !== 'hard') {
+      extra.push(id === 'steady'
+        ? 'Tell the people it affects what’s changing, as soon as you can.'
+        : 'Because it changes how people work, hear from them before you decide.');
+    }
     if (isPeople(a)) {
       extra.push(id === 'steady'
-        ? 'Follow your organization’s process for decisions about people, and bring in HR as soon as you can.'
-        : 'Check your process with HR, and keep notes about people private.');
+        ? 'Follow your organization’s process for decisions about people, and bring in HR, or whoever handles this where you work, as soon as you can.'
+        : 'Check your process with HR, or whoever handles this where you work, and keep notes about people private.');
     }
     return { id, reason: [base, ...extra].join(' ') };
   }
@@ -98,12 +105,13 @@ const DecisionPicker = (() => {
           { value: 'costly', label: 'Possible, but it would cost time, money, or trust.' },
           { value: 'hard', label: 'Hard or impossible to undo.' }
         ] },
-      { id: 'people', type: 'choice', label: 'Does the decision choose between people, or change someone’s work?',
-        hint: 'For example, hiring, promotion, or who gets an assignment or opportunity. For pay, discipline, or ending someone’s employment, follow your organization’s process, and talk with HR first.',
+      { id: 'people', type: 'choice', label: 'Does the decision affect people at work?',
+        hint: 'For pay, discipline, or ending someone’s employment, follow your organization’s process. Talk first with HR, or whoever handles this where you work.',
         note: a => (isPeople(a) ? 'The tool will ask you to treat everyone the same way and to use initials or letters instead of names. Keep your record private.' : ''),
         options: [
-          { value: 'no', label: 'No.' },
-          { value: 'yes', label: 'Yes.' }
+          { value: 'no', label: 'No, or hardly at all.' },
+          { value: 'work', label: 'Yes. It changes how people work, such as a schedule, a tool, or a process.' },
+          { value: 'yes', label: 'Yes. It chooses between people or changes someone’s job, such as hiring, promotion, or who gets an assignment.' }
         ] }
     ]
   });
@@ -629,11 +637,11 @@ const DecisionPicker = (() => {
     before: { value: 'before', label: 'I set the criteria before I looked at the options.', reminder: 'If you set the criteria after looking at the options, review them with HR or a second reviewer.' },
     evidence: { value: 'evidence', label: 'I scored every option on the same criteria, with the same kinds of evidence.', reminder: 'Check that every option was scored on the same criteria, with the same kinds of evidence.' },
     steps: { value: 'steps', label: 'I followed the same steps, in the same order, for everyone.', reminder: 'Check that everyone went through the same steps, in the same order.' },
-    hr: { value: 'hr', label: 'I’ve checked my process with HR.', reminder: 'Check your process with HR before you share the decision.' },
+    hr: { value: 'hr', label: 'I’ve checked my process with HR, or whoever handles this.', reminder: 'Check your process with HR, or whoever handles this where you work, before you share the decision.' },
     told: { value: 'told', label: 'The people who need to know right now know.', reminder: 'Tell the people who need to know right now.' },
     review: { value: 'review', label: 'I’ve set a time to stop and review.', reminder: 'Set a time to stop and review, even if it’s tomorrow morning.' },
     cause: { value: 'cause', label: 'Once things are calm, I’ll look at what led to this.', reminder: 'Plan to look at what led to this once things are calm.' },
-    hrSoon: { value: 'hrSoon', label: 'I’ve brought in HR, or will as soon as I can.', reminder: 'Bring in HR as soon as you can.' }
+    hrSoon: { value: 'hrSoon', label: 'I’ve brought in HR, or whoever handles this, or I will as soon as I can.', reminder: 'Bring in HR, or whoever handles this where you work, as soon as you can.' }
   };
   function checkItems(methodId, people) {
     if (methodId === 'steady') return [C.told, C.review, C.cause, C.same].concat(people ? [C.hrSoon] : []);

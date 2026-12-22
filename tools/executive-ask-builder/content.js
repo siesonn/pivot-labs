@@ -225,7 +225,7 @@ const ExecutiveAskBuilder = (() => {
       fields: [
         { id: 'ask', type: 'textarea', maxlength: 300, label: 'What decision do you need from them?',
           hint: 'Clear: “Approve hiring three quality reviewers.” Unclear: “Update on quality progress.” Start with a verb.',
-          after: 'If the ask involves people, such as headcount or a role change, describe the work and the need, not the people. Check with HR where it applies.',
+          after: 'If the ask involves people, such as headcount or a role change, describe the work and the need, not the people. If it applies, check with HR, or whoever handles this where you work.',
           error: 'Enter the decision you need.' },
         { id: 'who', type: 'text', maxlength: 100, optional: true, label: 'Who makes the decision?',
           hint: 'A role or title is enough. Example: VP of Operations' },
