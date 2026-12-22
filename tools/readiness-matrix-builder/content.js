@@ -394,7 +394,7 @@ const ReadinessMatrixBuilder = (() => {
     container.append(head);
 
     const remind = el('p', 'matrix-remind no-print');
-    remind.append(el('strong', null, 'Nothing is saved.'), document.createTextNode(' Print or save as a PDF before you close this tab.'));
+    remind.append(el('strong', null, 'Nothing is saved.'), document.createTextNode(' Copy it, print it or save it as a PDF before you leave this page.'));
     const actions = el('div', 'result-actions no-print');
     const print = el('button', 'btn primary', 'Print or save as PDF');
     print.type = 'button';
@@ -480,7 +480,9 @@ const ReadinessMatrixBuilder = (() => {
   const blankState = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blankState;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your matrix', finishLabel: 'See my matrix',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy matrix', done: 'Matrix copied.' }],
+    resultTitle: 'Your matrix', finishLabel: 'See my matrix',
     printSoFar,
     // Exposed for testing.
     STAGES, stageName, means, rampText, behaviorsOf };

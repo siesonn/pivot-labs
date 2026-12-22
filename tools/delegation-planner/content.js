@@ -619,6 +619,7 @@ const DelegationPlanner = (() => {
     // Who decides what guide's colors. Every level shows, so an empty one reads "None for now".
     const scale = el('p', 'level-scale');
     scale.append(el('span', null, 'More up to you'), el('span', 'level-arrow'), el('span', null, 'More with me'));
+    scale.dataset.noCopy = ''; // part of the picture; Copy brief has the three columns in words
     scale.querySelector('.level-arrow').setAttribute('aria-hidden', 'true');
     const groupWrap = el('div', 'brief-groups');
     levels.slice(0, 3).forEach(l => {
@@ -831,7 +832,9 @@ const DelegationPlanner = (() => {
     return JSON.stringify(copy) !== blank;
   }
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your brief',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy brief', done: 'Brief copied.', from: a => (a.includePrep ? 'article.brief, .prep-print' : 'article.brief') }],
+    resultTitle: 'Your brief',
     // Exposed for testing the suggestion logic.
     suggestFrequency, prepNotes, decisionGroups, imageGroups, imageSummary };
 })();

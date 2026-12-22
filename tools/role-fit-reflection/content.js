@@ -158,7 +158,7 @@ const RoleFitReflection = (() => {
   function renderResult(container, a, api) {
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'How it fits'), el('h2', null, 'How your role fits right now'),
-      el('p', null, 'Here’s what’s working, what’s worth a closer look, and one small thing to try. It’s not a score. Use Edit to change an answer, then print it or save it as a PDF.'));
+      el('p', null, 'Here’s what’s working, what’s worth a closer look, and one small thing to try. It’s not a score. Use Edit to change an answer, then copy it, print it or save it as a PDF.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -296,7 +296,9 @@ const RoleFitReflection = (() => {
   const blank = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blank;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'How it fits', finishLabel: 'See how it fits',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy result', done: 'Result copied.' }],
+    resultTitle: 'How it fits', finishLabel: 'See how it fits',
     // Exposed for testing.
     parts, tenures, contexts, working, closer, keepLines };
 })();

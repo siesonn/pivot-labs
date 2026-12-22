@@ -373,7 +373,9 @@ const TeamCultureCheck = (() => {
   const blank = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blank;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your snapshot', finishLabel: 'See my snapshot',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy snapshot', done: 'Snapshot copied.' }],
+    resultTitle: 'Your snapshot', finishLabel: 'See my snapshot',
     // Exposed for testing.
     areas, statements, placement, areaWord, startArea, lineTally, areaTally };
 })();

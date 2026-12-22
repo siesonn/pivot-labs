@@ -223,7 +223,7 @@ const WhereToGrowNext = (() => {
     const place = placeById(a.focus) || places[0];
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your focus'), el('h2', null, 'Your focus for the next month'),
-      el('p', null, 'Questions to sit with and one small thing to try. It’s not a score. Use Edit to change an answer, then print it or save it as a PDF.'));
+      el('p', null, 'Questions to sit with and one small thing to try. It’s not a score. Use Edit to change an answer, then copy it, print it or save it as a PDF.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -369,7 +369,9 @@ const WhereToGrowNext = (() => {
   const blank = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blank;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your focus', finishLabel: 'See my focus',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy result', done: 'Result copied.' }],
+    resultTitle: 'Your focus', finishLabel: 'See my focus',
     // Exposed for testing.
     places, signs, contexts, tickedIn, tickedPlaces, otherPlaces };
 })();

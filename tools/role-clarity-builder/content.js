@@ -481,7 +481,7 @@ const RoleClarityBuilder = (() => {
     const own = isOwn(a);
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your sheet'), el('h2', null, 'Your role clarity sheet'),
-      el('p', null, 'Use Edit to change any section, then print it or save it as a PDF. Go through it with ' + (readerText(a) || 'them') + ' one section at a time.'));
+      el('p', null, 'Use Edit to change any section, then copy it, print it or save it as a PDF. Go through it with ' + (readerText(a) || 'them') + ' one section at a time.'));
     container.append(head);
 
     const open = reminders(a);
@@ -684,7 +684,9 @@ const RoleClarityBuilder = (() => {
   const blank = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blank;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your sheet', finishLabel: 'Review my sheet',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy sheet', done: 'Sheet copied.' }],
+    resultTitle: 'Your sheet', finishLabel: 'Review my sheet',
     // Exposed for testing.
     decisionGroups, toAgree, reminders, readerText, revisitText, checks, lists, kept };
 })();

@@ -325,7 +325,7 @@ const TimeMethodPicker = (() => {
     const s = suggest(a);
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your plan'), el('h2', null, 'Your week plan'),
-      el('p', null, 'Use Edit to change any part, then print it or save it as a PDF to keep.'));
+      el('p', null, 'Use Edit to change any part, then copy it, print it or save it as a PDF to keep.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -416,7 +416,9 @@ const TimeMethodPicker = (() => {
   const blankAnswers = JSON.stringify(initialAnswers());
   const isDirty = a => JSON.stringify(a) !== blankAnswers;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your plan', finishLabel: 'See my week plan',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy plan', done: 'Plan copied.' }],
+    resultTitle: 'Your plan', finishLabel: 'See my week plan',
     // Exposed for testing the suggestion logic.
     suggest, route, methods, lookBack };
 })();

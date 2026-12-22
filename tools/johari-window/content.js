@@ -349,7 +349,7 @@ const JohariWindow = (() => {
     const name = owner(a);
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your window'), el('h2', null, name ? possessive(name) + ' window' : 'Your window'),
-      el('p', null, 'Every word here is a strength. Use the questions below to start a conversation, then print it or save it as a PDF.'));
+      el('p', null, 'Every word here is a strength. Use the questions below to start a conversation, then copy it, print it or save it as a PDF.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -471,7 +471,9 @@ const JohariWindow = (() => {
   }
   const isDirty = a => Boolean(text(a.name) || a.self.length || a.others.length || text(a.share));
 
-  return { steps, initialAnswers, isDirty, renderResult, wordSheet, resultTitle: 'Your window', finishLabel: 'See my window',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy window', done: 'Window copied.' }],
+    wordSheet, resultTitle: 'Your window', finishLabel: 'See my window',
     // Exposed for testing.
     groups, allWords, windowOf };
 })();

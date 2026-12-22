@@ -275,7 +275,7 @@ const NinetyDayPlan = (() => {
   function renderResult(container, a, api) {
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your plan'), el('h2', null, 'Your 90-day plan'),
-      el('p', null, 'Use Edit to change any section, then print it or save it as a PDF. Expect it to change once you’ve listened. That’s what the check-ins are for.'));
+      el('p', null, 'Use Edit to change any section, then copy it, print it or save it as a PDF. Expect it to change once you’ve listened. That’s what the check-ins are for.'));
     container.append(head);
 
     const open = reminders(a);
@@ -511,7 +511,9 @@ const NinetyDayPlan = (() => {
   const blank = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blank;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your plan', finishLabel: 'Review my plan',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy plan', done: 'Plan copied.' }],
+    resultTitle: 'Your plan', finishLabel: 'Review my plan',
     // Exposed for testing.
     tips, questionList, reminders, keptPriorities, checks };
 })();

@@ -18,6 +18,9 @@
     finishLabel      text of the last step's button (optional, default "Review my brief")
     renderResult(container, answers, api)  builds the finished brief
     isDirty(answers) true when leaving the page would lose work
+    copy             (optional) [{ label, done, from }] adds a Copy button after Print for each entry.
+                     from is a selector (or a function that returns one) for the parts of the result to copy as text;
+                     done is what screen readers hear. Needs keep-work.js. Leave it out if the tool makes its own.
 
   field
     id        answer key
@@ -394,6 +397,7 @@ const GuidedPlanner = (() => {
       if (done) {
         dom.result.replaceChildren();
         cfg.renderResult(dom.result, answers, api);
+        addKeep();
         // A teal check beside the record's heading. Decorative; hidden in print.
         const h = dom.result.querySelector('h2');
         if (h) { const mark = el('span', 'mv-done-mark', '✓'); mark.setAttribute('aria-hidden', 'true'); h.prepend(mark); }
@@ -405,6 +409,30 @@ const GuidedPlanner = (() => {
       // Drawn after the step, so titles reflect answers the step sets as it opens.
       renderSteps();
       showRestart();
+    }
+
+    // Ways to keep the result besides Print: a Copy button (cfg.copy) and the line for people inside the LinkedIn
+    // or Facebook app, where Print may do nothing. See keep-work.js.
+    function addKeep() {
+      const actions = dom.result.querySelector('.result-actions');
+      if (!actions || !window.PivotKeep) return;
+      const tip = actions.nextElementSibling;
+      const last = tip && tip.matches('p.small') ? tip : actions;
+      const note = window.PivotKeep.appNote();
+      last.after(note);
+      let after = [...actions.querySelectorAll('button')].filter(b => b.textContent.startsWith('Print')).pop();
+      (cfg.copy || []).forEach(c => {
+        const button = el('button', 'btn', c.label);
+        button.type = 'button';
+        after.after(button);
+        after = button;
+        window.PivotKeep.copy({
+          button,
+          text: () => window.PivotKeep.text(dom.result.querySelectorAll(resolve(c.from || 'article.brief', answers))),
+          done: b => { copied(b); announce(c.done); },
+          fallbackAfter: note
+        });
+      });
     }
 
     // Typing and choosing save answers right away, so Back and the step list keep them.
@@ -474,9 +502,8 @@ const GuidedPlanner = (() => {
       });
     });
 
-    window.addEventListener('beforeunload', e => {
-      if (cfg.isDirty(answers)) { e.preventDefault(); e.returnValue = ''; }
-    });
+    // Ask before a link, a refresh or closing the page clears the answers.
+    if (window.PivotKeep) window.PivotKeep.guard(() => cfg.isDirty(answers));
 
     render();
     // The first step is drawn. Show what was held back below it (see .planner-page in the stylesheet).

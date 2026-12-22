@@ -399,7 +399,7 @@ const StrategicTimeAudit = (() => {
 
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your audit'), el('h2', null, 'Where your week went'),
-      el('p', null, 'Use Edit to change any part, then print it or save it as a PDF to keep.'));
+      el('p', null, 'Use Edit to change any part, then copy it, print it or save it as a PDF to keep.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -551,7 +551,9 @@ const StrategicTimeAudit = (() => {
   // The look-again date is filled in for the person, so it alone does not count as work to lose.
   const isDirty = a => JSON.stringify(Object.assign({}, a, { lookAgain: '' })) !== blankAnswers;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your audit', finishLabel: 'See my audit',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy audit', done: 'Audit copied.' }],
+    resultTitle: 'Your audit', finishLabel: 'See my audit',
     // Exposed for testing the numbers and the source rule.
     _test: { num, source, counted, total } };
 })();

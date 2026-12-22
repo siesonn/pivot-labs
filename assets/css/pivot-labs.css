@@ -180,6 +180,13 @@ cite{font-style:italic}
 .voice-tip{margin:10px 0 16px}
 .voice-tip:empty{display:none}
 .sidebar .voice-tip{margin:8px 0 0}
+/* Keep your work (December 22, 2026, keep-work.js): the line under Print for people inside the LinkedIn or Facebook app
+   shows on touch screens only. The box shows a result's text when the browser won't copy it. */
+.app-note{display:none;max-width:680px;margin:8px 0 0}
+@media (pointer:coarse){.app-note{display:block}}
+.copy-fallback{max-width:760px;margin-top:12px}
+.copy-fallback label{display:block;font-weight:600}
+.copy-fallback textarea{width:100%;margin-top:6px}
 .field-error{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;padding:8px 12px;background:var(--terracotta-tint);border-left:4px solid var(--terracotta);border-radius:4px;color:var(--espresso);font-size:15px;font-weight:600}
 .field-error-icon{flex:0 0 auto;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border:2px solid var(--espresso);border-radius:50%;font-size:12px;line-height:1}
 .planner-page [aria-invalid="true"]{border-color:var(--terracotta);box-shadow:0 0 0 1px var(--terracotta)}

@@ -869,8 +869,8 @@ const DecisionPicker = (() => {
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your record'), el('h2', null, 'Your decision record'),
       el('p', null, people
-        ? 'Use Edit to change any section, then print it or save it as a PDF. This record includes notes about people, so keep it private and follow your organization’s rules for hiring and promotion records.'
-        : 'Use Edit to change any section, then print it or save it as a PDF to share with the people involved.'));
+        ? 'Use Edit to change any section, then copy it, print it or save it as a PDF. This record includes notes about people, so keep it private and follow your organization’s rules for hiring and promotion records.'
+        : 'Use Edit to change any section, then copy it, print it or save it as a PDF to share with the people involved.'));
     container.append(head);
 
     const open = checklist(a).filter(i => !i.done);
@@ -1094,7 +1094,9 @@ const DecisionPicker = (() => {
   const blankAnswers = JSON.stringify(initialAnswers());
   const isDirty = a => JSON.stringify(a) !== blankAnswers;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your record', finishLabel: 'Review my record',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy record', done: 'Record copied.' }],
+    resultTitle: 'Your record', finishLabel: 'Review my record',
     // Exposed for testing.
     suggest, route, methods, totals, vagueWord, checklist, checkKeyFor, statementFrom, syncStatement, suggestedCheck };
 })();

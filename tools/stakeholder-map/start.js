@@ -64,4 +64,5 @@ $('#reset').onclick=()=>$('#reset-dialog').showModal();$('#cancel-reset').onclic
     }
   });
 }
-window.addEventListener('beforeunload',e=>{if(cards.length||$('#person-input').value.trim()||$('#task-input').value.trim()||$('#work-input').value.trim()||$('#edit-dialog').open){e.preventDefault();e.returnValue=''}});render();
+// Ask before a link, a refresh or closing the page clears the board, and offer the map as text (keep-work.js).
+PivotKeep.guard(()=>Boolean(cards.length||$('#person-input').value.trim()||$('#task-input').value.trim()||$('#work-input').value.trim()||$('#edit-dialog').open),'Leave and lose what you’ve added?');{const note=PivotKeep.appNote();$('#print-fit-note').after(note);PivotKeep.copy({button:$('#copy-text'),text:()=>{buildPrint();return PivotKeep.text([$('#print-surface')]).replace('Printed ','Made ')},done:b=>{const label=b.textContent;b.textContent='Copied';announce('Copied as text.');setTimeout(()=>{b.textContent=label},2000)},fallbackAfter:note})}render();

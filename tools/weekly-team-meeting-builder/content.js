@@ -270,7 +270,7 @@ const WeeklyTeamMeetingBuilder = (() => {
 
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your plan'), el('h2', null, 'Your weekly meeting plan'),
-      el('p', null, 'Use Edit to change any part, then print it or save it as a PDF to keep.'));
+      el('p', null, 'Use Edit to change any part, then copy it, print it or save it as a PDF to keep.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -388,7 +388,9 @@ const WeeklyTeamMeetingBuilder = (() => {
   // The date, rating and suggested rules and minutes are filled in for the person, so they alone do not count as work to lose.
   const isDirty = a => JSON.stringify(Object.assign({}, a, { lookAgain: '', rating: '', rules: null, m_start: '', m_updates: '', m_actions: '', m_issues: '', m_wrap: '', mLen: '' })) !== blankAnswers;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your plan', finishLabel: 'See my plan',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy plan', done: 'Plan copied.' }],
+    resultTitle: 'Your plan', finishLabel: 'See my plan',
     // Exposed for testing the defaults and the minutes.
     _test: { whole, placed, defaultRules, script, BLOCKS } };
 })();

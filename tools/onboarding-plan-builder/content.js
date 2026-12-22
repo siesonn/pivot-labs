@@ -833,7 +833,10 @@ const OnboardingPlanBuilder = (() => {
     });
   }
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your plan', finishLabel: 'Review my plan',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy plan', done: 'Plan copied.', from: 'article.plan' },
+      { label: 'Copy your page', done: 'Your page copied.', from: 'article.manager-page' }],
+    resultTitle: 'Your plan', finishLabel: 'Review my plan',
     followKind,
     // Exposed for testing.
     decisionGroups, questionList, readyList, dateText, daysToFriday };

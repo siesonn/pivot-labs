@@ -463,7 +463,7 @@ const EmotionWheel = (() => {
     const words = a.feelings.map(id => lookup[id].word);
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your note'), el('h2', null, 'Your check-in note'),
-      el('p', null, 'This note is for you. Use Edit to change any section, then print it or save it as a PDF, or take a screenshot.'));
+      el('p', null, 'This note is for you. Use Edit to change any section, then copy it, print it or save it as a PDF, or take a screenshot.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -560,7 +560,9 @@ const EmotionWheel = (() => {
     container.append(brief);
   }
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your note', finishLabel: 'See my note',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy note', done: 'Note copied.' }],
+    resultTitle: 'Your note', finishLabel: 'See my note',
     // Exposed for testing.
     cores, lookup, wordId, MAX };
 })();

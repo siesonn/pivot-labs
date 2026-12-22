@@ -464,7 +464,7 @@ const ManagingLeadingCheck = (() => {
   function renderResult(container, a, api) {
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your snapshot'), el('h2', null, 'Your managing and leading snapshot'),
-      el('p', null, 'This shows where things lean right now, based on your last two weeks. It’s not a grade. Use Edit to change an answer, then print it or save it as a PDF.'));
+      el('p', null, 'This shows where things lean right now, based on your last two weeks. It’s not a grade. Use Edit to change an answer, then copy it, print it or save it as a PDF.'));
     container.append(head);
 
     const actions = el('div', 'result-actions no-print');
@@ -637,7 +637,9 @@ const ManagingLeadingCheck = (() => {
   const blank = normalized(initialAnswers());
   const isDirty = a => normalized(a) !== blank;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your snapshot', finishLabel: 'See my snapshot',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy snapshot', done: 'Snapshot copied.' }],
+    resultTitle: 'Your snapshot', finishLabel: 'See my snapshot',
     // Exposed for testing.
     areas, statements, areaTotal, leanLabel, startArea, startPlan, contextLines, unsureStatements };
 })();

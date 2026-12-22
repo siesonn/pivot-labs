@@ -679,7 +679,9 @@ const DevelopmentOptionsFinder = (() => {
     return JSON.stringify(c) !== blank();
   };
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your plan', finishLabel: 'See my plan',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy plan', done: 'Plan copied.' }],
+    resultTitle: 'Your plan', finishLabel: 'See my plan',
     enterCapture, exitCapture,
     // Exposed for testing.
     suggest, personOptions, teamFormats, whyFits, pathOf };

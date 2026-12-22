@@ -399,7 +399,7 @@ const RootCauseFinder = (() => {
     const m = method(a);
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your summary'), el('h2', null, 'Your root cause summary'),
-      el('p', null, 'Use Edit to change any section, then print it or save it as a PDF to share with the people working on the fix.'));
+      el('p', null, 'Use Edit to change any section, then copy it, print it or save it as a PDF to share with the people working on the fix.'));
     container.append(head);
 
     const open = reminders(a);
@@ -623,7 +623,9 @@ const RootCauseFinder = (() => {
   const blankAnswers = JSON.stringify(initialAnswers());
   const isDirty = a => JSON.stringify(a) !== blankAnswers;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your summary', finishLabel: 'Review my summary',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy summary', done: 'Summary copied.' }],
+    resultTitle: 'Your summary', finishLabel: 'Review my summary',
     // Exposed for testing.
     suggest, methods, isQuick, blameWord, analysisCause, syncRootCause, reminders };
 })();

@@ -438,5 +438,7 @@ const ReEngagementPlanner = (() => {
   }
   const isDirty = a => JSON.stringify(a) !== JSON.stringify(initialAnswers());
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your plan', finishLabel: 'See my plan' };
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy plan', done: 'Plan copied.' }],
+    resultTitle: 'Your plan', finishLabel: 'See my plan' };
 })();

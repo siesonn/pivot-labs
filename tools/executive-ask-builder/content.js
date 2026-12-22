@@ -101,7 +101,7 @@ const ExecutiveAskBuilder = (() => {
   function renderResult(container, a, api) {
     const head = el('div', 'result-head no-print');
     head.append(el('p', 'eyebrow', 'Your brief'), el('h2', null, 'Your ask brief'),
-      el('p', null, 'This brief is for you. Use Edit to change any section, then print it or save it as a PDF to take into the conversation.'));
+      el('p', null, 'This brief is for you. Use Edit to change any section, then copy it, print it or save it as a PDF to take into the conversation.'));
     container.append(head);
 
     const open = reminders(a);
@@ -326,7 +326,9 @@ const ExecutiveAskBuilder = (() => {
   const blank = JSON.stringify(initialAnswers());
   const isDirty = a => JSON.stringify(a) !== blank;
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your brief',
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy brief', done: 'Brief copied.' }],
+    resultTitle: 'Your brief',
     // Exposed for testing.
     statement, reminders, concernPairs, concerns, checks, timing };
 })();

@@ -379,5 +379,7 @@ const ReceivingFeedbackReflection = (() => {
   }
   const isDirty = a => JSON.stringify(a) !== JSON.stringify(initialAnswers());
 
-  return { steps, initialAnswers, isDirty, renderResult, resultTitle: 'Your reflection', finishLabel: 'See my reflection' };
+  return { steps, initialAnswers, isDirty, renderResult,
+    copy: [{ label: 'Copy reflection', done: 'Reflection copied.' }],
+    resultTitle: 'Your reflection', finishLabel: 'See my reflection' };
 })();
