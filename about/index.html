@@ -49,12 +49,6 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
 }
 @media print{.about-close{display:none}.result-shots a{break-inside:avoid}.about-section{margin-top:20px;padding-top:20px}.about-section p,.about-section li{margin-bottom:8px}.privacy-rows li{padding:8px 0}}
 
-/* Desktop (since November 30, 2026): the 680px reading column sits centered, and the hero matches it,
-   so the title's left edge and the seal's right edge line up with the text below. 776px = 680px + 48px padding each side. */
-@media screen and (min-width:741px){
-  .about-layout>div{max-width:680px;margin-inline:auto}
-  .page-hero-seal .page-hero-inner{max-width:776px}
-}
 @media screen and (max-width:740px){
   main{padding:32px 16px 40px}
   .topbar,.site-footer>div{padding-inline:16px}
@@ -78,13 +72,16 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
 /* Use the width on laptops (Dec 11, 2026, owner's call, UX option C): same soft slate tint as Visual Guides, each section in an
    ivory panel with a faint shadow and a navy bar on its heading. At 1000px and wider the content spans 1104px (the header's width)
    and sections sit in two columns where they fit; each column stays about 470 to 520px so lines stay easy to read.
-   Under 1000px the page stays one column. Screen only; print stays on white paper. Navy on the tint is 9.92:1. */
+   Under 1000px the page stays one column, and its panels and title line up with the header's edges (December 22, 2026). Screen only; print stays on white paper. Navy on the tint is 9.92:1. */
 .about-pair{display:block}
 @media screen{
   .about-section,.about-layout>div>.about-section:first-child{margin-top:24px;padding:24px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(36,57,92,.08)}
   .about-layout>div>.about-section:first-child{margin-top:0}
   .about-section h2{padding-left:12px;border-left:6px solid var(--navy)}
   .about-close{margin-top:24px}
+}
+@media screen and (min-width:741px){
+  .about-section,.about-layout>div>.about-section:first-child,.about-close{max-width:none}
 }
 @media screen and (max-width:740px){
   .about-section,.about-layout>div>.about-section:first-child{padding:20px 16px}
@@ -93,10 +90,10 @@ main{max-width:1200px;margin:auto;padding:40px 48px 48px}
   .about-layout>div{max-width:1104px}
   .page-hero-seal .page-hero-inner{max-width:1200px}
   .about-section,.about-layout>div>.about-section:first-child{max-width:none;padding:32px 36px}
-  /* What Pivot Labs is: text left, the two example results right. */
+  /* What Pivot Labs is: text left, the two example results right, centered beside the text. */
   section[aria-labelledby=what-title]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto auto 1fr;column-gap:48px}
   section[aria-labelledby=what-title]>*{grid-column:1}
-  section[aria-labelledby=what-title]>.result-shots{grid-column:2;grid-row:1 / span 4;margin:0!important;align-self:start}
+  section[aria-labelledby=what-title]>.result-shots{grid-column:2;grid-row:1 / span 4;margin:0!important;align-self:center}
   /* Who created Pivot Labs and How Pivot Labs is made side by side. */
   .about-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin-top:24px}
   .about-pair>.about-section{margin-top:0}

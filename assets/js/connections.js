@@ -116,7 +116,7 @@
     var outsideAll = outsideFor(t), outside = outsideAll.slice(0, cap);
     var W = board.clientWidth, H = rows * (W < 1100 ? 245 : 213);  // narrower boards wrap card text more, so give rows more room
     board.style.height = H + "px";
-    var colW = W / 5, rowH = H / rows, cw = Math.round(Math.min(226, colW - 22));
+    var edge = 13, colW = (W - 2 * edge) / 5, rowH = H / rows, cw = Math.round(Math.min(226, colW - 22));
     var keepOld = {};
     if (anim === "pick") Array.prototype.forEach.call(board.querySelectorAll(".cx-card"), function (c) { keepOld[c.dataset.id] = 1; });
     Array.prototype.forEach.call(board.querySelectorAll(".cx-card"), function (c) { c.remove(); });
@@ -127,7 +127,7 @@
       var it = id === "__topic" ? null : D.items[id];
       var c = el("div", "cx-card " + cls);
       c.dataset.id = id;
-      c.style.width = (id === "__topic" ? Math.min(cw + 30, colW - 10) : cw) + "px";
+      c.style.width = (id === "__topic" ? Math.min(cw + 30, colW - 16) : cw) + "px";
       c.appendChild(el("i", "cx-pin"));
       var b = el("button", "cx-pick"); b.type = "button";
       if (id === "__topic") {
@@ -187,13 +187,30 @@
       cellOf[o] = cell;
       make(o, "other" + (D.items[o].kind === "article" ? " article" : ""), cell, i++);
     });
-    // Place each card in its cell, a little off-square like real pins, and always 24 px inside the board.
+    // Place each card in its cell, a little off-square like real pins, always 24 px inside the board
+    // and at least 14 px from the next card: the sideways nudge stays within 3 px, and cards stacked
+    // in a column are moved apart if they'd sit closer than that.
+    var cols = [[], [], [], [], []];
     placed.forEach(function (p) {
-      var w = p.c.offsetWidth, h = p.c.offsetHeight;
-      var cx = (p.cell[0] + 0.5) * colW + ((p.h >> 3) % 21) - 10, cy = (p.cell[1] + 0.5) * rowH + ((p.h >> 5) % 25) - 12;
-      var left = Math.max(24, Math.min(W - 24 - w, cx - w / 2)), top = Math.max(28, Math.min(H - 24 - h, cy - h / 2));
-      p.c.style.left = Math.round(left) + "px"; p.c.style.top = Math.round(top) + "px";
-      pos[p.id] = [left + w / 2, top];
+      var w = p.c.offsetWidth, cx = edge + (p.cell[0] + 0.5) * colW + ((p.h >> 3) % 7) - 3;
+      p.tall = p.c.offsetHeight;
+      p.left = Math.max(24, Math.min(W - 24 - w, cx - w / 2));
+      p.top = Math.max(28, Math.min(H - 24 - p.tall, (p.cell[1] + 0.5) * rowH + ((p.h >> 5) % 25) - 12 - p.tall / 2));
+      pos[p.id] = [p.left + w / 2, 0];
+      cols[p.cell[0]].push(p);
+    });
+    cols.forEach(function (col) {
+      col.sort(function (a, b) { return a.cell[1] - b.cell[1]; });
+      var k;
+      for (k = 1; k < col.length; k++) col[k].top = Math.max(col[k].top, col[k - 1].top + col[k - 1].tall + 14);
+      for (k = col.length - 1; k >= 0; k--) {
+        var low = k === col.length - 1 ? H - 24 : col[k + 1].top - 14;
+        col[k].top = Math.min(col[k].top, low - col[k].tall);
+      }
+    });
+    placed.forEach(function (p) {
+      p.c.style.left = Math.round(p.left) + "px"; p.c.style.top = Math.round(p.top) + "px";
+      pos[p.id][1] = p.top;
     });
     drawStrings(t, members, outside, pos, anim, i);
     if (focusId) {

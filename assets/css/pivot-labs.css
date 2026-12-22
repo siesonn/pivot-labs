@@ -300,7 +300,14 @@ cite{font-style:italic}
   .planner-steps li{flex:0 0 auto}
   .planner-steps .step-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .planner-steps button,.planner-steps .step-locked{width:auto;min-width:44px;padding:8px}
+  /* A thin line joins the numbered circles (December 22, 2026). The current step's box sits on top of it. */
+  .planner-steps li{position:relative}
+  .planner-steps li:not(:last-child)::after{content:"";position:absolute;top:50%;left:calc(100% - 8px);width:20px;height:2px;margin-top:-1px;background:var(--control);pointer-events:none}
+  .planner-steps [aria-current="step"]{position:relative;z-index:1}
 }
+/* Narrow phones: circles sit closer so seven fit on one row; under 350px they wrap, so the line is left out. */
+@media(max-width:380px){.planner-steps{gap:4px 0}.planner-steps li:not(:last-child)::after{width:16px}}
+@media(max-width:349px){.planner-steps li:not(:last-child)::after{content:none}}
 
 /* Smaller screens: stack the brand header and reflow content in reading order */
 @media(max-width:740px){

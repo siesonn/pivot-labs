@@ -87,16 +87,16 @@ h1{margin:0 0 16px}
 .band.starter{display:block;margin-top:32px;padding:24px 28px;scroll-margin-top:16px}
 .band.starter h2{margin:0 0 6px;font-size:26px}
 .band.starter>p{margin:0 0 16px;max-width:none}
-.starter-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
-.starter-links li{display:flex;flex-direction:column;gap:2px}
-.starter-links li:last-child:nth-child(odd){grid-column:1/-1}
-.starter-links a{font-weight:700}
-.starter-links span{font-size:15px}
+/* One list since December 22, 2026: tool on the left, why on the right, so no link sits alone on a row. On phones the why sits under its tool. */
+.starter-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.starter-links li{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:baseline}
+.starter-links a{font-weight:700;justify-self:start}
+.starter-links span{font-size:16px}
 .band.starter .also{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--teal);font-size:15px}
 @media(max-width:740px){
   .band.starter{padding:16px}
   .band.starter h2{font-size:21px}
-  .starter-links{grid-template-columns:minmax(0,1fr);gap:12px}
+  .starter-links{gap:12px}.starter-links li{grid-template-columns:minmax(0,1fr);gap:2px}.starter-links span{font-size:15px}
 }
 /* Training path tile (December 2026): the seventh tile, for someone putting together training. It opens the training path page (find/putting-together-training/), which replaced the band that sat under New to leading. Its id="training" keeps old start/#training links landing on it. On tablets and laptops it spans the whole last row as a wide tile (picture left, words right), so the grid never has a lone tile or a gap. On phones it is a row like the others. */
 .tile:nth-child(7) .pic{background:var(--teal-tint)}
