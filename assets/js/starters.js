@@ -179,11 +179,29 @@ window.PivotStarters = (() => {
       title: 'Moving Up Reflection', href: 'tools/moving-up-reflection/index.html',
       guide: { title: 'Want it, show it, talk it through', href: 'guides/want-it-show-it-talk-it-through/index.html' },
       summary: 'Thinking about a bigger role? Check if you want it, gather what you’ve done lately, and print a page to bring to the talk.'
+    },
+    // The "Something’s weighing on me" tile (December 22, 2026): these three share its Find page.
+    emotion: {
+      title: 'Emotion Wheel', href: 'tools/emotion-wheel/index.html',
+      guide: { title: 'Emotion Wheel', href: 'guides/emotion-wheel/index.html' },
+      summary: 'Find the word for what you’re feeling, think through what’s behind it, and leave with a short note on what to do next.'
+    },
+    roleFit: {
+      title: 'Role Fit Reflection', href: 'tools/role-fit-reflection/index.html',
+      guide: { title: 'Three ways a role fits', href: 'guides/three-ways-a-role-fits/index.html' },
+      summary: 'Look at your own role three ways: whether you know what it asks, whether you want the work, and whether you have room to do it. You leave with a few questions and one small thing to try.'
+    },
+    whereToGrow: {
+      title: 'Where to Grow Next', href: 'tools/where-to-grow-next/index.html',
+      guide: { title: 'Pick one place to grow', href: 'guides/pick-one-place-to-grow/index.html' },
+      // The button label when "Open the (title)" doesn't read right.
+      open: 'Open Where to Grow Next',
+      summary: 'Tick what’s been true this past month, pick one place to grow, and leave with a few questions and one small thing to try.'
     }
   };
 
   // A tool as a card option. bestFor is the line shown under "Other options".
-  const tool = (id, bestFor) => ({ id, title: TOOLS[id].title, summary: TOOLS[id].summary, href: TOOLS[id].href, guide: TOOLS[id].guide, note: TOOLS[id].note, bestFor });
+  const tool = (id, bestFor) => ({ id, title: TOOLS[id].title, summary: TOOLS[id].summary, href: TOOLS[id].href, guide: TOOLS[id].guide, note: TOOLS[id].note, open: TOOLS[id].open, bestFor });
   const pick = (id, reason) => ({ id, reason });
 
   const WHY = {
@@ -420,6 +438,32 @@ window.PivotStarters = (() => {
             if (a.trainingStage === 'unsure') return pick('learningApproach', 'Start with the problem you’re trying to solve. The Learning Approach Picker helps you name it and check whether training is the answer. If it is, the Learning Objective Writer and the Training Evaluation Planner come next.');
             return null;
           case 'unsure': return pick('rootCause', 'Start with what happened and what should have happened. The Root Cause Finder suggests a method from your answers and keeps the focus on what failed, not who.');
+          default: return null;
+        }
+      }
+    },
+
+    // The "Something’s weighing on me" tile (December 22, 2026). It opened the Emotion Wheel until Role Fit Reflection and Where to Grow Next joined it.
+    weighing: {
+      questions: [
+        { id: 'weighing', type: 'choice', label: 'What’s it mostly about?', options: [
+          { value: 'feeling', label: 'How I’m feeling. I want to put a word to it.' },
+          { value: 'role', label: 'My role. I’m not sure it fits me right now.' },
+          { value: 'leading', label: 'How I’m leading. I want to pick one thing to get better at.' },
+          { value: 'unsure', label: 'I’m not sure.' }
+        ] }
+      ],
+      options: [
+        tool('emotion', 'When you want to put a word to what you’re feeling.'),
+        tool('roleFit', 'When you’re not sure your role fits you right now.'),
+        tool('whereToGrow', 'When you want to pick one place to grow as a leader.')
+      ],
+      suggest(a) {
+        switch (a.weighing) {
+          case 'feeling': return pick('emotion', '“Stressed” and “fine” cover a lot of ground. Once you have the right word, it’s easier to see what to do next.');
+          case 'role': return pick('roleFit', 'When a role feels off, it helps to see which part is off. This one is just for you. There’s no score, and it won’t tell you to stay or go. It takes about 5 minutes.');
+          case 'leading': return pick('whereToGrow', 'You don’t have to work on everything at once. Look back at your last month and pick one place to start. There’s no score, and it takes about 5 minutes.');
+          case 'unsure': return pick('emotion', 'Start with the feeling. Once you can name it, it’s easier to tell what’s behind it, whether that’s your role, your team, or something else.');
           default: return null;
         }
       }

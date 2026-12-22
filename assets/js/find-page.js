@@ -24,6 +24,6 @@
     headingLevel: 2,
     showAnswers: true,
     changeInActions: true,
-    actionLabel: option => 'Open the ' + option.title
+    actionLabel: option => option.open || 'Open the ' + option.title
   });
 })();
