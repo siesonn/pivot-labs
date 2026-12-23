@@ -554,7 +554,7 @@ const EmotionWheel = (() => {
     brief.append(notes);
 
     const foot = el('footer', 'brief-foot');
-    foot.append(el('p', null, 'A quick check-in with yourself, not therapy or a diagnosis. If a feeling stays heavy, talk with someone you trust or a professional. If this feels like too much, findahelpline.com lists free support wherever you are.'));
+    foot.append(el('p', null, 'A quick check-in with yourself, not therapy or a diagnosis. If a feeling stays heavy, talk with someone you trust or a professional. If you feel like you’re carrying too much right now, findahelpline.com lists free support wherever you are.'));
     foot.append(el('p', null, 'Made with the Pivot Labs Emotion Wheel · ' + new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })));
     brief.append(foot);
     container.append(brief);
