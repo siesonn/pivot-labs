@@ -6,10 +6,11 @@
   "use strict";
   var D = window.PL_CONNECTIONS;
   if (!D) return;
-  var board = document.getElementById("cx-board"), svg = document.getElementById("cx-strings"),
-      file = document.getElementById("cx-file"), chips = document.getElementById("cx-chips"),
-      sw = document.getElementById("cx-switch"), legend = document.getElementById("cx-legend"),
-      status = document.getElementById("cx-status"), how = document.querySelector(".cx-how");
+  /* This script runs right after the topics (#cx-chips), while the rest of the page is still being read, so the
+     topics are in place before anything under them shows. connections-start.js calls start() right after the
+     cards' box for the same reason: nothing gets pushed down as the page opens. */
+  var chips = document.getElementById("cx-chips"), sw = document.getElementById("cx-switch"), how = document.querySelector(".cx-how");
+  var board, svg, file, legend, status;  // further down the page: found in start()
   var wideMq = window.matchMedia("(min-width: 1024px)");
   var phoneMq = window.matchMedia("(max-width: 740px)");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,7 +22,6 @@
 
   if (hasArticles) {
     document.getElementById("cx-lede").textContent = "Every tool, visual guide and article on Pivot Labs is pinned up here. A string joins two that work well together.";
-    document.getElementById("cx-key-article").hidden = false;
   }
 
   function el(tag, cls, text) {
@@ -107,13 +107,19 @@
     return Object.keys(score).sort(function (a, b) { return score[b] - score[a] || first[a] - first[b]; });
   }
 
+  /* The board's height depends only on its width and the topic, so it can be set before the cards are placed. */
+  function boardRows() { return topics[state.topic].items.length > 8 ? 5 : 3; }
+  function sizeBoard() {
+    var W = board.clientWidth, H = boardRows() * (W < 1100 ? 245 : 213);  // narrower boards wrap card text more, so give rows more room
+    board.style.height = H + "px";
+    return [W, H];
+  }
   function renderBoard(anim, focusId) {
     var t = topics[state.topic];
-    var members = t.items, rows = members.length > 8 ? 5 : 3, mid = (rows - 1) / 2;
+    var members = t.items, rows = boardRows(), mid = (rows - 1) / 2;
     var cap = rows * 2;
     var outsideAll = outsideFor(t), outside = outsideAll.slice(0, cap);
-    var W = board.clientWidth, H = rows * (W < 1100 ? 245 : 213);  // narrower boards wrap card text more, so give rows more room
-    board.style.height = H + "px";
+    var size = sizeBoard(), W = size[0], H = size[1];
     var edge = 13, colW = (W - 2 * edge) / 5, rowH = H / rows, cw = Math.round(Math.min(226, colW - 22));
     var keepOld = {};
     if (anim === "pick") Array.prototype.forEach.call(board.querySelectorAll(".cx-card"), function (c) { keepOld[c.dataset.id] = 1; });
@@ -324,14 +330,18 @@
     var q = "?topic=" + state.topic + (state.pick ? "&card=" + encodeURIComponent(state.pick) : "");
     try { history.replaceState(null, "", q); } catch (e) { /* file:// previews */ }
   }
-  function render(anim, focusId) {
+  function syncTop() {
     var b = boardMode();
-    board.hidden = !b; legend.hidden = !b; file.hidden = b;
     sw.hidden = !wideMq.matches;
     how.textContent = b ? "Pick a topic, then pick any card to follow its strings." : "Pick a topic. Each card lists what it connects to, so pick a name to follow that string.";
     sw.setAttribute("aria-checked", state.list ? "true" : "false");
     syncChips();
-    if (b) renderBoard(anim, focusId); else renderList(anim, focusId);
+  }
+  function syncAreas() { var b = boardMode(); board.hidden = !b; legend.hidden = !b; file.hidden = b; }
+  function render(anim, focusId) {
+    syncAreas();
+    syncTop();
+    if (boardMode()) renderBoard(anim, focusId); else renderList(anim, focusId);
     syncUrl();
   }
   function openTopic(key, pickId, focusId) {
@@ -349,35 +359,62 @@
     } else say("Showing the whole topic again.");
   }
 
-  sw.addEventListener("click", function () { state.list = !state.list; render("topic", null); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && state.pick && boardMode()) pick(null);
-  });
-  var lastMode = null, rt;
-  window.addEventListener("resize", function () {
-    clearTimeout(rt);
-    rt = setTimeout(function () {
-      var m = boardMode();
-      if (m !== lastMode) { lastMode = m; render(null, null); }
-      else if (m) renderBoard(null, null);
-    }, 150);
-  });
-  window.addEventListener("beforeprint", function () { if (boardMode()) { board.hidden = true; file.hidden = false; renderList(null, null); } });
-  window.addEventListener("afterprint", function () { render(null, null); });
-
   var params = new URLSearchParams(location.search);
   var qt = params.get("topic"), qc = params.get("card");
   if (qt && topics[qt]) state.topic = qt;
   if (qc && D.items[qc]) { state.topic = qt && topics[qt] ? qt : D.items[qc].topic; state.pick = qc; }
   if (state.pick && D.items[state.pick].topic !== state.topic) state.topic = D.items[state.pick].topic;
-  lastMode = boardMode();
+  var asked = state.pick;  // the card the link asked for
+  syncTop();
+
+  function start() {
+    board = document.getElementById("cx-board"); svg = document.getElementById("cx-strings");
+    file = document.getElementById("cx-file"); legend = document.getElementById("cx-legend");
+    status = document.getElementById("cx-status");
+    if (hasArticles) document.getElementById("cx-key-article").hidden = false;
+    lastMode = boardMode();
+    /* The list can show now. The board waits for the fonts, because its cards are placed by their size, so only
+       its space is set here. */
+    if (lastMode) { syncAreas(); sizeBoard(); } else render("topic", null);
+    listen();
+    cardFonts().then(function () { if (boardMode() && !board.querySelector(".cx-card")) render("topic", null); }).then(whenRead).then(showAsked);
+  }
+  /* The two fonts on the cards. Only these: waiting for every font on the page would hold the board up longer. */
+  function cardFonts() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all([document.fonts.load('600 19px "Playfair Display"'), document.fonts.load('400 15px "Source Sans 3"')]).catch(function () {});
+  }
+  /* The whole page has been read, so there is room to scroll. */
+  function whenRead() {
+    if (document.readyState !== "loading") return;
+    return new Promise(function (done) {
+      document.addEventListener("readystatechange", done, { once: true });
+    });
+  }
   /* Arriving from a tool page's "See how this tool connects to the rest" link: bring that tool's card
      into view (it can sit below the first screen, most of all on phones). Scroll only, no focus move. */
-  var go = function () {
-    render("topic", null);
-    if (!state.pick) return;
+  function showAsked() {
+    if (!asked || state.pick !== asked) return;
     var c = document.querySelector('.cx-card.selected[data-id="' + cssEsc(state.pick) + '"], .cx-card.target[data-id="' + cssEsc(state.pick) + '"]');
     if (c && c.offsetParent) c.scrollIntoView({ behavior: "auto", block: "center" });
-  };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  }
+
+  var lastMode = null, rt;
+  function listen() {
+    sw.addEventListener("click", function () { state.list = !state.list; render("topic", null); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.pick && boardMode()) pick(null);
+    });
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        var m = boardMode();
+        if (m !== lastMode) { lastMode = m; render(null, null); }
+        else if (m) renderBoard(null, null);
+      }, 150);
+    });
+    window.addEventListener("beforeprint", function () { if (boardMode()) { board.hidden = true; file.hidden = false; renderList(null, null); } });
+    window.addEventListener("afterprint", function () { render(null, null); });
+  }
+  window.PivotConnections = { start: start };
 })();

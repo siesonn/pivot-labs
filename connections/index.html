@@ -3,6 +3,9 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/pivot-labs.css">
 <link rel="stylesheet" href="../assets/css/connections.css">
+<link rel="preload" href="../assets/js/connections-data.js" as="script">
+<link rel="preload" href="../assets/js/connections.js" as="script">
+<link rel="preload" href="../assets/js/connections-start.js" as="script">
 <style>
 body{display:flex;flex-direction:column;min-height:100vh}
 .topbar,.site-footer>div{max-width:1200px}
@@ -20,6 +23,9 @@ body{display:flex;flex-direction:column;min-height:100vh}
     <button type="button" class="cx-switch" id="cx-switch" role="switch" aria-checked="false" hidden><span class="cx-switch-track" aria-hidden="true"></span>Show as list</button>
   </div>
   <div class="cx-chips" id="cx-chips" role="group" aria-label="Topics"></div>
+  <!-- These run here, and the cards start right under their box below, so everything is in place before anything under it shows and nothing gets pushed down (December 23, 2026). -->
+  <script src="../assets/js/connections-data.js"></script>
+  <script src="../assets/js/connections.js"></script>
   <p class="cx-start">Not sure where to start? <a href="../start/index.html">Start Here helps you pick.</a></p>
   <div class="cx-board" id="cx-board" hidden><svg class="cx-strings" id="cx-strings" aria-hidden="true" focusable="false"></svg></div>
   <div class="cx-legend" id="cx-legend" hidden>
@@ -30,12 +36,11 @@ body{display:flex;flex-direction:column;min-height:100vh}
     <span class="cx-hint">Pick a dashed card to jump to its topic.</span>
   </div>
   <div class="cx-file" id="cx-file"><noscript><p>This page needs JavaScript to pin up the board. You can still <a href="../tools/index.html">browse all tools</a> or <a href="../guides/index.html">the visual guides</a>.</p></noscript></div>
-  <p class="back-top"><a href="#cx-chips">Back to topics</a></p>
   <p class="cx-status visually-hidden" id="cx-status" role="status" aria-live="polite"></p>
+  <script src="../assets/js/connections-start.js"></script>
+  <p class="back-top"><a href="#cx-chips">Back to topics</a></p>
   <p class="more">Prefer the full list? <a href="../tools/index.html">Browse all tools</a> or <a href="../guides/index.html">the visual guides</a>.</p>
 </main>
 <footer class="site-footer"><div><span>Pivot Labs · <em>Navigating Everyday Leadership</em></span><span class="footer-about">Free tools and guides for the everyday parts of leading.</span><nav class="footer-links" aria-label="Footer"><a href="../">Home</a> <a href="../start/index.html">Start Here</a> <a href="../tools/index.html">All Tools</a> <a href="../guides/index.html">Visual Guides</a> <a href="../about/index.html">About</a> <a href="https://forms.gle/YhxYQqcAtavATULi6" target="_blank" rel="noopener">Send feedback<span aria-hidden="true">&nbsp;↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a> <a href="mailto:hello@pivotlabsleadership.com">hello@pivotlabsleadership.com</a></nav></div></footer>
-<script src="../assets/js/connections-data.js" defer></script>
-<script src="../assets/js/connections.js" defer></script>
 <script src="../assets/js/motion.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3528e41f7e154ef6afd02111297ce24b"}'></script><!-- End Cloudflare Web Analytics --></body></html>
