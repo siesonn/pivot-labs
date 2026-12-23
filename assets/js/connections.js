@@ -11,6 +11,7 @@
       sw = document.getElementById("cx-switch"), legend = document.getElementById("cx-legend"),
       status = document.getElementById("cx-status"), how = document.querySelector(".cx-how");
   var wideMq = window.matchMedia("(min-width: 1024px)");
+  var phoneMq = window.matchMedia("(max-width: 740px)");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var NS = "http://www.w3.org/2000/svg";
   var topics = {}, order = [];
@@ -68,21 +69,18 @@
   D.topics.forEach(function (t) {
     var b = el("button", "cx-chip", t.name);
     b.type = "button"; b.dataset.topic = t.key;
-    b.addEventListener("click", function () { openTopic(t.key, null, null); });
+    b.addEventListener("click", function () {
+      openTopic(t.key, null, null);
+      /* Phones: the topics fill most of the screen, so bring the cards up where the change shows. */
+      if (phoneMq.matches) file.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+    });
     chips.appendChild(b);
   });
-  function chipEdge() { chips.classList.toggle("at-end", chips.scrollLeft + chips.clientWidth >= chips.scrollWidth - 4); }
-  chips.addEventListener("scroll", chipEdge, { passive: true });
   function syncChips() {
     Array.prototype.forEach.call(chips.children, function (b) {
       var on = b.dataset.topic === state.topic;
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      if (on && chips.scrollWidth > chips.clientWidth) {
-        var left = b.offsetLeft - 16;
-        if (left < chips.scrollLeft || b.offsetLeft + b.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollLeft = left;
-      }
     });
-    chipEdge();
   }
 
   /* ---------- Board ---------- */

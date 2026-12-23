@@ -593,6 +593,34 @@ footer.site-footer>div{max-width:1200px;margin-inline:auto;padding-inline:48px}
 /* Helpline link: taller tap area without moving the lines around it */
 .support-link{position:relative;padding-block:12px}
 
+/* One footer on every page (December 23, 2026), written by scripts/footer/build.py: the tagline and one line,
+   then the same row of links. The dot before each link is decoration, so a screen reader skips it. On paper the
+   links go, since they can't be tapped. */
+.footer-links{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 0}
+.footer-links a+a::before{content:"·";content:"·" / "";display:inline-block;margin:0 8px;font-weight:400;text-decoration:none}
+.footer-links a[aria-current="page"]{font-weight:700;text-decoration:none}
+@media(max-width:740px){.footer-links{gap:0 24px}.footer-links a+a::before{content:none}}
+@media print{.footer-links{display:none}}
+
+/* The way back to Start Here, above the heading on a Find page (December 23, 2026). */
+.back-link a{color:inherit;text-underline-offset:3px}
+@media(max-width:1100px){.back-link a{display:inline-block;padding-block:11px;margin-block:-11px}}
+@media print{.back-link{display:none}}
+
+/* Jump to a topic (Visual Guides, December 11, 2026; All Tools on phones, December 23, 2026): one link per group
+   heading, with its count. Add a link when a new group heading is added. */
+.jump{margin-top:0;padding:16px 20px 20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--ivory)}
+.jump-title{margin:0 0 12px;font-weight:700;font-size:17px;color:var(--navy)}
+.jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jump a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border:1px solid var(--card-line);border-radius:999px;color:var(--navy);text-decoration:none;background:#fff}
+.jump a:hover{background:var(--hover-tint);border-color:var(--slate)}
+.jump a:hover .jump-label{text-decoration:underline}
+.jump .count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--slate-tint);font-size:14px;font-weight:600}
+.back-top{margin:16px 0 0;font-size:15px}
+@media screen{.jump{box-shadow:0 1px 2px rgba(36,57,92,.08)}}
+@media screen and (max-width:740px){.jump{padding:14px 16px 16px}}
+@media print{.jump,.back-top{display:none}}
+
 /* Phones: main buttons higher (December 23, 2026).
    1. Tool pages: a shorter header, intro and notice, so the first question starts higher. .phone-skip marks
       sentences a phone leaves out. .notice-after is the notice's "To keep your plan..." sentence, shown under
