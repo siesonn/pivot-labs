@@ -52,7 +52,6 @@ h1{margin:0 0 16px}
 /* Tablet portrait and phone landscape (741 to 1000 px): keep the seal beside the text, smaller, so it doesn't drop below and leave an empty navy block (mobile check, November 30, 2026). */
 @media(min-width:741px) and (max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 220px;gap:32px}.hero-seal{padding:0}.hero-seal img{width:220px;height:220px;margin:0 auto}}
 @media(max-width:740px){
-  .hero-seal{padding:0;order:-1}.hero-seal img{width:140px;height:140px;margin:0}
   .collage{gap:10px}.collage figure{padding:8px 8px 6px}.collage figcaption{font-size:12px}
   .start{margin-top:40px}
   .tiles{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -183,7 +182,8 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
 @media(max-width:740px){.first-band{padding:28px 0 32px}}
 @media print{.first-band{display:none}}
 .new .follow{margin:-4px 0 16px;font-size:16px}
-@media(max-width:740px){.hero-seal img{width:96px;height:96px}.hero-go{margin:16px 0 8px}.hero-btn{width:100%}.intro-foot{justify-content:stretch}.intro-btn{width:100%}}
+/* Phones: no seal, so the headline and button come first (December 23, 2026). It loads lazily, so phones skip the download too. */
+@media(max-width:740px){.hero-seal{display:none}.hero-go{margin:16px 0 8px}.hero-btn{width:100%}.intro-foot{justify-content:stretch}.intro-btn{width:100%}}
 @media print{.hero-go,.hero .go-label,.go-links{display:none}}
 </style></head><body><a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="topbar"><span class="brand-name">Pivot Labs</span><span class="brand-tagline">Navigating Everyday Leadership</span><nav class="site-nav" aria-label="Main"><a href="start/index.html">Start Here</a><a href="tools/index.html">All Tools</a><a href="guides/index.html">Visual Guides</a><a href="about/index.html">About</a></nav></div></header>
@@ -191,7 +191,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
   <section class="hero" aria-labelledby="page-title">
     <div>
       <h1 id="page-title">Leadership tools and frameworks, in one place.</h1>
-      <p class="lead">For anyone who leads, with or without a team. Start with what’s going on, and we’ll point you to a tool that fits.</p>
+      <p class="lead">Free, for anyone who leads, with or without a team. Start with what’s going on, and we’ll point you to a tool that fits.</p>
       <p class="hero-go"><a class="btn hero-btn" href="start/index.html">I’m ready to get started<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       <p class="go-label" id="go-label">Or go straight to:</p>
       <ul class="go-links" aria-labelledby="go-label">
@@ -202,7 +202,7 @@ dialog.video-dialog{max-width:1000px;width:calc(100% - 32px);padding:16px 16px 2
       </ul>
       <p class="small">No account, no login, no spam. Each tool runs in your browser.</p>
     </div>
-    <div class="hero-seal"><picture><source type="image/webp" srcset="assets/img/pivot-labs-seal-300.webp 300w, assets/img/pivot-labs-seal-560.webp 560w, assets/img/pivot-labs-seal-800.webp 800w" sizes="(max-width:740px) 96px, (max-width:1000px) 220px, 266px"><img src="assets/img/pivot-labs-seal-560.png" width="266" height="266" alt=""></picture></div>
+    <div class="hero-seal"><picture><source type="image/webp" srcset="assets/img/pivot-labs-seal-300.webp 300w, assets/img/pivot-labs-seal-560.webp 560w, assets/img/pivot-labs-seal-800.webp 800w" sizes="(max-width:1000px) 220px, 266px"><img loading="lazy" src="assets/img/pivot-labs-seal-560.png" width="266" height="266" alt=""></picture></div>
   </section>
 
   <div class="first-band">
