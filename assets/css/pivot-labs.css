@@ -160,9 +160,11 @@ dialog p{font-size:16px}
 .about{max-width:760px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
 .about p{margin:8px 0 0}
 .about .sources{margin-top:16px}
-/* Short headings inside a long About section, so the credits can be skimmed (December 23, 2026) */
+/* Small headings inside About: "Source" or "Sources" on every tool and guide, plus "Where the ideas come from" on the long ones (December 23, 2026) */
 .about h3{font-size:18px;line-height:1.3;margin:24px 0 0}
 .about h3+.sources{margin-top:8px}
+/* The four board tools reset h2 margins; give their About heading the same space as every other page. */
+@media screen{.wide-page .about h2{margin:.83em 0}}
 @media print{.about h3{font-size:11px;line-height:1.2;margin:3px 0 0}.about:has(h3) p,.about h3+.sources{margin-top:0}}
 cite{font-style:italic}
 
