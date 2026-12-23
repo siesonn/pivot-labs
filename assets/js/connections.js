@@ -172,7 +172,7 @@
     }
     make("__topic", "topic", [2, mid], i++);
     members.forEach(function (m, k) { make(m, D.items[m].kind === "article" ? "article" : "", memberSlots(rows)[k], i++); });
-    // Faded cards go to the free side slot nearest the cards they're strung to.
+    // Dashed cards (from another topic) go to the free side slot nearest the cards they're strung to.
     var side = [];
     for (var r = 0; r < rows; r++) { side.push([0, r]); side.push([4, r]); }
     var cellOf = {}; placed.forEach(function (p) { cellOf[p.id] = p.cell; });

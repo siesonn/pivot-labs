@@ -1,6 +1,6 @@
 /* "How it all connects" board (connections/index.html, December 2026).
    A warm cork board: topic card in navy, tool + guide cards in ivory, article cards in amber tint,
-   cards from other topics faded (the card fades, never the text), terracotta strings, navy pins.
+   cards from other topics in ivory with a dashed edge, terracotta strings, navy pins.
    Laptops get the board; phones and tablets get the stacked case file, which is also the list view.
    Motion: cards drop and pin in one after another, then the strings draw. Nothing loops.
    Off under prefers-reduced-motion. Print shows the list. */
@@ -67,8 +67,9 @@ main.cx{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 48px 48px}
 .cx-card.article .cx-kind{color:#7A4F3C}
 .cx-card.article .cx-pin{background:radial-gradient(circle at 35% 30%,#c9927a,var(--terracotta) 60%)}
 
-/* Cards from another topic: the card fades, the text stays full strength */
-.cx-card.other{background:rgba(250,248,244,.62);border-style:dashed;border-color:#B9A89B;box-shadow:none}
+/* Cards from another topic: ivory paper like the rest, set apart by a dashed edge and no shadow. The paper was see-through
+   and too close to the cork (owner, December 22, 2026). */
+.cx-card.other{border:1px dashed #86705F;box-shadow:none}
 .cx-card.other .cx-pick{padding:14px 14px 10px}
 .cx-card.other .cx-guide{display:none}
 .cx-card.other .cx-kind{color:var(--espresso);letter-spacing:.02em;text-transform:none;font-size:14px}
@@ -88,7 +89,7 @@ main.cx{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 48px 48px}
 .cx-legend>span{display:inline-flex;align-items:center;gap:8px}
 .cx-key{display:inline-block;width:18px;height:14px;border-radius:3px;border:1px solid var(--card-line);background:var(--ivory)}
 .cx-key.article{background:var(--amber-tint)}
-.cx-key.other{background:rgba(250,248,244,.62);border-style:dashed;border-color:#B9A89B}
+.cx-key.other{border:1px dashed #86705F}
 .cx-hint{margin-left:auto;font-style:italic}
 
 /* The stacked case file (phones, tablets, "Show as list", screen readers, print) */
