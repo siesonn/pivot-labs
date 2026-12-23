@@ -221,7 +221,7 @@ const CoachingPlanner = (() => {
     { value: 'recognition', label: 'Recognition', question: 'How do you feel about how your work is recognized?' },
     { value: 'unknown', label: 'I don’t know', question: 'What’s getting in the way?' }
   ];
-  const personalLine = 'If they mention something personal or health-related, listen, and point them to support such as an employee assistance program or HR. You don’t need to solve it.';
+  const personalLine = 'If they mention something personal or health-related, listen, and point them to support, such as an employee assistance program, HR, or whoever handles this where you work. You don’t need to solve it. If you’re worried about their safety, call or text 988 in the U.S., or your local emergency number.';
 
   const planFields = [
     { id: 'open', type: 'textarea', label: 'How will you open?', maxlength: 600, error: 'Write how you’ll open the conversation.',
@@ -327,7 +327,7 @@ const CoachingPlanner = (() => {
       { value: 'noticed', label: 'I’ll describe what I’ve noticed, not guess at why.', reminder: 'Reread what you noticed, and take out any guesses about why.' },
       { value: 'askFirst', label: 'I’ll ask before I suggest anything.', reminder: 'Plan to ask and listen before you offer any fix.' },
       { value: 'part', label: 'I’ve thought about my part, such as workload, unclear priorities, or recognition.', reminder: 'Check whether workload, priorities, or recognition played a part, and be ready to own your share.' },
-      { value: 'support', label: 'I know where to point them if something personal comes up.', reminder: 'Find out what support your organization offers, such as an employee assistance program or HR.' },
+      { value: 'support', label: 'I know where to point them if something personal comes up.', reminder: 'Find out what support your organization offers, such as an employee assistance program, HR, or whoever handles this where you work.' },
       { value: 'same', label: 'I’d have this conversation with anyone on the team who seemed less engaged.', reminder: 'Ask yourself whether you’d check in the same way with anyone on the team.' }
     ],
     checksShare: [

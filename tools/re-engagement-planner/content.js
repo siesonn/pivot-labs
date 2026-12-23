@@ -65,7 +65,7 @@ const ReEngagementPlanner = (() => {
     'If you could change one thing about your work, what would it be?',
     'Is anything getting in the way that I could help with?'
   ];
-  const support = 'If they mention something personal or health-related, listen, and point them to support such as an employee assistance program or HR. You don’t need to solve it.';
+  const support = 'If they mention something personal or health-related, listen, and point them to support, such as an employee assistance program, HR, or whoever handles this where you work. You don’t need to solve it. If you’re worried about their safety, call or text 988 in the U.S., or your local emergency number.';
   const leaving = 'If they say they’re thinking about leaving, thank them for being honest, ask what would make staying worth it, and don’t promise anything on the spot.';
   const questionList = a => a.questions.map(q => text(q.text)).filter(Boolean);
 

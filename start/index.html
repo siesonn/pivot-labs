@@ -93,10 +93,12 @@ h1{margin:0 0 16px}
 .starter-links a{font-weight:700;justify-self:start}
 .starter-links span{font-size:16px}
 .band.starter .also{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--teal);font-size:15px}
+/* Phones and tablets: each tool link is at least 44 px tall to tap. */
+@media(max-width:1100px){.starter-links{gap:0}.starter-links a{padding-block:10px}}
 @media(max-width:740px){
   .band.starter{padding:16px}
   .band.starter h2{font-size:21px}
-  .starter-links{gap:12px}.starter-links li{grid-template-columns:minmax(0,1fr);gap:2px}.starter-links span{font-size:15px}
+  .starter-links{gap:4px}.starter-links a{padding-block:16px 4px}.starter-links li{grid-template-columns:minmax(0,1fr);gap:0}.starter-links span{font-size:15px}
 }
 /* Training path tile (December 2026): the seventh tile, for someone putting together training. It opens the training path page (find/putting-together-training/), which replaced the band that sat under New to leading. Its id="training" keeps old start/#training links landing on it. On tablets and laptops it spans the whole last row as a wide tile (picture left, words right), so the grid never has a lone tile or a gap. On phones it is a row like the others. */
 .tile:nth-child(7) .pic{background:var(--teal-tint)}
@@ -124,7 +126,8 @@ h1{margin:0 0 16px}
     </div>
   </section>
 
-  <section class="start" aria-label="Places to start">
+  <section class="start" aria-labelledby="places-title">
+    <h2 class="visually-hidden" id="places-title">Places to start</h2>
     <ul class="tiles">
       <li class="tile"><a href="../find/too-much-on-my-plate/index.html"><div class="pic"><svg class="art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
 <rect x="22" y="6" width="62" height="46" rx="6" fill="var(--navy)" stroke="var(--navy)" stroke-width="1.5"/><text x="53" y="33" text-anchor="middle" fill="var(--ivory)" class="t">Do now</text>
