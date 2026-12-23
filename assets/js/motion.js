@@ -64,3 +64,12 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Guide picture peek (December 23, 2026): cards on Visual Guides open with a small picture. Resting the mouse on one
+   shows it 2.6 times larger, so the sharper copy (in the same srcset) loads as the mouse arrives. Runs under reduced
+   motion too, because the larger picture still shows there. Without this script the peek works, just softer. */
+document.querySelectorAll('.guide-card img[srcset]').forEach(function (img) {
+  img.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'mouse' && window.innerWidth > 740) img.sizes = '292px';
+  }, { once: true });
+});

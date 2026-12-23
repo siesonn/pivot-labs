@@ -4,8 +4,8 @@
 Usage: python3 scripts/guide-previews/build.py [guide-folder ...]
 Needs Pillow (pip install pillow). With no names, every card's image is redone.
 
-Each card points at <name>-240.webp (phones) and <name>-600.webp (laptops and
-tablets, sharp enough for the larger picture shown on mouse rest). The full-size
+Each card points at <name>-240.webp (what the page opens with) and
+<name>-600.webp (very sharp screens, and the larger picture on mouse rest). The full-size
 PNG stays as it is, for "Open the image". Run this after adding or changing a
 guide's image.
 """
