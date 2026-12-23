@@ -221,7 +221,7 @@ const CoachingPlanner = (() => {
     { value: 'recognition', label: 'Recognition', question: 'How do you feel about how your work is recognized?' },
     { value: 'unknown', label: 'I don’t know', question: 'What’s getting in the way?' }
   ];
-  const personalLine = 'If they mention something personal or health-related, listen, and point them to support, such as an employee assistance program, HR, or whoever handles this where you work. You don’t need to solve it. If you’re worried about their safety, call or text 988 in the U.S., or your local emergency number.';
+  const personalLine = 'If they mention something personal or health-related, listen, and point them to support, such as an employee assistance program, HR, or whoever handles this where you work. You don’t need to solve it. If you’re worried about their safety right now, call your local emergency number. You can also share findahelpline.com, which lists free support wherever they are.';
 
   const planFields = [
     { id: 'open', type: 'textarea', label: 'How will you open?', maxlength: 600, error: 'Write how you’ll open the conversation.',
