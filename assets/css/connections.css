@@ -53,8 +53,14 @@ main.cx{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 48px 48px}
 .cx-card:hover,.cx-card:focus-within{box-shadow:0 8px 18px rgba(74,63,59,.24);z-index:4}
 .cx-card.selected{z-index:5;box-shadow:0 0 0 3px var(--navy),0 10px 22px rgba(74,63,59,.28)}
 .cx-card.selected .cx-actions{display:flex}
-.cx-board.has-pick .cx-card.dim{box-shadow:0 2px 4px rgba(74,63,59,.1)}
-.cx-board.has-pick .cx-card.dim .cx-pick{opacity:.72}
+/* When a card is picked, the ones not tied to it step back: softer words, a quieter pin and no shadow. The paper keeps its
+   color so the card still stands out from the cork (owner, December 22, 2026). Every word stays at 4.5:1 or better, so set
+   colors here, never opacity on the text. */
+.cx-board.has-pick .cx-card.dim{box-shadow:none}
+.cx-board.has-pick .cx-card.dim .cx-pin{opacity:.45}
+.cx-board.has-pick .cx-card.dim .cx-name{color:#56657F}
+.cx-board.has-pick .cx-card.dim .cx-guide{color:#675E5A}
+.cx-board.has-pick .cx-card.dim .cx-kind,.cx-board.has-pick .cx-card.dim .cx-guide b{color:#556974}
 
 /* Article cards */
 .cx-card.article{background:var(--amber-tint)}

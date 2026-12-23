@@ -63,9 +63,16 @@ const GuidedPlanner = (() => {
     const p = el('p', 'field-error');
     p.id = id;
     p.hidden = true;
-    const icon = el('span', 'field-error-icon', '!');
+    const icon = el('span', 'field-error-icon');
     icon.setAttribute('aria-hidden', 'true');
-    p.append(icon, el('span', 'field-error-text'));
+    const message = el('span', 'field-error-text');
+    p.append(icon, message);
+    // The field points here for its description, and a screen reader reads that even while this line is hidden.
+    // So it holds words only while it shows: hiding it empties it, however the tool hides it.
+    new MutationObserver(() => {
+      icon.textContent = p.hidden ? '' : '!';
+      if (p.hidden) message.textContent = '';
+    }).observe(p, { attributes: true, attributeFilter: ['hidden'] });
     return p;
   }
 
