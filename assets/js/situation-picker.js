@@ -375,7 +375,12 @@ const SituationPicker = (() => {
         result.hidden = false;
         // Results reveal: the suggestion's parts come in one by one, the first time only (assets/js/reveal.js).
         if (window.PivotReveal) window.PivotReveal.play(result, 'picker:' + prefix);
-        h.focus();
+        // On phones the heading used to stop partway down the screen, with "Open the (tool)" below the edge or
+        // under the browser's own toolbar. Bring the result to the top there, so the button is in reach.
+        if (window.matchMedia && window.matchMedia('(max-width: 740px), (max-height: 500px)').matches) {
+          h.focus({ preventScroll: true });
+          h.scrollIntoView({ block: 'start', behavior: 'instant' });
+        } else h.focus();
         if (opts.onResult) opts.onResult(chosen, answers);
       }
 
