@@ -93,6 +93,7 @@ const GuidedPlanner = (() => {
     let current = 0;   // step index; total means the finished brief
     let furthest = 0;  // furthest step reached, so the step list can jump back to it
     let undoState = null;
+    let keep = null;  // the leave message and Back (keep-work.js)
     let statusTimer;
     let stepTitles = '';  // the step list as last drawn, so it is redrawn only when a title changes
     const doneSeen = new Set();  // steps whose number has already popped as done
@@ -381,6 +382,7 @@ const GuidedPlanner = (() => {
       current = index;
       furthest = Math.max(furthest, index);
       render();
+      if (keep) keep.moved();
       if (focus) {
         const heading = current === total ? dom.result.querySelector('h2') : dom.title;
         if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
@@ -511,8 +513,14 @@ const GuidedPlanner = (() => {
       });
     });
 
-    // Ask before a link, a refresh or closing the page clears the answers.
-    if (window.PivotKeep) window.PivotKeep.guard(() => cfg.isDirty(answers));
+    // Ask before a link, a refresh or closing the page clears the answers. Back on the phone or in the browser goes to
+    // the step before, and asks only on the first one. A step this visit hasn't reached can't be opened that way.
+    if (window.PivotKeep) {
+      keep = window.PivotKeep.guard(() => cfg.isDirty(answers), null, {
+        current: () => current,
+        go: index => go(Math.min(index, furthest))
+      });
+    }
 
     render();
     // The first step is drawn. Show what was held back below it (see .planner-page in the stylesheet).

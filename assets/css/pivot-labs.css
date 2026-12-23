@@ -105,6 +105,8 @@ a.brand-name:hover{text-decoration:underline;text-underline-offset:4px}
 /* Session notice: says how entries are handled on this page */
 .notice{display:flex;gap:16px;align-items:flex-start;background:var(--amber-tint);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:var(--radius);padding:16px 24px;margin-bottom:32px;font-size:16px}
 .notice strong{font-weight:700}
+/* Takes the place of a tool when the browser has JavaScript turned off (December 23, 2026). Same look as the notice. */
+.no-script{margin:0 0 32px;padding:16px 24px;background:var(--amber-tint);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:var(--radius)}
 .notice-icon{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--navy);border-radius:50%;font-family:var(--display);font-style:italic;font-weight:700;font-size:15px;line-height:1}
 
 /* Form fields: persistent labels, examples outside the field */
@@ -386,6 +388,8 @@ footer.tool-page-footer>div{display:flex;flex-wrap:wrap;justify-content:space-be
 @media print{.tool-footer,.tool-page-footer{display:none!important}.btn.primary{background:#fff;color:var(--navy);border:2px solid var(--navy)}}
 .capture-mode .tool-footer,.capture-mode .tool-page-footer{display:none}
 
+/* The footer email stays off paper, so a printed guide keeps its page count. */
+@media print{.footer-mail{display:none}}
 /* Phones: small text links in footers get a thumb-sized tap area.
    The negative side margin keeps the text where it was; only the tappable area grows. */
 @media(max-width:740px){

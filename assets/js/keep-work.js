@@ -1,10 +1,12 @@
 /* Keep your work (December 22, 2026). Loaded on every tool, before guided-planner.js or the board tool's start.js.
    Nothing here saves, stores or sends an answer.
 
-   PivotKeep.guard(isDirty, title)
-     Asks before a tap on a same-tab link clears what someone typed. Safari on iPhone doesn't show the browser's
+   PivotKeep.guard(isDirty, title, steps)
+     Asks before a tap on a same-tab link, or Back, clears what someone typed. Safari on iPhone doesn't show the browser's
      own "Leave this page?" message, so the page shows its own. The browser's message still covers closing or
      refreshing on a computer, and is skipped when someone has already said "Leave" here, so nobody is asked twice.
+     steps (optional) is { current(), go(index) } for a tool with steps: Back then goes to the step before, and asks only
+     on the first one. guard() returns { moved }, to call after every move between steps. See "Back" below.
 
    PivotKeep.text(nodes)
      The finished plan as plain text, read from the page itself, so the copy always matches the plan.
@@ -65,37 +67,158 @@
     return samePage && a.hash ? null : a;
   }
 
-  function guard(isDirty, title) {
+  /* Back (December 23, 2026)
+     Without this, the phone's Back leaves the whole tool from any step. So each step gets its own place in the
+     browser's history, with one more place under the first step for the leave message to show from:
+
+       place 0  the page as it opened    place 1  step 1 (or the board)    place 2  step 2 ...
+
+     Places are added only once someone has typed, picked or moved on, so Back still just leaves an untouched tool.
+     The browser keeps a place number for each, never an answer. */
+  const PLACE = 'pivotPlace';
+
+  function guard(isDirty, title, steps) {
+    const step = () => (steps ? steps.current() : 0);
     let parts = null;
-    let going = null;     // where "Leave" goes
+    let leave = null;     // what "Leave" does
     let leaving = false;  // true once "Leave" is chosen, so the browser doesn't ask again
 
-    document.addEventListener('click', e => {
-      const link = leavingLink(e);
-      if (!link || !isDirty()) return;
-      e.preventDefault();
+    const saved = history.state && history.state[PLACE];
+    let place = typeof saved === 'number' ? saved : 0;
+    let last = place;       // the highest place the browser still holds
+    let traveling = false;  // true while the browser is on its way to a place this script asked for
+    let heading = null;     // that place, kept until the browser gets there, however slow the phone is
+    let travelTimer;
+    // True when the tool was the first page in its tab, so there is no earlier page to go back to.
+    const firstInTab = typeof saved === 'number' ? Boolean(history.state.first) : history.length === 1;
+
+    const mark = n => ({ [PLACE]: n, first: firstInTab });
+    const wanted = () => (step() > 0 || isDirty() || place > 0 ? step() + 1 : 0);
+
+    function travel(to) {
+      if (to === place) return;
+      traveling = true;
+      heading = to;
+      clearTimeout(travelTimer);
+      travelTimer = setTimeout(() => { traveling = false; }, 1000);
+      history.go(to - place);
+    }
+
+    // Line the browser's place up with the step on screen.
+    function settle() {
+      if (traveling || leaving) return;
+      const to = wanted();
+      if (to < place) { travel(to); return; }
+      if (to > place && place === 0) {
+        // This script puts each step at the top itself.
+        history.scrollRestoration = 'manual';
+        history.replaceState(mark(0), '');
+      }
+      while (place < to) {
+        place += 1;
+        last = place;
+        history.pushState(mark(place), '');
+      }
+    }
+
+    // Back was pressed but the page isn't going anywhere, so return to the place for the step on screen.
+    function stay() {
+      if (leaving) return;
+      const to = wanted();
+      if (to > place && to <= last) travel(to); else settle();
+    }
+
+    function goAway(how) {
+      leaving = true;
+      how();
+      // If the next page never loads, go back to protecting this one.
+      setTimeout(() => { leaving = false; }, 1500);
+    }
+
+    function ask(how) {
       if (!parts) {
         parts = buildDialog(title || 'Leave and lose your answers?');
         parts.stay.addEventListener('click', () => parts.dialog.close());
         parts.leave.addEventListener('click', () => {
-          leaving = true;
+          goAway(leave);
           parts.dialog.close();
-          location.href = going;
-          // If the next page never loads, go back to protecting this one.
-          setTimeout(() => { leaving = false; }, 1500);
         });
+        // Stay here, Escape, and Back on Android all close the message.
+        parts.dialog.addEventListener('close', stay);
       }
-      going = link.href;
+      leave = how;
       parts.dialog.showModal();
       parts.stay.focus();
+    }
+
+    const leaveByBack = () => {
+      if (firstInTab) location.href = new URL('../index.html', location.href).href;
+      else history.back();
+    };
+
+    window.addEventListener('popstate', e => {
+      const at = e.state && e.state[PLACE];
+      if (typeof at !== 'number') {
+        if (leaving) { history.back(); return; }
+        // A link to a part of this page, such as Skip to main content: the same step at a new address.
+        if (place > 0) history.replaceState(mark(place), '');
+        return;
+      }
+      place = at;
+      const ours = traveling || at === heading;
+      heading = null;
+      if (ours) {
+        traveling = false;
+        clearTimeout(travelTimer);
+        settle();
+        return;
+      }
+      if (leaving) return;
+      const open = [...document.querySelectorAll('dialog[open]')].pop();
+      if (open) {
+        // Close it the way Escape would.
+        if (open.dispatchEvent(new Event('cancel', { cancelable: true }))) open.close();
+        stay();
+        return;
+      }
+      if (at === 0) {
+        if (step() > 0) { steps.go(0); stay(); }
+        else if (isDirty()) ask(leaveByBack);
+        else if (!firstInTab) goAway(leaveByBack);
+        return;
+      }
+      if (at - 1 !== step()) {
+        if (steps) steps.go(at - 1);
+        stay();
+      }
     });
-    // Back can bring this page back with the answers still in it.
-    window.addEventListener('pageshow', () => {
+
+    document.addEventListener('click', e => {
+      // An email link opens the mail app and leaves this page alone, but browsers warn about it as if it didn't.
+      if (e.target.closest && e.target.closest('a[href^="mailto:"]')) {
+        leaving = true;
+        setTimeout(() => { leaving = false; }, 500);
+        return;
+      }
+      const link = leavingLink(e);
+      if (!link || !isDirty()) return;
+      e.preventDefault();
+      ask(() => { location.href = link.href; });
+    });
+    // Browsers skip over places added without a tap or a key, so they are added right after one.
+    ['input', 'change', 'click'].forEach(type => document.addEventListener(type, () => setTimeout(settle)));
+
+    window.addEventListener('pageshow', e => {
       leaving = false;
+      // Back can bring this page back with the answers still in it.
+      if (e.persisted) stay();
     });
     window.addEventListener('beforeunload', e => {
       if (!leaving && isDirty()) { e.preventDefault(); e.returnValue = ''; }
     });
+    // After a refresh the tool is empty, so return to the place under step 1. Otherwise Back would walk through old steps.
+    if (place > 0) travel(0);
+    return { moved: settle };
   }
 
   /* Copying */
